@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [unreleased]
 
+### Changed
+
+- The docs are built with [afh-docs](https://github.com/atomsforhumanity/afh-docs), AFH's shared setup on Zensical, and are versioned: [qcdata.docs.afh.org](https://qcdata.docs.afh.org/) redirects to `latest/` (the newest release), each minor release has its own copy (`X.Y/`) and `next/` follows the `next` branch, with a version selector. Every site publishes `llms.txt`, `llms-full.txt` and a Markdown copy of each page for agents and the JSON Schemas of the main models (`/<version>/schemas/<Name>.json`). Links to the old unversioned pages redirect to `latest/`. The visualization notebooks are pages written from the notebooks at build time.
+
 ## [0.24.0] - 2026-11-19
 
 The final release of the 0.24.0 alphas: their entries below make up its changes. Since 0.24.0a8:
