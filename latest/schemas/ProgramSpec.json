@@ -1,0 +1,136 @@
+{
+  "$defs": {
+    "CalcType": {
+      "description": "The Calculation type.\n\nAttributes:\n    energy: Energy calculation.\n    gradient: Gradient calculation.\n    hessian: Hessian calculation.\n    optimization: Geometry optimization (to a minima).\n    transition_state: Transition state optimization (to a saddle point).\n    conformer_search: Conformer search.\n    scan: A scan over a coordinate.\n    irc: Intrinsic reaction coordinate from a transition state.\n    path_optimization: Optimization of a chain of structures (NEB, string, ...).",
+      "enum": [
+        "energy",
+        "gradient",
+        "hessian",
+        "optimization",
+        "transition_state",
+        "conformer_search",
+        "scan",
+        "irc",
+        "path_optimization"
+      ],
+      "title": "CalcType",
+      "type": "string"
+    },
+    "Model": {
+      "additionalProperties": false,
+      "description": "The model for the quantum chemistry calculation.\n\nAttributes:\n    method: The name of the method to be used in the calculation. Named according to\n        the convention of the program being called. If an MM calculation then the\n        name of the force field.\n    basis: The name of the basis set to be used in the calculation. Named according\n        to the convention of the program being called.",
+      "properties": {
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Basis"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "title": "Model",
+      "type": "object"
+    },
+    "ProgramSpec": {
+      "additionalProperties": false,
+      "description": "A recursive program specification, independent of structures.\n\nEach child describes its own calculation. Siblings must have distinct calculation\ntypes; the same calculation type may appear at different levels of the tree.\n\nAttributes:\n    program: The requested executor (distinct from result data provenance).\n    calctype: The type of calculation to perform.\n    model: The scientific model, or None for programs without one.\n    keywords: Program keywords, excluding model and calculation type. Plain\n        JSON: a pydantic model given anywhere in them (an `Accuracy`) is stored\n        as its JSON form without nulls, so the input and its calculation key are\n        the same before and after a save.\n    subprograms: Child specifications, with one child per calculation type.\n    files: Native input files for this program.\n    cmdline_args: Command line arguments for this program.\n    extras: Additional information to bundle with this specification.",
+      "properties": {
+        "calctype": {
+          "$ref": "#/$defs/CalcType"
+        },
+        "cmdline_args": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Cmdline Args",
+          "type": "array"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "files": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "binary",
+                "type": "string"
+              }
+            ]
+          },
+          "default": {},
+          "title": "Files",
+          "type": "object"
+        },
+        "keywords": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Keywords",
+          "type": "object"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Model"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "program": {
+          "title": "Program",
+          "type": "string"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "subprograms": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProgramSpec"
+          },
+          "title": "Subprograms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "program",
+        "calctype"
+      ],
+      "title": "ProgramSpec",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/ProgramSpec"
+}

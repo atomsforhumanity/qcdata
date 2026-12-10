@@ -1,0 +1,261 @@
+{
+  "$defs": {
+    "Identifiers": {
+      "additionalProperties": false,
+      "description": "Structure identifiers.\n\nAttributes:\n    name: A human-readable, common name for the structure.\n    name_IUPAC: The IUPAC name of the structure.\n    smiles: The SMILES representation of the structure.\n    canonical_smiles: The canonical SMILES representation of the structure.\n    canonical_smiles_program: The program used to generate the canonical SMILES.\n    canonical_explicit_hydrogen_smiles: The canonical explicit hydrogen SMILES\n        representation of the structure.\n    canonical_isomeric_smiles: The canonical isomeric SMILES representation of the\n        structure.\n    canonical_isomeric_explicit_hydrogen_smiles: The canonical isomeric explicit\n        hydrogen SMILES representation of the structure.\n    canonical_isomeric_explicit_hydrogen_mapped_smiles: The canonical isomeric\n        explicit hydrogen mapped SMILES representation of the structure.\n    inchi: The InChI representation of the structure.\n    inchikey: The InChIKey representation of the structure.\n    pubchem_cid: The PubChem Compound ID of the structure.\n    pubchem_sid: The PubChem Substance ID of the structure.\n    pubchem_conformerid: The PubChem Conformer ID of the structure.\n    extras Dict[str, Any]: Additional information to bundle with the object. Use for\n        schema development and scratch space.",
+      "properties": {
+        "canonical_explicit_hydrogen_smiles": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canonical Explicit Hydrogen Smiles"
+        },
+        "canonical_isomeric_explicit_hydrogen_mapped_smiles": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canonical Isomeric Explicit Hydrogen Mapped Smiles"
+        },
+        "canonical_isomeric_explicit_hydrogen_smiles": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canonical Isomeric Explicit Hydrogen Smiles"
+        },
+        "canonical_isomeric_smiles": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canonical Isomeric Smiles"
+        },
+        "canonical_smiles": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canonical Smiles"
+        },
+        "canonical_smiles_program": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canonical Smiles Program"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "inchi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inchi"
+        },
+        "inchikey": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inchikey"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "name_IUPAC": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name Iupac"
+        },
+        "pubchem_cid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pubchem Cid"
+        },
+        "pubchem_conformerid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pubchem Conformerid"
+        },
+        "pubchem_sid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pubchem Sid"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "smiles": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Smiles"
+        }
+      },
+      "title": "Identifiers",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A molecular structure: atoms, Cartesian coordinates, charge, and multiplicity.\n\nOptionally carries identifiers such as name and SMILES and explicit bond\nconnectivity.\n\nAttributes:\n    symbols: The atomic symbols of the structure.\n    geometry: The geometry of the structure in Cartesian coordinates. Units are\n        Bohr (AU).\n    identifiers: Identifiers for the structure such as name, smiles, etc.\n    charge: The molecular charge.\n    multiplicity: The molecular multiplicity.\n    connectivity: Explicit description of the bonds between atoms. Each tuple\n        contains the indices of the atoms in the bond and the order of the bond.\n        E.g., `[(0, 1, 1.0), (1, 2, 2.0)]` indicates a single bond between atoms 0\n        and 1 and a double bond between atoms 1 and 2.\n    extras Dict[str, Any]: Additional information to bundle with the object. Use\n        for schema development and scratch space.\n    ids: `@property` Shortcut to access identifiers.\n    geometry_angstrom: `@property` The geometry of the structure in Angstrom.\n    atomic_numbers: `@property` The atomic numbers of the atoms in the structure.\n    formula: `@property` The molecular formula of the structure using the Hill\n        System.",
+  "properties": {
+    "charge": {
+      "default": 0,
+      "title": "Charge",
+      "type": "integer"
+    },
+    "connectivity": {
+      "default": [],
+      "items": {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Connectivity",
+      "type": "array"
+    },
+    "extras": {
+      "additionalProperties": true,
+      "title": "Extras",
+      "type": "object"
+    },
+    "geometry": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "Geometry",
+      "type": "array"
+    },
+    "identifiers": {
+      "$ref": "#/$defs/Identifiers"
+    },
+    "multiplicity": {
+      "default": 1,
+      "title": "Multiplicity",
+      "type": "integer"
+    },
+    "qcdata_version": {
+      "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+      "title": "Qcdata Version",
+      "type": "string"
+    },
+    "symbols": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Symbols",
+      "type": "array"
+    }
+  },
+  "required": [
+    "symbols",
+    "geometry"
+  ],
+  "title": "Structure",
+  "type": "object"
+}

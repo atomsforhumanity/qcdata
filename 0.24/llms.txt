@@ -1,0 +1,38 @@
+# Quantum Chemistry Data (qcdata)
+
+## Getting started
+
+- [Welcome to qcdata](<https://qcdata.docs.afh.org/0.24/index.md>)
+- [Why use qcdata?](<https://qcdata.docs.afh.org/0.24/why/index.md>)
+- [Conventions](<https://qcdata.docs.afh.org/0.24/conventions/index.md>)
+- [Wavefunctions and integrals (design)](<https://qcdata.docs.afh.org/0.24/design/wavefunctions/index.md>)
+
+## API
+
+- [Array files](<https://qcdata.docs.afh.org/0.24/api/array_files/index.md>)
+- [CalcType](<https://qcdata.docs.afh.org/0.24/api/calctype/index.md>)
+- [Data](<https://qcdata.docs.afh.org/0.24/api/data/index.md>)
+- [ExecutionInfo](<https://qcdata.docs.afh.org/0.24/api/execution/index.md>)
+- [Files](<https://qcdata.docs.afh.org/0.24/api/files/index.md>)
+- [Inputs](<https://qcdata.docs.afh.org/0.24/api/inputs/index.md>)
+- [Calculation key](<https://qcdata.docs.afh.org/0.24/api/key/index.md>)
+- [LengthUnit](<https://qcdata.docs.afh.org/0.24/api/lengthunit/index.md>)
+- [Model](<https://qcdata.docs.afh.org/0.24/api/model/index.md>)
+- [Orbitals](<https://qcdata.docs.afh.org/0.24/api/orbitals/index.md>)
+- [Outcome](<https://qcdata.docs.afh.org/0.24/api/outcome/index.md>)
+- [Outputs](<https://qcdata.docs.afh.org/0.24/api/outputs/index.md>)
+- [Overview](<https://qcdata.docs.afh.org/0.24/api/overview/index.md>)
+- [Provenance](<https://qcdata.docs.afh.org/0.24/api/provenance/index.md>)
+- [QCDataBaseModel](<https://qcdata.docs.afh.org/0.24/api/qcdatabasemodel/index.md>)
+- [Session steps](<https://qcdata.docs.afh.org/0.24/api/steps/index.md>)
+- [Structure](<https://qcdata.docs.afh.org/0.24/api/structure/index.md>)
+- [Utilities](<https://qcdata.docs.afh.org/0.24/api/utils/index.md>)
+- [Vibrations](<https://qcdata.docs.afh.org/0.24/api/vibrations/index.md>)
+- [View](<https://qcdata.docs.afh.org/0.24/api/view/index.md>)
+
+## Visualizations
+
+- [Core Views](<https://qcdata.docs.afh.org/0.24/visualizations/coreviews/index.md>)
+- [Overview](<https://qcdata.docs.afh.org/0.24/visualizations/overview/index.md>)
+- [Results](<https://qcdata.docs.afh.org/0.24/visualizations/results/index.md>)
+- [Structure](<https://qcdata.docs.afh.org/0.24/visualizations/structure/index.md>)
