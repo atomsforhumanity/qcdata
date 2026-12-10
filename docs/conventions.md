@@ -159,7 +159,7 @@ input and in every subprogram (`scf.threads` would count). These three may chang
 at most at round-off. Everything else counts: `given`, `cmdline_args`, and settings such
 as `backend` (pinning the device), precision and `accuracy` that can change numbers.
 
-Spellings are not normalized. `B3LYP` and `b3lyp`, a synonym, a group's scalar and
+Spellings are not normalized. `wB97X-D3BJ` and `wb97x-d3bj`, a synonym, a group's scalar and
 expanded forms (rule 2), a default written out (`scf.max_iter: 100`), and `null` against
 an absent key all give different keys: a cache miss, never a wrong hit. The key
 normalizes only itself; stored values keep `-0.0` and their number types.

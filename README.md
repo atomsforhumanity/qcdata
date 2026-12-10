@@ -51,16 +51,15 @@ from qcdata import Structure, ProgramInput
 caffeine = Structure.open("caffeine.xyz")
 # Define the program input
 prog_input = ProgramInput(
-    program="terachem",
+    program="orca",
     structure=caffeine,
     calctype="energy",
-    model={"method": "wb97xd3", "basis": "def2-svp"},
-    keywords={"purify": "no", "restricted": False},
+    model={"method": "wB97X-D3BJ", "basis": "def2-TZVP"},
+    keywords={"scf": {"maxiter": 200}},
     extras={"comment": "This is a comment"}, # Anything extra not in the schema
 )
 # Binary or other files used as input can be added
-prog_input.add_file("wfn.dat")
-prog_input.keywords["initial_guess"] = "wfn.dat"
+prog_input.add_file("guess.gbw")
 
 # Save the input to disk in json, yaml, or toml format
 prog_input.save("input.json")
@@ -79,7 +78,7 @@ caffeine.save("caffeine.toml")
 
 #### ProgramSpec - Recursive specifications for nested calculations.
 
-`ProgramInput.subprograms` contains recursive `ProgramSpec` objects for workflows that require multiple calculations. For example, a geometry optimization workflow might use `geomeTRIC` to power the optimization and use `terachem` to compute the energies and gradients.
+`ProgramInput.subprograms` contains recursive `ProgramSpec` objects for workflows that require multiple calculations. For example, a geometry optimization workflow might use `geomeTRIC` to power the optimization and use `orca` to compute the energies and gradients.
 
 ```python
 from qcdata import Structure, ProgramInput, ProgramSpec
@@ -93,10 +92,10 @@ prog_input = ProgramInput(
     keywords={"maxiter": 250},
     subprograms=[
         ProgramSpec(
-            program="terachem",
+            program="orca",
             calctype="gradient",
-            model={"method": "wb97x-d3", "basis": "def2-svp"},
-            keywords={"convthre": 1e-6},
+            model={"method": "wB97X-D3BJ", "basis": "def2-TZVP"},
+            keywords={"scf": {"convergence": "tight"}},
         ),
     ],
     extras={"comment": "This is a comment"}, # Anything extra not in the schema
@@ -177,12 +176,12 @@ from qcdata import ExecutionInfo, ProgramInput, ProgramOutput, Provenance, Singl
 
 data = SinglePointData(
     energy=-75.0,
-    provenance=Provenance(program="terachem", program_version="1.9"),
+    provenance=Provenance(program="orca", program_version="6.0.0"),
 )
 output = ProgramOutput(
     input_data=ProgramInput(
-        program="terachem", calctype="energy", structure=caffeine,
-        model={"method": "wb97xd3", "basis": "def2-svp"},
+        program="orca", calctype="energy", structure=caffeine,
+        model={"method": "wB97X-D3BJ", "basis": "def2-TZVP"},
     ),
     success=True,
     results=data,

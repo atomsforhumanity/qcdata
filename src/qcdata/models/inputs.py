@@ -189,9 +189,9 @@ class ProgramInput(ProgramSpec):
             keywords={"maxiter": 250},
             subprograms=[
                 ProgramSpec(
-                    program="terachem",
+                    program="orca",
                     calctype="gradient",
-                    model={"method": "wb97x-d3", "basis": "def2-svp"},
+                    model={"method": "wB97X-D3BJ", "basis": "def2-TZVP"},
                 ),
             ],
         )
