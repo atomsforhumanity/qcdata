@@ -137,6 +137,11 @@ venv.bak/
 
 # mkdocs documentation
 /site
+# Written by afh-docs from the notebooks and models
+docs/visualizations/structure.md
+docs/visualizations/results.md
+docs/visualizations/coreviews.md
+docs/schemas/
 /site-next
 
 # mypy
