@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "description": "File and command line argument inputs for a calculation.\n\nAttributes:\n    program: The requested executor for the calculation.\n    files Files: A dict mapping filename to str or bytes data.\n    cmdline_args: A list of command line arguments to be passed to the program.\n    extras Dict[str, Any]: Additional information to bundle with the object. Use for\n        schema development and scratch space.",
+  "properties": {
+    "cmdline_args": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Cmdline Args",
+      "type": "array"
+    },
+    "extras": {
+      "additionalProperties": true,
+      "title": "Extras",
+      "type": "object"
+    },
+    "files": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "format": "binary",
+            "type": "string"
+          }
+        ]
+      },
+      "default": {},
+      "title": "Files",
+      "type": "object"
+    },
+    "program": {
+      "title": "Program",
+      "type": "string"
+    },
+    "qcdata_version": {
+      "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+      "title": "Qcdata Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "program"
+  ],
+  "title": "FileInput",
+  "type": "object"
+}

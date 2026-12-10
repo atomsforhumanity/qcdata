@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -13,6 +15,13 @@
         <link rel="canonical" href="https://qcdata.docs.afh.org/next/api/view/">
       
       
+      
+        <link rel="describedby" href="../../llms.txt">
+        
+          <link rel="alternate" type="text/markdown" href="./index.md">
+        
+      
+      
         <link rel="prev" href="../utils/">
       
       
@@ -23,7 +32,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -31,10 +40,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/classic/main.616b03a6.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
       
       
 
@@ -48,20 +63,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
-    
-      <link rel="stylesheet" href="../../css/ansi-colours.css">
-    
-      <link rel="stylesheet" href="../../css/jupyter-cells.css">
-    
-      <link rel="stylesheet" href="../../css/pandas-dataframe.css">
-    
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -82,34 +89,29 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#qcdata.view" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
-        <aside class="md-banner">
-          <div class="md-banner__inner md-grid md-typeset">
-            
-              <button class="md-banner__button md-icon" aria-label="Don't show this again">
-                
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-              </button>
-            
-            Pre-release documentation for the next version (alpha). The stable docs are at the
-    <a href="https://qcdata.docs.afh.org/">site root</a>.
-          </div>
-          
-            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
-          
-        </aside>
-      
     </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  These docs are for a version other than the latest release.
+  <a href="../../.."><strong>Go to the latest release's docs.</strong></a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../..",location),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
     
     
       
@@ -125,6 +127,7 @@
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -179,56 +182,28 @@
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/atomsforhumanity/qcdata" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -249,11 +224,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../.." class="md-tabs__link">
           
-  
   
   Getting Started
 
@@ -271,11 +248,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../overview/" class="md-tabs__link">
           
-  
   
   API Documentation
 
@@ -291,11 +270,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../visualizations/overview/" class="md-tabs__link">
           
-  
   
   ✨Visualizations✨
 
@@ -313,9 +294,6 @@
     <li class="md-tabs__item">
       <a href="https://github.com/atomsforhumanity/qcdata/blob/next/CHANGELOG.md" class="md-tabs__link">
         
-  
-  
-    
   
   Changelog
 
@@ -359,7 +337,7 @@
       <a href="https://github.com/atomsforhumanity/qcdata" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
@@ -399,8 +377,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -410,19 +387,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Getting Started
-  
+  Getting Started
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -435,8 +412,7 @@
   <span class="md-ellipsis">
     
   
-    Welcome to qcdata
-  
+  Welcome to qcdata
 
     
   </span>
@@ -447,10 +423,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -463,8 +439,7 @@
   <span class="md-ellipsis">
     
   
-    Why use qcdata?
-  
+  Why use qcdata?
 
     
   </span>
@@ -475,10 +450,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -491,8 +466,7 @@
   <span class="md-ellipsis">
     
   
-    Conventions
-  
+  Conventions
 
     
   </span>
@@ -503,10 +477,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -519,8 +493,7 @@
   <span class="md-ellipsis">
     
   
-    Wavefunctions and integrals (design)
-  
+  Wavefunctions and integrals (design)
 
     
   </span>
@@ -531,10 +504,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -575,8 +549,7 @@
   <span class="md-ellipsis">
     
   
-    API Documentation
-  
+  API Documentation
 
     
   </span>
@@ -586,19 +559,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    API Documentation
-  
+  API Documentation
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -611,8 +584,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -623,10 +595,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -639,8 +611,7 @@
   <span class="md-ellipsis">
     
   
-    Structure
-  
+  Structure
 
     
   </span>
@@ -651,10 +622,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -667,8 +638,7 @@
   <span class="md-ellipsis">
     
   
-    Inputs
-  
+  Inputs
 
     
   </span>
@@ -679,10 +649,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -695,8 +665,7 @@
   <span class="md-ellipsis">
     
   
-    Outputs
-  
+  Outputs
 
     
   </span>
@@ -707,10 +676,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -723,8 +692,7 @@
   <span class="md-ellipsis">
     
   
-    Data
-  
+  Data
 
     
   </span>
@@ -735,10 +703,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -751,8 +719,7 @@
   <span class="md-ellipsis">
     
   
-    Outcome
-  
+  Outcome
 
     
   </span>
@@ -763,10 +730,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -779,8 +746,7 @@
   <span class="md-ellipsis">
     
   
-    Vibrations
-  
+  Vibrations
 
     
   </span>
@@ -791,10 +757,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -807,8 +773,7 @@
   <span class="md-ellipsis">
     
   
-    Orbitals
-  
+  Orbitals
 
     
   </span>
@@ -819,10 +784,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -835,8 +800,7 @@
   <span class="md-ellipsis">
     
   
-    Session steps
-  
+  Session steps
 
     
   </span>
@@ -847,10 +811,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -863,8 +827,7 @@
   <span class="md-ellipsis">
     
   
-    Calculation key
-  
+  Calculation key
 
     
   </span>
@@ -875,10 +838,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -891,8 +854,7 @@
   <span class="md-ellipsis">
     
   
-    Array files
-  
+  Array files
 
     
   </span>
@@ -903,10 +865,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -919,8 +881,7 @@
   <span class="md-ellipsis">
     
   
-    Utilities
-  
+  Utilities
 
     
   </span>
@@ -931,10 +892,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -968,8 +929,7 @@
   <span class="md-ellipsis">
     
   
-    Visualizations
-  
+  Visualizations
 
     
   </span>
@@ -979,19 +939,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_13_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2_13">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_13_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2_13">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Visualizations
-  
+  Visualizations
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
     
@@ -1000,7 +960,9 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
       
@@ -1011,8 +973,7 @@
   <span class="md-ellipsis">
     
   
-    View
-  
+  View
 
     
   </span>
@@ -1022,15 +983,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    View
-  
+  View
 
     
   </span>
@@ -1040,6 +1000,7 @@
       </a>
       
         
+
 
   
 
@@ -1057,21 +1018,21 @@
         <li class="md-nav__item">
   <a href="#qcdata.view" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;view
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" view">
+    <nav class="md-nav" aria-label="view">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#qcdata.view.DEFAULT_WIDTH" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;DEFAULT_WIDTH
-      
+      </span>
     </span>
   </a>
   
@@ -1080,9 +1041,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.DEFAULT_HEIGHT" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;DEFAULT_HEIGHT
-      
+      </span>
     </span>
   </a>
   
@@ -1091,9 +1052,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.view" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;view
-      
+      </span>
     </span>
   </a>
   
@@ -1102,9 +1063,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.program_outputs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;program_outputs
-      
+      </span>
     </span>
   </a>
   
@@ -1113,9 +1074,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.structures" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;structures
-      
+      </span>
     </span>
   </a>
   
@@ -1124,9 +1085,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.generate_structure_viewer_html" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;generate_structure_viewer_html
-      
+      </span>
     </span>
   </a>
   
@@ -1135,9 +1096,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.generate_output_table" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;generate_output_table
-      
+      </span>
     </span>
   </a>
   
@@ -1146,9 +1107,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.generate_optimization_plot" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;generate_optimization_plot
-      
+      </span>
     </span>
   </a>
   
@@ -1157,9 +1118,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.generate_data_table" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;generate_data_table
-      
+      </span>
     </span>
   </a>
   
@@ -1177,18 +1138,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1220,8 +1182,7 @@
   <span class="md-ellipsis">
     
   
-    Additional Models
-  
+  Additional Models
 
     
   </span>
@@ -1231,19 +1192,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_14">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_14_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_14">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Additional Models
-  
+  Additional Models
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1256,8 +1217,7 @@
   <span class="md-ellipsis">
     
   
-    Files
-  
+  Files
 
     
   </span>
@@ -1268,10 +1228,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1284,8 +1244,7 @@
   <span class="md-ellipsis">
     
   
-    CalcType
-  
+  CalcType
 
     
   </span>
@@ -1296,10 +1255,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1312,8 +1271,7 @@
   <span class="md-ellipsis">
     
   
-    Model
-  
+  Model
 
     
   </span>
@@ -1324,10 +1282,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1340,8 +1298,7 @@
   <span class="md-ellipsis">
     
   
-    Provenance
-  
+  Provenance
 
     
   </span>
@@ -1352,10 +1309,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1368,8 +1325,7 @@
   <span class="md-ellipsis">
     
   
-    ExecutionInfo
-  
+  ExecutionInfo
 
     
   </span>
@@ -1380,10 +1336,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1396,8 +1352,7 @@
   <span class="md-ellipsis">
     
   
-    QCDataBaseModel
-  
+  QCDataBaseModel
 
     
   </span>
@@ -1408,10 +1363,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1424,8 +1379,7 @@
   <span class="md-ellipsis">
     
   
-    LengthUnit
-  
+  LengthUnit
 
     
   </span>
@@ -1436,18 +1390,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1483,8 +1439,7 @@
   <span class="md-ellipsis">
     
   
-    ✨Visualizations✨
-  
+  ✨Visualizations✨
 
     
   </span>
@@ -1494,19 +1449,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    ✨Visualizations✨
-  
+  ✨Visualizations✨
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1519,8 +1474,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -1531,10 +1485,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1547,8 +1501,7 @@
   <span class="md-ellipsis">
     
   
-    Structure
-  
+  Structure
 
     
   </span>
@@ -1559,10 +1512,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1575,8 +1528,7 @@
   <span class="md-ellipsis">
     
   
-    Results
-  
+  Results
 
     
   </span>
@@ -1587,10 +1539,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1603,8 +1555,7 @@
   <span class="md-ellipsis">
     
   
-    Core Views
-  
+  Core Views
 
     
   </span>
@@ -1615,10 +1566,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1638,8 +1590,7 @@
   <span class="md-ellipsis">
     
   
-    Changelog
-  
+  Changelog
 
     
   </span>
@@ -1661,8 +1612,10 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
+
 
   
 
@@ -1680,21 +1633,21 @@
         <li class="md-nav__item">
   <a href="#qcdata.view" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-module"></code>&nbsp;view
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" view">
+    <nav class="md-nav" aria-label="view">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#qcdata.view.DEFAULT_WIDTH" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;DEFAULT_WIDTH
-      
+      </span>
     </span>
   </a>
   
@@ -1703,9 +1656,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.DEFAULT_HEIGHT" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;DEFAULT_HEIGHT
-      
+      </span>
     </span>
   </a>
   
@@ -1714,9 +1667,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.view" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;view
-      
+      </span>
     </span>
   </a>
   
@@ -1725,9 +1678,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.program_outputs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;program_outputs
-      
+      </span>
     </span>
   </a>
   
@@ -1736,9 +1689,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.structures" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;structures
-      
+      </span>
     </span>
   </a>
   
@@ -1747,9 +1700,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.generate_structure_viewer_html" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;generate_structure_viewer_html
-      
+      </span>
     </span>
   </a>
   
@@ -1758,9 +1711,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.generate_output_table" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;generate_output_table
-      
+      </span>
     </span>
   </a>
   
@@ -1769,9 +1722,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.generate_optimization_plot" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;generate_optimization_plot
-      
+      </span>
     </span>
   </a>
   
@@ -1780,9 +1733,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.view.generate_data_table" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;generate_data_table
-      
+      </span>
     </span>
   </a>
   
@@ -1818,9 +1771,13 @@
   
     
     
+    
+    
+    
       <li class="md-path__item">
         <a href="../overview/" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     API Documentation
   </span>
@@ -1836,9 +1793,13 @@
   
     
     
+    
+    
+    
       <li class="md-path__item">
-        <a href="./" class="md-path__link">
+        <a href="././" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     Visualizations
   </span>
@@ -1854,9 +1815,9 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -1909,7 +1870,7 @@
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -1976,13 +1937,7 @@
 
 
 <a href="#qcdata.view.view" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">view</span><span class="p">(</span>
-    <span class="o">*</span><span class="n">objs</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../outputs/#qcdata.ProgramOutput">ProgramOutput</a></span>
-    <span class="o">|</span> <span class="n"><a class="autorefs autorefs-internal" href="../data/#qcdata.Frame">Frame</a></span>
-    <span class="o">|</span> <span class="n"><a class="autorefs autorefs-internal" href="../structure/#qcdata.Structure">Structure</a></span>
-    <span class="o">|</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" href="../structure/#qcdata.Structure">Structure</a></span><span class="p">],</span>
-    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">view</span><span class="p">(</span><span class="o">*</span><span class="n">objs</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../outputs/#qcdata.ProgramOutput">ProgramOutput</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-internal" href="../data/#qcdata.Frame">Frame</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-internal" href="../structure/#qcdata.Structure">Structure</a></span> <span class="o">|</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" href="../structure/#qcdata.Structure">Structure</a></span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2064,7 +2019,7 @@ step of an optimization or a point of a path) shows its structure.</p>
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/view.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">810</span>
 <span class="normal">811</span>
@@ -2106,7 +2061,7 @@ step of an optimization or a point of a path) shows its structure.</p>
     <span class="o">*</span><span class="n">objs</span><span class="p">:</span> <span class="n">ProgramOutput</span> <span class="o">|</span> <span class="n">Frame</span> <span class="o">|</span> <span class="n">Structure</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Structure</span><span class="p">],</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Display any qcdata objects in a Jupyter Notebook.</span>
+<span class="w">    </span><span class="sd">"""Display any qcdata objects in a Jupyter Notebook.</span>
 
 <span class="sd">    This is the top-level viewing function and should be the only one needed to view</span>
 <span class="sd">    any qcdata object.</span>
@@ -2119,7 +2074,7 @@ step of an optimization or a point of a path) shows its structure.</p>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        None. Displays the qcdata objects in the Jupyter Notebook.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">all</span><span class="p">([</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Structure</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">objs</span><span class="p">])</span> <span class="ow">or</span> <span class="nb">all</span><span class="p">(</span>
         <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Structure</span><span class="p">)</span> <span class="k">for</span> <span class="n">lst</span> <span class="ow">in</span> <span class="n">objs</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">lst</span>
     <span class="p">):</span>
@@ -2138,7 +2093,7 @@ step of an optimization or a point of a path) shows its structure.</p>
             <span class="n">structures</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">structure</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Viewing of </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="si">}</span><span class="s2"> is not implemented.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Viewing of </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="si">}</span><span class="s2"> is not implemented."</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2153,15 +2108,7 @@ step of an optimization or a point of a path) shows its structure.</p>
 
 
 <a href="#qcdata.view.program_outputs" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">program_outputs</span><span class="p">(</span>
-    <span class="o">*</span><span class="n">results</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../outputs/#qcdata.ProgramOutput">ProgramOutput</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" href="../inputs/#qcdata.Inputs">Inputs</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" href="../data/#qcdata.Data">Data</a></span><span class="p">],</span>
-    <span class="n">animate</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">struct_viewer</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">conformer_rmsd_threshold</span><span class="p">:</span> <span class="n"><span title="float">float</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">conformer_rmsd_backend</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s2">&quot;rdkit&quot;</span><span class="p">,</span>
-    <span class="n">conformer_rmsd_kwargs</span><span class="p">:</span> <span class="n"><span title="dict">dict</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">program_outputs</span><span class="p">(</span><span class="o">*</span><span class="n">results</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../outputs/#qcdata.ProgramOutput">ProgramOutput</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" href="../inputs/#qcdata.Inputs">Inputs</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" href="../data/#qcdata.Data">Data</a></span><span class="p">],</span> <span class="n">animate</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">struct_viewer</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">conformer_rmsd_threshold</span><span class="p">:</span> <span class="n"><span title="float">float</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">conformer_rmsd_backend</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s1">'rdkit'</span><span class="p">,</span> <span class="n">conformer_rmsd_kwargs</span><span class="p">:</span> <span class="n"><span title="dict">dict</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2323,7 +2270,7 @@ RMSD filtering function.</p>
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/view.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">659</span>
 <span class="normal">660</span>
@@ -2478,11 +2425,11 @@ RMSD filtering function.</p>
     <span class="n">animate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">struct_viewer</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">conformer_rmsd_threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">conformer_rmsd_backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;rdkit&quot;</span><span class="p">,</span>
+    <span class="n">conformer_rmsd_backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"rdkit"</span><span class="p">,</span>
     <span class="n">conformer_rmsd_kwargs</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Display one or many ProgramOutput objects.</span>
+<span class="w">    </span><span class="sd">"""Display one or many ProgramOutput objects.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        *results: The ProgramOutput objects to display.</span>
@@ -2499,9 +2446,9 @@ RMSD filtering function.</p>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        None. Displays the ProgramOutput objects in the Jupyter Notebook.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">width</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;width&quot;</span><span class="p">,</span> <span class="n">DEFAULT_WIDTH</span><span class="p">)</span>
-    <span class="n">height</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;height&quot;</span><span class="p">,</span> <span class="n">DEFAULT_HEIGHT</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">width</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">,</span> <span class="n">DEFAULT_WIDTH</span><span class="p">)</span>
+    <span class="n">height</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="n">DEFAULT_HEIGHT</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">results</span><span class="p">):</span>
         <span class="n">final_html</span> <span class="o">=</span> <span class="p">[]</span>
@@ -2526,45 +2473,45 @@ RMSD filtering function.</p>
                 <span class="n">energies_rel</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">conformer_energies_relative</span>
 
             <span class="n">structures</span> <span class="o">+=</span> <span class="n">conformers</span>
-            <span class="n">titles_extra</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Initial Structure&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span>
-                <span class="sa">f</span><span class="s2">&quot;Conformer </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">conformers</span><span class="p">))</span>
+            <span class="n">titles_extra</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Initial Structure"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span>
+                <span class="sa">f</span><span class="s2">"Conformer </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">conformers</span><span class="p">))</span>
             <span class="p">]</span>
-            <span class="n">subtitles</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Rel Energy: Unknown&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span>
-                <span class="s2">&quot;Rel Energy: Unknown&quot;</span>
+            <span class="n">subtitles</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Rel Energy: Unknown"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span>
+                <span class="s2">"Rel Energy: Unknown"</span>
                 <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">re</span><span class="p">)</span>
-                <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;Rel Energy: +</span><span class="si">{</span><span class="n">re</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">constants</span><span class="o">.</span><span class="n">HARTREE_TO_KCAL_PER_MOL</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> kcal/mol&quot;</span>
+                <span class="k">else</span> <span class="sa">f</span><span class="s2">"Rel Energy: +</span><span class="si">{</span><span class="n">re</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">constants</span><span class="o">.</span><span class="n">HARTREE_TO_KCAL_PER_MOL</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> kcal/mol"</span>
                 <span class="k">for</span> <span class="n">re</span> <span class="ow">in</span> <span class="n">energies_rel</span>
             <span class="p">]</span>
             <span class="n">conf_viewer</span> <span class="o">=</span> <span class="n">generate_structure_viewer_html</span><span class="p">(</span>
                 <span class="o">*</span><span class="n">structures</span><span class="p">,</span> <span class="n">titles_extra</span><span class="o">=</span><span class="n">titles_extra</span><span class="p">,</span> <span class="n">subtitles</span><span class="o">=</span><span class="n">subtitles</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
             <span class="p">)</span>
             <span class="n">final_html</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">conf_viewer</span><span class="p">)</span>
-            <span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">final_html</span><span class="p">)))</span>
+            <span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">final_html</span><span class="p">)))</span>
 
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># Create structure viewer</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">struct_viewer</span><span class="p">:</span>
-                <span class="n">structure_html</span> <span class="o">=</span> <span class="s2">&quot;struct_viewer = False&quot;</span>
+                <span class="n">structure_html</span> <span class="o">=</span> <span class="s2">"struct_viewer = False"</span>
             <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">input_data</span><span class="p">,</span> <span class="n">ProgramInput</span><span class="p">):</span>
-                <span class="n">structure_html</span> <span class="o">=</span> <span class="s2">&quot;No structure available.&quot;</span>
+                <span class="n">structure_html</span> <span class="o">=</span> <span class="s2">"No structure available."</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">titles_extra</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;titles_extra&quot;</span><span class="p">,</span> <span class="p">[])</span>
+                <span class="n">titles_extra</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"titles_extra"</span><span class="p">,</span> <span class="p">[])</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">title_extra</span> <span class="o">=</span> <span class="n">titles_extra</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
                 <span class="k">except</span> <span class="ne">IndexError</span><span class="p">:</span>
-                    <span class="n">title_extra</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+                    <span class="n">title_extra</span> <span class="o">=</span> <span class="s2">""</span>
 
                 <span class="c1"># Determine the Structure to use</span>
                 <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">results</span><span class="p">,</span> <span class="n">OptimizationData</span><span class="p">):</span>
                     <span class="n">for_viewer</span><span class="p">:</span> <span class="n">Structure</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Structure</span><span class="p">]</span>
                     <span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">frames</span><span class="p">:</span>
                         <span class="n">for_viewer</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">input_data</span><span class="o">.</span><span class="n">require_structure</span><span class="p">()</span>
-                        <span class="n">title_extra</span> <span class="o">+=</span> <span class="s2">&quot; (Initial Structure; no optimization steps)&quot;</span>
+                        <span class="n">title_extra</span> <span class="o">+=</span> <span class="s2">" (Initial Structure; no optimization steps)"</span>
                     <span class="k">elif</span> <span class="n">animate</span><span class="p">:</span>
                         <span class="n">for_viewer</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">structures</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="n">for_viewer</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">structures</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-                        <span class="n">title_extra</span> <span class="o">+=</span> <span class="s2">&quot; (Last Evaluated Structure)&quot;</span>
+                        <span class="n">title_extra</span> <span class="o">+=</span> <span class="s2">" (Last Evaluated Structure)"</span>
 
                 <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">results</span><span class="p">,</span> <span class="p">(</span><span class="n">PathData</span><span class="p">,</span> <span class="n">PathOptimizationData</span><span class="p">)):</span>
                     <span class="n">path</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">structures</span>
@@ -2573,10 +2520,10 @@ RMSD filtering function.</p>
                             <span class="n">result</span><span class="o">.</span><span class="n">input_data</span><span class="o">.</span><span class="n">structure</span>
                             <span class="ow">or</span> <span class="n">result</span><span class="o">.</span><span class="n">input_data</span><span class="o">.</span><span class="n">initial_chain</span>
                         <span class="p">)</span>
-                        <span class="n">title_extra</span> <span class="o">+=</span> <span class="s2">&quot; (Input; no path computed)&quot;</span>
+                        <span class="n">title_extra</span> <span class="o">+=</span> <span class="s2">" (Input; no path computed)"</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="n">for_viewer</span> <span class="o">=</span> <span class="n">path</span>
-                        <span class="n">title_extra</span> <span class="o">+=</span> <span class="s2">&quot; (Path)&quot;</span>
+                        <span class="n">title_extra</span> <span class="o">+=</span> <span class="s2">" (Path)"</span>
 
                 <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">results</span><span class="p">,</span> <span class="n">SinglePointData</span><span class="p">):</span>
                     <span class="n">for_viewer</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">input_data</span><span class="o">.</span><span class="n">require_structure</span><span class="p">()</span>
@@ -2585,7 +2532,7 @@ RMSD filtering function.</p>
                     <span class="n">for_viewer</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">input_data</span><span class="o">.</span><span class="n">require_structure</span><span class="p">()</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;Viewing of </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">results</span><span class="p">)</span><span class="si">}</span><span class="s2"> is not yet implemented.&quot;</span>
+                        <span class="sa">f</span><span class="s2">"Viewing of </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">results</span><span class="p">)</span><span class="si">}</span><span class="s2"> is not yet implemented."</span>
                     <span class="p">)</span>
 
                 <span class="n">structure_html</span> <span class="o">=</span> <span class="n">generate_structure_viewer_html</span><span class="p">(</span>
@@ -2603,25 +2550,25 @@ RMSD filtering function.</p>
                 <span class="n">data_html</span> <span class="o">=</span> <span class="n">generate_data_table</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">results</span><span class="p">)</span>
 
             <span class="n">final_html</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
-<span class="s2">        &lt;div style=&quot;text-align: center;&quot;&gt;</span>
-<span class="s2">            &lt;div style=&quot;display: flex; align-items: center; justify-content: </span>
-<span class="s2">                space-around;&quot;&gt;</span>
-<span class="s2">                &lt;div style=&quot;text-align: center; margin-right: 20px; flex: 1;&quot;&gt;</span>
-<span class="s2">                    &lt;div style=&quot;display: inline-block; text-align: center;&quot;&gt;</span>
+                <span class="sa">f</span><span class="s2">"""</span>
+<span class="s2">        &lt;div style="text-align: center;"&gt;</span>
+<span class="s2">            &lt;div style="display: flex; align-items: center; justify-content: </span>
+<span class="s2">                space-around;"&gt;</span>
+<span class="s2">                &lt;div style="text-align: center; margin-right: 20px; flex: 1;"&gt;</span>
+<span class="s2">                    &lt;div style="display: inline-block; text-align: center;"&gt;</span>
 <span class="s2">                        </span><span class="si">{</span><span class="n">structure_html</span><span class="si">}</span>
 <span class="s2">                    &lt;/div&gt;</span>
 <span class="s2">                &lt;/div&gt;</span>
-<span class="s2">                &lt;div style=&quot;width: </span><span class="si">{</span><span class="n">width</span><span class="si">}</span><span class="s2">px; height: </span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s2">px; text-align: center; </span>
-<span class="s2">                    margin-left: 20px; flex: 1; overflow: auto;&quot;&gt;</span>
+<span class="s2">                &lt;div style="width: </span><span class="si">{</span><span class="n">width</span><span class="si">}</span><span class="s2">px; height: </span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s2">px; text-align: center; </span>
+<span class="s2">                    margin-left: 20px; flex: 1; overflow: auto;"&gt;</span>
 <span class="s2">                    </span><span class="si">{</span><span class="n">data_html</span><span class="si">}</span>
 <span class="s2">                &lt;/div&gt;</span>
 <span class="s2">            &lt;/div&gt;</span>
 <span class="s2">        &lt;/div&gt;</span>
-<span class="s2">                &quot;&quot;&quot;</span>
+<span class="s2">                """</span>
             <span class="p">)</span>
 
-            <span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">final_html</span><span class="p">)))</span>
+            <span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">final_html</span><span class="p">)))</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2636,9 +2583,7 @@ RMSD filtering function.</p>
 
 
 <a href="#qcdata.view.structures" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">structures</span><span class="p">(</span>
-    <span class="o">*</span><span class="n">structs</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../structure/#qcdata.Structure">Structure</a></span> <span class="o">|</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" href="../structure/#qcdata.Structure">Structure</a></span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">structures</span><span class="p">(</span><span class="o">*</span><span class="n">structs</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../structure/#qcdata.Structure">Structure</a></span> <span class="o">|</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" href="../structure/#qcdata.Structure">Structure</a></span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2717,7 +2662,7 @@ passed the structures will be animated.</p>
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/view.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">642</span>
 <span class="normal">643</span>
@@ -2737,7 +2682,7 @@ passed the structures will be animated.</p>
     <span class="o">*</span><span class="n">structs</span><span class="p">:</span> <span class="n">Structure</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Structure</span><span class="p">],</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Display one or many Structure objects.</span>
+<span class="w">    </span><span class="sd">"""Display one or many Structure objects.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        *structs: The Structure objects or list of objects to display. If a list is</span>
@@ -2746,7 +2691,7 @@ passed the structures will be animated.</p>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        None. Displays the structures in the Jupyter Notebook.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="n">generate_structure_viewer_html</span><span class="p">(</span><span class="o">*</span><span class="n">structs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)))</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -2762,22 +2707,7 @@ passed the structures will be animated.</p>
 
 
 <a href="#qcdata.view.generate_structure_viewer_html" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">generate_structure_viewer_html</span><span class="p">(</span>
-    <span class="o">*</span><span class="n">structs</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../structure/#qcdata.Structure">Structure</a></span> <span class="o">|</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" href="../structure/#qcdata.Structure">Structure</a></span><span class="p">],</span>
-    <span class="n">width</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">height</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">titles</span><span class="p">:</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">subtitles</span><span class="p">:</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">titles_extra</span><span class="p">:</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">subtitles_extra</span><span class="p">:</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">distances</span><span class="p">:</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="tuple">tuple</span></span><span class="p">[</span><span class="n"><span title="int">int</span></span><span class="p">,</span> <span class="n"><span title="int">int</span></span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">length_unit</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../lengthunit/#qcdata.LengthUnit">LengthUnit</a></span> <span class="o">=</span> <span class="n"><span title="qcdata.LengthUnit.BOHR">BOHR</span></span><span class="p">,</span>
-    <span class="n">style</span><span class="p">:</span> <span class="n"><span title="dict">dict</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">show_indices</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">same_viewer</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">view_2d</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">interval</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">generate_structure_viewer_html</span><span class="p">(</span><span class="o">*</span><span class="n">structs</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../structure/#qcdata.Structure">Structure</a></span> <span class="o">|</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" href="../structure/#qcdata.Structure">Structure</a></span><span class="p">],</span> <span class="n">width</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">titles</span><span class="p">:</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">subtitles</span><span class="p">:</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">titles_extra</span><span class="p">:</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">subtitles_extra</span><span class="p">:</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">distances</span><span class="p">:</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="tuple">tuple</span></span><span class="p">[</span><span class="n"><span title="int">int</span></span><span class="p">,</span> <span class="n"><span title="int">int</span></span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">length_unit</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../lengthunit/#qcdata.LengthUnit">LengthUnit</a></span> <span class="o">=</span> <span class="n"><span title="qcdata.LengthUnit.BOHR">BOHR</span></span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="n"><span title="dict">dict</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">show_indices</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">same_viewer</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">view_2d</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">interval</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3078,7 +3008,7 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/view.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 80</span>
 <span class="normal"> 81</span>
@@ -3319,7 +3249,7 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
     <span class="n">view_2d</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">interval</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generate the core HTML viewer for one or more Structures.</span>
+<span class="w">    </span><span class="sd">"""Generate the core HTML viewer for one or more Structures.</span>
 
 <span class="sd">    Structures are rendered in 3D with py3Dmol or as 2D PNG images. These keywords</span>
 <span class="sd">    may be passed to high level viewer functions.</span>
@@ -3337,7 +3267,7 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
 <span class="sd">            text after an autogenerated subtitle such as relative energy.</span>
 <span class="sd">        distances: A list of tuples of atom indices to display distances between.</span>
 <span class="sd">        length_unit: The units to display the distances in. Defaults to bohr. May</span>
-<span class="sd">            pass &#39;angstrom&#39; to display in angstroms.</span>
+<span class="sd">            pass 'angstrom' to display in angstroms.</span>
 <span class="sd">        style: A dictionary of styles to apply to the viewer (for py3Dmol). Should be a</span>
 <span class="sd">            dictionary for AtomStyleSpec &lt;https://3dmol.org/doc/AtomStyleSpec.html&gt;</span>
 <span class="sd">        show_indices: Whether to show the atom indices in the viewer.</span>
@@ -3351,7 +3281,7 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: If a list of Structures is passed and view_2d is True.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Set defaults</span>
     <span class="n">width</span> <span class="o">=</span> <span class="n">width</span> <span class="ow">or</span> <span class="n">DEFAULT_WIDTH</span>
     <span class="n">height</span> <span class="o">=</span> <span class="n">height</span> <span class="ow">or</span> <span class="n">DEFAULT_HEIGHT</span>
@@ -3363,7 +3293,7 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
 
     <span class="c1"># Start HTML with flex container</span>
     <span class="n">html_parts</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s1">&#39;&lt;div style=&quot;display: flex; flex-wrap: wrap; justify-content: center;&quot;&gt;&#39;</span>
+        <span class="s1">'&lt;div style="display: flex; flex-wrap: wrap; justify-content: center;"&gt;'</span>
     <span class="p">]</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">view_2d</span><span class="p">:</span>
@@ -3389,33 +3319,33 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">name</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">ids</span><span class="o">.</span><span class="n">name</span>
 
-        <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">title</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="n">title_extra</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">title_extra</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="n">subtitle</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">subtitle</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="n">subtitle_extra</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">subtitle_extra</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">title</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">title_extra</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">title_extra</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">subtitle</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">subtitle</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">subtitle_extra</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">subtitle_extra</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">"</span>
 
         <span class="k">if</span> <span class="n">view_2d</span><span class="p">:</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">struct</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="s2">&quot;Cannot display multiple 2D structures in one viewer. Do not submit&quot;</span>
-                    <span class="s2">&quot; Structures in a list. If you want to view multiple structures, &quot;</span>
-                    <span class="s2">&quot;unpack your list with *my_list_of_structures.&quot;</span>
+                    <span class="s2">"Cannot display multiple 2D structures in one viewer. Do not submit"</span>
+                    <span class="s2">" Structures in a list. If you want to view multiple structures, "</span>
+                    <span class="s2">"unpack your list with *my_list_of_structures."</span>
                 <span class="p">)</span>
             <span class="n">adjusted_width</span><span class="p">,</span> <span class="n">adjusted_height</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">width</span> <span class="o">*</span> <span class="mf">0.75</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">height</span> <span class="o">*</span> <span class="mf">0.75</span><span class="p">)</span>
             <span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">ids</span><span class="o">.</span><span class="n">smiles</span> <span class="ow">or</span> <span class="n">structure_to_smiles</span><span class="p">(</span><span class="n">struct</span><span class="p">))</span>
             <span class="n">img</span> <span class="o">=</span> <span class="n">Draw</span><span class="o">.</span><span class="n">MolToImage</span><span class="p">(</span><span class="n">mol</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">adjusted_width</span><span class="p">,</span> <span class="n">adjusted_height</span><span class="p">))</span>
             <span class="n">buf</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">()</span>
-            <span class="n">img</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;PNG&quot;</span><span class="p">)</span>
-            <span class="n">img_str</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">buf</span><span class="o">.</span><span class="n">getvalue</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+            <span class="n">img</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"PNG"</span><span class="p">)</span>
+            <span class="n">img_str</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">buf</span><span class="o">.</span><span class="n">getvalue</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
 
             <span class="n">html_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s1">&#39;&lt;div style=&quot;margin: 10px; text-align: center; padding: 15px; width: &#39;</span>
-                <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">adjusted_width</span><span class="si">}</span><span class="s1">px; height: </span><span class="si">{</span><span class="n">adjusted_height</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">60</span><span class="si">}</span><span class="s1">px;&quot;&gt;&#39;</span>
-                <span class="sa">f</span><span class="s2">&quot;&lt;h2&gt;</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">title_extra</span><span class="si">}</span><span class="s2">&lt;/h2&gt;&quot;</span>
-                <span class="sa">f</span><span class="s1">&#39;&lt;img src=&quot;data:image/png;base64,</span><span class="si">{</span><span class="n">img_str</span><span class="si">}</span><span class="s1">&quot; width=&quot;</span><span class="si">{</span><span class="n">adjusted_width</span><span class="si">}</span><span class="s1">&quot; &#39;</span>
-                <span class="sa">f</span><span class="s1">&#39;height=&quot;</span><span class="si">{</span><span class="n">adjusted_height</span><span class="si">}</span><span class="s1">&quot;/&gt;&#39;</span>
-                <span class="sa">f</span><span class="s2">&quot;&lt;h4&gt;</span><span class="si">{</span><span class="n">subtitle</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">subtitle_extra</span><span class="si">}</span><span class="s2">&lt;/h4&gt;&quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;&lt;/div&gt;&quot;</span>
+                <span class="sa">f</span><span class="s1">'&lt;div style="margin: 10px; text-align: center; padding: 15px; width: '</span>
+                <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">adjusted_width</span><span class="si">}</span><span class="s1">px; height: </span><span class="si">{</span><span class="n">adjusted_height</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">60</span><span class="si">}</span><span class="s1">px;"&gt;'</span>
+                <span class="sa">f</span><span class="s2">"&lt;h2&gt;</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">title_extra</span><span class="si">}</span><span class="s2">&lt;/h2&gt;"</span>
+                <span class="sa">f</span><span class="s1">'&lt;img src="data:image/png;base64,</span><span class="si">{</span><span class="n">img_str</span><span class="si">}</span><span class="s1">" width="</span><span class="si">{</span><span class="n">adjusted_width</span><span class="si">}</span><span class="s1">" '</span>
+                <span class="sa">f</span><span class="s1">'height="</span><span class="si">{</span><span class="n">adjusted_height</span><span class="si">}</span><span class="s1">"/&gt;'</span>
+                <span class="sa">f</span><span class="s2">"&lt;h4&gt;</span><span class="si">{</span><span class="n">subtitle</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">subtitle_extra</span><span class="si">}</span><span class="s2">&lt;/h4&gt;"</span>
+                <span class="sa">f</span><span class="s2">"&lt;/div&gt;"</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">same_viewer</span><span class="p">:</span>
@@ -3423,45 +3353,45 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
                 <span class="n">viewer_kwargs</span> <span class="o">=</span> <span class="p">{}</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="c1"># Sets the viewer to the correct grid position</span>
-                <span class="n">viewer_kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;viewer&quot;</span><span class="p">:</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mi">2</span><span class="p">)}</span>
+                <span class="n">viewer_kwargs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"viewer"</span><span class="p">:</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mi">2</span><span class="p">)}</span>
 
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">struct</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>  <span class="c1"># Animate lists of structures</span>
-                <span class="n">combined_xyz</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">to_xyz</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">struct</span><span class="p">)</span>
-                <span class="n">viewer</span><span class="o">.</span><span class="n">addModelsAsFrames</span><span class="p">(</span><span class="n">combined_xyz</span><span class="p">,</span> <span class="s2">&quot;xyz&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">viewer_kwargs</span><span class="p">)</span>
+                <span class="n">combined_xyz</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">to_xyz</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">struct</span><span class="p">)</span>
+                <span class="n">viewer</span><span class="o">.</span><span class="n">addModelsAsFrames</span><span class="p">(</span><span class="n">combined_xyz</span><span class="p">,</span> <span class="s2">"xyz"</span><span class="p">,</span> <span class="o">**</span><span class="n">viewer_kwargs</span><span class="p">)</span>
                 <span class="n">viewer</span><span class="o">.</span><span class="n">animate</span><span class="p">(</span>
-                    <span class="p">{</span><span class="s2">&quot;loop&quot;</span><span class="p">:</span> <span class="s2">&quot;forward&quot;</span><span class="p">,</span> <span class="s2">&quot;interval&quot;</span><span class="p">:</span> <span class="n">interval</span><span class="p">},</span> <span class="o">**</span><span class="n">viewer_kwargs</span>
+                    <span class="p">{</span><span class="s2">"loop"</span><span class="p">:</span> <span class="s2">"forward"</span><span class="p">,</span> <span class="s2">"interval"</span><span class="p">:</span> <span class="n">interval</span><span class="p">},</span> <span class="o">**</span><span class="n">viewer_kwargs</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">viewer</span><span class="o">.</span><span class="n">addModel</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">to_xyz</span><span class="p">(),</span> <span class="s2">&quot;xyz&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">viewer_kwargs</span><span class="p">)</span>
+                <span class="n">viewer</span><span class="o">.</span><span class="n">addModel</span><span class="p">(</span><span class="n">struct</span><span class="o">.</span><span class="n">to_xyz</span><span class="p">(),</span> <span class="s2">"xyz"</span><span class="p">,</span> <span class="o">**</span><span class="n">viewer_kwargs</span><span class="p">)</span>
 
             <span class="n">viewer</span><span class="o">.</span><span class="n">addLabel</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">title_extra</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">title_extra</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
-                    <span class="s2">&quot;alignment&quot;</span><span class="p">:</span> <span class="s2">&quot;topCenter&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;fontSize&quot;</span><span class="p">:</span> <span class="mi">24</span><span class="p">,</span>
-                    <span class="s2">&quot;backgroundOpacity&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-                    <span class="s2">&quot;fontColor&quot;</span><span class="p">:</span> <span class="s2">&quot;black&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;useScreen&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                    <span class="s2">"position"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+                    <span class="s2">"alignment"</span><span class="p">:</span> <span class="s2">"topCenter"</span><span class="p">,</span>
+                    <span class="s2">"fontSize"</span><span class="p">:</span> <span class="mi">24</span><span class="p">,</span>
+                    <span class="s2">"backgroundOpacity"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+                    <span class="s2">"fontColor"</span><span class="p">:</span> <span class="s2">"black"</span><span class="p">,</span>
+                    <span class="s2">"useScreen"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
                 <span class="p">},</span>
                 <span class="o">**</span><span class="n">viewer_kwargs</span><span class="p">,</span>
             <span class="p">)</span>
 
             <span class="n">viewer</span><span class="o">.</span><span class="n">addLabel</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">subtitle</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">subtitle_extra</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">subtitle</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">subtitle_extra</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">height</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
-                    <span class="s2">&quot;alignment&quot;</span><span class="p">:</span> <span class="s2">&quot;bottomCenter&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;fontSize&quot;</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span>
-                    <span class="s2">&quot;backgroundOpacity&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-                    <span class="s2">&quot;fontColor&quot;</span><span class="p">:</span> <span class="s2">&quot;black&quot;</span><span class="p">,</span>
-                    <span class="s2">&quot;useScreen&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                    <span class="s2">"position"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">height</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+                    <span class="s2">"alignment"</span><span class="p">:</span> <span class="s2">"bottomCenter"</span><span class="p">,</span>
+                    <span class="s2">"fontSize"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span>
+                    <span class="s2">"backgroundOpacity"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+                    <span class="s2">"fontColor"</span><span class="p">:</span> <span class="s2">"black"</span><span class="p">,</span>
+                    <span class="s2">"useScreen"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
                 <span class="p">},</span>
                 <span class="o">**</span><span class="n">viewer_kwargs</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="k">if</span> <span class="n">distances</span><span class="p">:</span>
                 <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">struct</span><span class="p">,</span> <span class="n">Structure</span><span class="p">),</span> <span class="p">(</span>
-                    <span class="s2">&quot;Displaying distances for lists of structures is not yet implemented&quot;</span>
+                    <span class="s2">"Displaying distances for lists of structures is not yet implemented"</span>
                 <span class="p">)</span>
                 <span class="k">for</span> <span class="n">atom1</span><span class="p">,</span> <span class="n">atom2</span> <span class="ow">in</span> <span class="n">distances</span><span class="p">:</span>
                     <span class="n">a1_coords</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">geometry_angstrom</span><span class="p">[</span><span class="n">atom1</span><span class="p">]</span>
@@ -3469,40 +3399,40 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
                     <span class="c1"># Add line between the two atoms</span>
                     <span class="n">viewer</span><span class="o">.</span><span class="n">addLine</span><span class="p">(</span>
                         <span class="p">{</span>
-                            <span class="s2">&quot;start&quot;</span><span class="p">:</span> <span class="p">{</span>
-                                <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">a1_coords</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-                                <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">a1_coords</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-                                <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="n">a1_coords</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+                            <span class="s2">"start"</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="s2">"x"</span><span class="p">:</span> <span class="n">a1_coords</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                                <span class="s2">"y"</span><span class="p">:</span> <span class="n">a1_coords</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                                <span class="s2">"z"</span><span class="p">:</span> <span class="n">a1_coords</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
                             <span class="p">},</span>
-                            <span class="s2">&quot;end&quot;</span><span class="p">:</span> <span class="p">{</span>
-                                <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">a2_coords</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-                                <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">a2_coords</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-                                <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="n">a2_coords</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+                            <span class="s2">"end"</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="s2">"x"</span><span class="p">:</span> <span class="n">a2_coords</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                                <span class="s2">"y"</span><span class="p">:</span> <span class="n">a2_coords</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                                <span class="s2">"z"</span><span class="p">:</span> <span class="n">a2_coords</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
                             <span class="p">},</span>
-                            <span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="s2">&quot;red&quot;</span><span class="p">,</span>
-                            <span class="s2">&quot;linewidth&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+                            <span class="s2">"color"</span><span class="p">:</span> <span class="s2">"red"</span><span class="p">,</span>
+                            <span class="s2">"linewidth"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
                         <span class="p">},</span>
                         <span class="o">**</span><span class="n">viewer_kwargs</span><span class="p">,</span>
                     <span class="p">)</span>
                     <span class="c1"># Add a label showing the distance</span>
                     <span class="n">midpoint</span> <span class="o">=</span> <span class="p">(</span><span class="n">a1_coords</span> <span class="o">+</span> <span class="n">a2_coords</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
                     <span class="n">distance</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">distance</span><span class="p">(</span><span class="n">atom1</span><span class="p">,</span> <span class="n">atom2</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="n">length_unit</span><span class="p">)</span>
-                    <span class="n">unit</span> <span class="o">=</span> <span class="s2">&quot;a₀&quot;</span>
+                    <span class="n">unit</span> <span class="o">=</span> <span class="s2">"a₀"</span>
 
                     <span class="k">if</span> <span class="n">length_unit</span> <span class="o">==</span> <span class="n">LengthUnit</span><span class="o">.</span><span class="n">ANGSTROM</span><span class="p">:</span>
-                        <span class="n">unit</span> <span class="o">=</span> <span class="s2">&quot;Å&quot;</span>
+                        <span class="n">unit</span> <span class="o">=</span> <span class="s2">"Å"</span>
 
                     <span class="n">viewer</span><span class="o">.</span><span class="n">addLabel</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">distance</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">distance</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
                         <span class="p">{</span>
-                            <span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="p">{</span>
-                                <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">midpoint</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-                                <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">midpoint</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-                                <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="n">midpoint</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+                            <span class="s2">"position"</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="s2">"x"</span><span class="p">:</span> <span class="n">midpoint</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                                <span class="s2">"y"</span><span class="p">:</span> <span class="n">midpoint</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                                <span class="s2">"z"</span><span class="p">:</span> <span class="n">midpoint</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
                             <span class="p">},</span>
-                            <span class="s2">&quot;backgroundColor&quot;</span><span class="p">:</span> <span class="s2">&quot;white&quot;</span><span class="p">,</span>
-                            <span class="s2">&quot;fontSize&quot;</span><span class="p">:</span> <span class="mi">14</span><span class="p">,</span>
-                            <span class="s2">&quot;fontColor&quot;</span><span class="p">:</span> <span class="s2">&quot;black&quot;</span><span class="p">,</span>
+                            <span class="s2">"backgroundColor"</span><span class="p">:</span> <span class="s2">"white"</span><span class="p">,</span>
+                            <span class="s2">"fontSize"</span><span class="p">:</span> <span class="mi">14</span><span class="p">,</span>
+                            <span class="s2">"fontColor"</span><span class="p">:</span> <span class="s2">"black"</span><span class="p">,</span>
                         <span class="p">},</span>
                         <span class="o">**</span><span class="n">viewer_kwargs</span><span class="p">,</span>
                     <span class="p">)</span>
@@ -3516,17 +3446,17 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
                 <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">coord</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ang_geom</span><span class="p">):</span>
                     <span class="n">viewer</span><span class="o">.</span><span class="n">addLabel</span><span class="p">(</span>
                         <span class="nb">str</span><span class="p">(</span><span class="n">j</span><span class="p">),</span>
-                        <span class="p">{</span><span class="s2">&quot;position&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">coord</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">coord</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="n">coord</span><span class="p">[</span><span class="mi">2</span><span class="p">]}},</span>
+                        <span class="p">{</span><span class="s2">"position"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">coord</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"y"</span><span class="p">:</span> <span class="n">coord</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"z"</span><span class="p">:</span> <span class="n">coord</span><span class="p">[</span><span class="mi">2</span><span class="p">]}},</span>
                         <span class="o">**</span><span class="n">viewer_kwargs</span><span class="p">,</span>
                     <span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">view_2d</span><span class="p">:</span>
-        <span class="n">viewer</span><span class="o">.</span><span class="n">setStyle</span><span class="p">(</span><span class="n">style</span> <span class="ow">or</span> <span class="p">{</span><span class="s2">&quot;stick&quot;</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">&quot;sphere&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;scale&quot;</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">}})</span>
+        <span class="n">viewer</span><span class="o">.</span><span class="n">setStyle</span><span class="p">(</span><span class="n">style</span> <span class="ow">or</span> <span class="p">{</span><span class="s2">"stick"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"sphere"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"scale"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">}})</span>
         <span class="n">viewer</span><span class="o">.</span><span class="n">zoomTo</span><span class="p">()</span>
-        <span class="n">html_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">viewer</span><span class="o">.</span><span class="n">write_html</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">html_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">viewer</span><span class="o">.</span><span class="n">write_html</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    <span class="n">html_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&lt;/div&gt;&quot;</span><span class="p">)</span>
-    <span class="k">return</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">html_parts</span><span class="p">)</span>
+    <span class="n">html_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"&lt;/div&gt;"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">html_parts</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -3603,7 +3533,7 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/view.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">372</span>
 <span class="normal">373</span>
@@ -3722,15 +3652,15 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
 <span class="normal">486</span>
 <span class="normal">487</span>
 <span class="normal">488</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">generate_output_table</span><span class="p">(</span><span class="o">*</span><span class="n">results</span><span class="p">:</span> <span class="n">ProgramOutput</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generate an HTML table displaying the basic parameters for ProgramOutput objects.</span>
+<span class="w">    </span><span class="sd">"""Generate an HTML table displaying the basic parameters for ProgramOutput objects.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        *results: The ProgramOutput objects to display.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        str: A string of HTML displaying the ProgramOutput objects in a table.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">styles</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="sd">    """</span>
+    <span class="n">styles</span> <span class="o">=</span> <span class="s2">"""</span>
 <span class="s2">    &lt;style&gt;</span>
 <span class="s2">        table {</span>
 <span class="s2">            border-collapse: collapse;</span>
@@ -3754,9 +3684,9 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
 <span class="s2">            white-space: nowrap;</span>
 <span class="s2">        }</span>
 <span class="s2">    &lt;/style&gt;</span>
-<span class="s2">    &quot;&quot;&quot;</span>
+<span class="s2">    """</span>
 
-    <span class="n">table_header</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+    <span class="n">table_header</span> <span class="o">=</span> <span class="s2">"""</span>
 <span class="s2">    &lt;table&gt;</span>
 <span class="s2">        &lt;tr&gt;</span>
 <span class="s2">            &lt;th&gt;Structure&lt;/th&gt;</span>
@@ -3767,18 +3697,18 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
 <span class="s2">            &lt;th&gt;Result Program&lt;/th&gt;</span>
 <span class="s2">            &lt;th&gt;Model&lt;/th&gt;</span>
 <span class="s2">            &lt;th&gt;Keywords&lt;/th&gt;</span>
-<span class="s2">    &quot;&quot;&quot;</span>
+<span class="s2">    """</span>
     <span class="n">has_files</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">input_data</span><span class="o">.</span><span class="n">files</span> <span class="k">for</span> <span class="n">res</span> <span class="ow">in</span> <span class="n">results</span><span class="p">)</span>
     <span class="n">has_subprograms</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span>
         <span class="nb">isinstance</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">input_data</span><span class="p">,</span> <span class="n">ProgramInput</span><span class="p">)</span> <span class="ow">and</span> <span class="n">res</span><span class="o">.</span><span class="n">input_data</span><span class="o">.</span><span class="n">subprograms</span>
         <span class="k">for</span> <span class="n">res</span> <span class="ow">in</span> <span class="n">results</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="n">has_files</span><span class="p">:</span>
-        <span class="n">table_header</span> <span class="o">+=</span> <span class="s2">&quot;&lt;th&gt;Input Files&lt;/th&gt;&quot;</span>
+        <span class="n">table_header</span> <span class="o">+=</span> <span class="s2">"&lt;th&gt;Input Files&lt;/th&gt;"</span>
 
     <span class="k">if</span> <span class="n">has_subprograms</span><span class="p">:</span>
-        <span class="n">table_header</span> <span class="o">+=</span> <span class="s2">&quot;&lt;th&gt;Subprograms&lt;/th&gt;&quot;</span>
-    <span class="n">table_header</span> <span class="o">+=</span> <span class="s2">&quot;&lt;/tr&gt;&quot;</span>
+        <span class="n">table_header</span> <span class="o">+=</span> <span class="s2">"&lt;th&gt;Subprograms&lt;/th&gt;"</span>
+    <span class="n">table_header</span> <span class="o">+=</span> <span class="s2">"&lt;/tr&gt;"</span>
 
     <span class="n">table_rows</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">res</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
@@ -3789,55 +3719,55 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
         <span class="k">if</span> <span class="n">structured</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">subject</span> <span class="o">=</span> <span class="n">structured</span><span class="o">.</span><span class="n">structure</span> <span class="ow">or</span> <span class="n">structured</span><span class="o">.</span><span class="n">initial_chain</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">success_style</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="s1">&#39;style=&quot;color: green; font-weight: bold;&quot;&#39;</span>
+            <span class="s1">'style="color: green; font-weight: bold;"'</span>
             <span class="k">if</span> <span class="n">res</span><span class="o">.</span><span class="n">success</span>
-            <span class="k">else</span> <span class="s1">&#39;style=&quot;color: red; font-weight: bold;&quot;&#39;</span>
+            <span class="k">else</span> <span class="s1">'style="color: red; font-weight: bold;"'</span>
         <span class="p">)</span>
-        <span class="n">base_row</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+        <span class="n">base_row</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""</span>
 <span class="s2">        &lt;tr&gt;</span>
 <span class="s2">            &lt;td&gt;</span><span class="si">{</span>
 <span class="w">            </span><span class="n">generate_dictionary_string</span><span class="p">(</span>
 <span class="w">                </span><span class="p">{</span>
-<span class="w">                    </span><span class="s2">&quot;charge&quot;</span><span class="p">:</span><span class="w"> </span><span class="n">subject</span><span class="o">.</span><span class="n">charge</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;multiplicity&quot;</span><span class="p">:</span><span class="w"> </span><span class="n">subject</span><span class="o">.</span><span class="n">multiplicity</span><span class="p">,</span>
-<span class="w">                    </span><span class="s2">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="n">subject</span><span class="o">.</span><span class="n">ids</span><span class="o">.</span><span class="n">name</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"charge"</span><span class="p">:</span><span class="w"> </span><span class="n">subject</span><span class="o">.</span><span class="n">charge</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"multiplicity"</span><span class="p">:</span><span class="w"> </span><span class="n">subject</span><span class="o">.</span><span class="n">multiplicity</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"name"</span><span class="p">:</span><span class="w"> </span><span class="n">subject</span><span class="o">.</span><span class="n">ids</span><span class="o">.</span><span class="n">name</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">            </span><span class="p">)</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">subject</span>
-<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="s2">""</span>
 <span class="w">        </span><span class="si">}</span><span class="s2">&lt;/td&gt;</span>
 <span class="s2">            &lt;td </span><span class="si">{</span><span class="n">success_style</span><span class="si">}</span><span class="s2">&gt;</span><span class="si">{</span><span class="n">res</span><span class="o">.</span><span class="n">success</span><span class="si">}</span><span class="s2">&lt;/td&gt;</span>
 <span class="s2">            &lt;td&gt; </span><span class="si">{</span>
 <span class="w">            </span><span class="n">_format_time</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">execution</span><span class="o">.</span><span class="n">wall_time</span><span class="p">)</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">res</span><span class="o">.</span><span class="n">execution</span><span class="o">.</span><span class="n">wall_time</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="kc">None</span>
-<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="s2">&quot;No timing data&quot;</span>
+<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="s2">"No timing data"</span>
 <span class="w">        </span><span class="si">}</span><span class="s2">&lt;/td&gt;</span>
-<span class="s2">            &lt;td&gt;</span><span class="si">{</span><span class="n">structured</span><span class="o">.</span><span class="n">calctype</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">structured</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="si">}</span><span class="s2">&lt;/td&gt;</span>
+<span class="s2">            &lt;td&gt;</span><span class="si">{</span><span class="n">structured</span><span class="o">.</span><span class="n">calctype</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">structured</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s2">""</span><span class="si">}</span><span class="s2">&lt;/td&gt;</span>
 <span class="s2">            &lt;td&gt;</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">input_data</span><span class="o">.</span><span class="n">program</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/td&gt;</span>
 <span class="s2">            &lt;td&gt;</span><span class="si">{</span>
-<span class="w">            </span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">res</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">provenance</span><span class="o">.</span><span class="n">program</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">res</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">provenance</span><span class="o">.</span><span class="n">program_version</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="w">            </span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">res</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">provenance</span><span class="o">.</span><span class="n">program</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">res</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">provenance</span><span class="o">.</span><span class="n">program_version</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">        </span><span class="si">}</span><span class="s2">&lt;/td&gt;</span>
 <span class="s2">            &lt;td&gt;</span><span class="si">{</span>
 <span class="w">            </span><span class="n">generate_dictionary_string</span><span class="p">(</span>
-<span class="w">                </span><span class="n">structured</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">exclude</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;extras&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;qcdata_version&quot;</span><span class="p">})</span>
+<span class="w">                </span><span class="n">structured</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">exclude</span><span class="o">=</span><span class="p">{</span><span class="s2">"extras"</span><span class="p">,</span><span class="w"> </span><span class="s2">"qcdata_version"</span><span class="p">})</span>
 <span class="w">            </span><span class="p">)</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">structured</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">structured</span><span class="o">.</span><span class="n">model</span>
-<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+<span class="w">            </span><span class="k">else</span><span class="w"> </span><span class="s2">""</span>
 <span class="w">        </span><span class="si">}</span><span class="s2">&lt;/td&gt;</span>
 <span class="s2">            &lt;td&gt;</span><span class="si">{</span>
-<span class="w">            </span><span class="n">generate_dictionary_string</span><span class="p">(</span><span class="n">structured</span><span class="o">.</span><span class="n">keywords</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">structured</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+<span class="w">            </span><span class="n">generate_dictionary_string</span><span class="p">(</span><span class="n">structured</span><span class="o">.</span><span class="n">keywords</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">structured</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s2">""</span>
 <span class="w">        </span><span class="si">}</span><span class="s2">&lt;/td&gt;</span>
-<span class="s2">        &quot;&quot;&quot;</span>
+<span class="s2">        """</span>
         <span class="k">if</span> <span class="n">has_files</span><span class="p">:</span>
-            <span class="n">base_row</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;&lt;td&gt;</span><span class="si">{</span><span class="n">generate_files_string</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">input_data</span><span class="o">.</span><span class="n">files</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/td&gt;&quot;</span>
+            <span class="n">base_row</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"&lt;td&gt;</span><span class="si">{</span><span class="n">generate_files_string</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">input_data</span><span class="o">.</span><span class="n">files</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/td&gt;"</span>
 
         <span class="k">if</span> <span class="n">has_subprograms</span><span class="p">:</span>
-            <span class="n">base_row</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;&lt;td&gt;</span><span class="si">{</span><span class="n">generate_subprograms_string</span><span class="p">(</span><span class="n">structured</span><span class="o">.</span><span class="n">subprograms</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">structured</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="si">}</span><span class="s2">&lt;/td&gt;&quot;</span>
-        <span class="n">base_row</span> <span class="o">+=</span> <span class="s2">&quot;&lt;/tr&gt;&quot;</span>
+            <span class="n">base_row</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"&lt;td&gt;</span><span class="si">{</span><span class="n">generate_subprograms_string</span><span class="p">(</span><span class="n">structured</span><span class="o">.</span><span class="n">subprograms</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">structured</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">&lt;/td&gt;"</span>
+        <span class="n">base_row</span> <span class="o">+=</span> <span class="s2">"&lt;/tr&gt;"</span>
         <span class="n">table_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">base_row</span><span class="p">)</span>
 
-    <span class="n">table_footer</span> <span class="o">=</span> <span class="s2">&quot;&lt;/table&gt;&quot;</span>
-    <span class="k">return</span> <span class="n">styles</span> <span class="o">+</span> <span class="n">table_header</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">table_rows</span><span class="p">)</span> <span class="o">+</span> <span class="n">table_footer</span>
+    <span class="n">table_footer</span> <span class="o">=</span> <span class="s2">"&lt;/table&gt;"</span>
+    <span class="k">return</span> <span class="n">styles</span> <span class="o">+</span> <span class="n">table_header</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">table_rows</span><span class="p">)</span> <span class="o">+</span> <span class="n">table_footer</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -3852,11 +3782,7 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
 
 
 <a href="#qcdata.view.generate_optimization_plot" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">generate_optimization_plot</span><span class="p">(</span>
-    <span class="n">prog_output</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../outputs/#qcdata.ProgramOutput">ProgramOutput</a></span><span class="p">,</span>
-    <span class="n">figsize</span><span class="p">:</span> <span class="n"><span title="tuple">tuple</span></span><span class="p">[</span><span class="n"><span title="float">float</span></span><span class="p">,</span> <span class="n"><span title="float">float</span></span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">6.4</span><span class="p">,</span> <span class="mf">4.8</span><span class="p">),</span>
-    <span class="n">grid</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">generate_optimization_plot</span><span class="p">(</span><span class="n">prog_output</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../outputs/#qcdata.ProgramOutput">ProgramOutput</a></span><span class="p">,</span> <span class="n">figsize</span><span class="p">:</span> <span class="n"><span title="tuple">tuple</span></span><span class="p">[</span><span class="n"><span title="float">float</span></span><span class="p">,</span> <span class="n"><span title="float">float</span></span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">6.4</span><span class="p">,</span> <span class="mf">4.8</span><span class="p">),</span> <span class="n">grid</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3950,7 +3876,7 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/view.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">491</span>
 <span class="normal">492</span>
@@ -4019,7 +3945,7 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
     <span class="n">figsize</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">6.4</span><span class="p">,</span> <span class="mf">4.8</span><span class="p">),</span>
     <span class="n">grid</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generate a plot of the energy optimization by cycle for a single ProgramOutput.</span>
+<span class="w">    </span><span class="sd">"""Generate a plot of the energy optimization by cycle for a single ProgramOutput.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        prog_output: The ProgramOutput to generate the plot for.</span>
@@ -4028,10 +3954,10 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        str: A string of HTML displaying the plot as a png image encoded in base64.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">energies</span> <span class="o">=</span> <span class="n">prog_output</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">energies</span> <span class="o">*</span> <span class="n">constants</span><span class="o">.</span><span class="n">HARTREE_TO_KCAL_PER_MOL</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">energies</span><span class="o">.</span><span class="n">size</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">energies</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
-        <span class="k">return</span> <span class="s2">&quot;&lt;p&gt;No optimization energies available.&lt;/p&gt;&quot;</span>
+        <span class="k">return</span> <span class="s2">"&lt;p&gt;No optimization energies available.&lt;/p&gt;"</span>
     <span class="n">baseline_energy</span> <span class="o">=</span> <span class="n">energies</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">relative_energies</span> <span class="o">=</span> <span class="n">energies</span> <span class="o">-</span> <span class="n">baseline_energy</span>
     <span class="n">last_is_nan</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">relative_energies</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
@@ -4046,36 +3972,36 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
         <span class="n">delta_E</span> <span class="o">=</span> <span class="n">relative_energies</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
     <span class="n">fig</span><span class="p">,</span> <span class="n">ax1</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span>
-    <span class="n">color</span> <span class="o">=</span> <span class="s2">&quot;tab:blue&quot;</span>
-    <span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Optimization Cycle&quot;</span><span class="p">)</span>
-    <span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Relative Energy (kcal/mol)&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
-    <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">relative_energies</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Energy&quot;</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;green&quot;</span><span class="p">)</span>
+    <span class="n">color</span> <span class="o">=</span> <span class="s2">"tab:blue"</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Optimization Cycle"</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Relative Energy (kcal/mol)"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">relative_energies</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Energy"</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"green"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">last_is_nan</span><span class="p">:</span>
-        <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">relative_energies</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">delta_E</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">)</span>
-    <span class="n">ax1</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="n">labelcolor</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
+        <span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">relative_energies</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">delta_E</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">labelcolor</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
     <span class="n">ax1</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
         <span class="mf">0.95</span><span class="p">,</span>
         <span class="mf">0.85</span><span class="p">,</span>
-        <span class="sa">f</span><span class="s2">&quot;ΔE = </span><span class="si">{</span><span class="n">delta_E</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> kcal/mol&quot;</span><span class="p">,</span>
-        <span class="n">verticalalignment</span><span class="o">=</span><span class="s2">&quot;top&quot;</span><span class="p">,</span>
-        <span class="n">horizontalalignment</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"ΔE = </span><span class="si">{</span><span class="n">delta_E</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> kcal/mol"</span><span class="p">,</span>
+        <span class="n">verticalalignment</span><span class="o">=</span><span class="s2">"top"</span><span class="p">,</span>
+        <span class="n">horizontalalignment</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span>
         <span class="n">transform</span><span class="o">=</span><span class="n">ax1</span><span class="o">.</span><span class="n">transAxes</span><span class="p">,</span>
-        <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span>
         <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Energy Optimization by Cycle&quot;</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
-    <span class="n">ax1</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper right&quot;</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Energy Optimization by Cycle"</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">)</span>
     <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="n">rect</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">))</span>
 
     <span class="n">buf</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">()</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;png&quot;</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">&quot;tight&quot;</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
     <span class="n">buf</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-    <span class="n">image_base64</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">buf</span><span class="o">.</span><span class="n">read</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+    <span class="n">image_base64</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">buf</span><span class="o">.</span><span class="n">read</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
     <span class="n">buf</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>  <span class="c1"># Close the figure to avoid duplicate plots</span>
     <span class="k">return</span> <span class="p">(</span>
-        <span class="sa">f</span><span class="s1">&#39;&lt;img src=&quot;data:image/png;base64,</span><span class="si">{</span><span class="n">image_base64</span><span class="si">}</span><span class="s1">&quot; alt=&quot;Energy Optimization by &#39;</span>
-        <span class="sa">f</span><span class="s1">&#39;Cycle&quot; style=&quot;width: 100%; max-width: </span><span class="si">{</span><span class="n">DEFAULT_WIDTH</span><span class="si">}</span><span class="s1">px;&quot;&gt;&#39;</span>
+        <span class="sa">f</span><span class="s1">'&lt;img src="data:image/png;base64,</span><span class="si">{</span><span class="n">image_base64</span><span class="si">}</span><span class="s1">" alt="Energy Optimization by '</span>
+        <span class="sa">f</span><span class="s1">'Cycle" style="width: 100%; max-width: </span><span class="si">{</span><span class="n">DEFAULT_WIDTH</span><span class="si">}</span><span class="s1">px;"&gt;'</span>
     <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -4153,7 +4079,7 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/view.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">604</span>
 <span class="normal">605</span>
@@ -4191,41 +4117,41 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
 <span class="normal">637</span>
 <span class="normal">638</span>
 <span class="normal">639</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">generate_data_table</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">FileData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generate an HTML table displaying the results.</span>
+<span class="w">    </span><span class="sd">"""Generate an HTML table displaying the results.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        data: The Data object to display.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        str: A string of HTML displaying the results in a table.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">rows</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+<span class="sd">    """</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="s2">""</span>
     <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="k">if</span> <span class="n">_not_empty</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">key</span> <span class="o">!=</span> <span class="s2">&quot;files&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="o">!=</span> <span class="s2">"files"</span><span class="p">:</span>
                 <span class="k">with</span> <span class="n">_numpy_print_options</span><span class="p">(</span>
                     <span class="n">threshold</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
-                    <span class="n">formatter</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;float_kind&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="si">{:0.2e}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">},</span>
+                    <span class="n">formatter</span><span class="o">=</span><span class="p">{</span><span class="s2">"float_kind"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{:0.2e}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">},</span>
                 <span class="p">):</span>
-                    <span class="n">rows</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;&lt;tr&gt;&lt;td&gt;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&lt;/td&gt;&lt;td&gt;</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">&lt;/td&gt;&lt;/tr&gt;&quot;</span>
+                    <span class="n">rows</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"&lt;tr&gt;&lt;td&gt;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&lt;/td&gt;&lt;td&gt;</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">&lt;/td&gt;&lt;/tr&gt;"</span>
 
     <span class="c1"># Add the files to the bottom table</span>
     <span class="k">if</span> <span class="n">_not_empty</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">files</span><span class="p">):</span>
-        <span class="n">rows</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;&lt;tr&gt;&lt;td&gt;Files&lt;/td&gt;&lt;td&gt;</span><span class="si">{</span><span class="n">generate_files_string</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">files</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/td&gt;&lt;/tr&gt;&quot;</span>
+        <span class="n">rows</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"&lt;tr&gt;&lt;td&gt;Files&lt;/td&gt;&lt;td&gt;</span><span class="si">{</span><span class="n">generate_files_string</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">files</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/td&gt;&lt;/tr&gt;"</span>
 
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
-<span class="s2">    &lt;table style=&quot;width: 100%; border-collapse: collapse; text-align: left;&quot;&gt;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"""</span>
+<span class="s2">    &lt;table style="width: 100%; border-collapse: collapse; text-align: left;"&gt;</span>
 <span class="s2">        &lt;thead&gt;</span>
 <span class="s2">            &lt;tr&gt;</span>
-<span class="s2">                &lt;th style=&quot;border: 1px solid black; padding: 8px;&quot;&gt;Result&lt;/th&gt;</span>
-<span class="s2">                &lt;th style=&quot;border: 1px solid black; padding: 8px;&quot;&gt;Value&lt;/th&gt;</span>
+<span class="s2">                &lt;th style="border: 1px solid black; padding: 8px;"&gt;Result&lt;/th&gt;</span>
+<span class="s2">                &lt;th style="border: 1px solid black; padding: 8px;"&gt;Value&lt;/th&gt;</span>
 <span class="s2">            &lt;/tr&gt;</span>
 <span class="s2">        &lt;/thead&gt;</span>
 <span class="s2">        &lt;tbody&gt;</span>
 <span class="s2">            </span><span class="si">{</span><span class="n">rows</span><span class="si">}</span>
 <span class="s2">        &lt;/tbody&gt;</span>
 <span class="s2">    &lt;/table&gt;</span>
-<span class="s2">    &quot;&quot;&quot;</span>
+<span class="s2">    """</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4239,6 +4165,8 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
     </div>
 
 </div>
+
+
 
 
 
@@ -4277,8 +4205,8 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -4288,20 +4216,26 @@ instead of a two-column grid of viewers. Ignored when view_2d is True.</p>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
     
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "announce.dismiss", "navigation.tabs", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.preview", "navigation.instant.progress", "navigation.path", "navigation.sections", "navigation.top", "navigation.tracking", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.tabs.link","content.code.annotate","content.code.copy","announce.dismiss","navigation.tabs","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.suggest","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
       
     
   </body>

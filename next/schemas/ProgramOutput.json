@@ -1,0 +1,3228 @@
+{
+  "$defs": {
+    "AOConvention": {
+      "additionalProperties": false,
+      "description": "How the functions of each shell are ordered and normalized.\n\nShells are always in the order of `BasisSet.shells`; this says which functions a shell\ncontributes and in what order. The default is PySCF's ordering with x^l-normalized\nCartesian components (libcint). Real solid harmonics are the usual unit-normalized ones without\na Condon-Shortley phase (as PySCF, libint and Molden).\n\nAttributes:\n    spherical_order: Order of the functions of pure shells.\n    cartesian_order: Order of the components of Cartesian shells.\n    cartesian_normalization: Norm of the components of Cartesian shells.",
+      "properties": {
+        "cartesian_normalization": {
+          "$ref": "#/$defs/CartesianNormalization",
+          "default": "axis"
+        },
+        "cartesian_order": {
+          "$ref": "#/$defs/CartesianOrder",
+          "default": "lexicographic"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "spherical_order": {
+          "$ref": "#/$defs/SphericalOrder",
+          "default": "pyscf"
+        }
+      },
+      "title": "AOConvention",
+      "type": "object"
+    },
+    "BasisSet": {
+      "additionalProperties": false,
+      "description": "A basis set placed on the atoms of a structure, in AO order.\n\nA basis set belongs to one geometry: a tight-binding basis whose contraction depends\non the geometry (g-xTB's q-vSZP) differs from frame to frame.\n\nAttributes:\n    name: The basis set's name (e.g. ``\"def2-svp\"``), if it has one.\n    shells: The contracted shells; the AOs are their functions in this order.\n    ecp: The effective core potentials, at most one per atom, each with the number\n        of core electrons it replaces.\n    ao_convention: Order and normalization of the functions within each shell.\n    nao: `@property` The number of AOs.",
+      "properties": {
+        "ao_convention": {
+          "$ref": "#/$defs/AOConvention"
+        },
+        "ecp": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Ecp"
+          },
+          "title": "Ecp",
+          "type": "array"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "shells": {
+          "items": {
+            "$ref": "#/$defs/Shell"
+          },
+          "title": "Shells",
+          "type": "array"
+        }
+      },
+      "required": [
+        "shells"
+      ],
+      "title": "BasisSet",
+      "type": "object"
+    },
+    "CalcType": {
+      "description": "The Calculation type.\n\nAttributes:\n    energy: Energy calculation.\n    gradient: Gradient calculation.\n    hessian: Hessian calculation.\n    optimization: Geometry optimization (to a minima).\n    transition_state: Transition state optimization (to a saddle point).\n    conformer_search: Conformer search.\n    scan: A scan over a coordinate.\n    irc: Intrinsic reaction coordinate from a transition state.\n    path_optimization: Optimization of a chain of structures (NEB, string, ...).",
+      "enum": [
+        "energy",
+        "gradient",
+        "hessian",
+        "optimization",
+        "transition_state",
+        "conformer_search",
+        "scan",
+        "irc",
+        "path_optimization"
+      ],
+      "title": "CalcType",
+      "type": "string"
+    },
+    "CartesianNormalization": {
+      "description": "Norm of the components of a Cartesian shell (pure functions always have unit norm).\n\nAttributes:\n    axis: every component carries the normalization of x^l: x^l, y^l, z^l have unit\n        norm, xy has norm 1/sqrt(3) (libint).\n    unit: every component has unit norm (Molden).\n    pyscf: as `axis` times sqrt(4 pi / (2l + 1)) for l >= 2 (PySCF's ``cart=True``).",
+      "enum": [
+        "axis",
+        "unit",
+        "pyscf"
+      ],
+      "title": "CartesianNormalization",
+      "type": "string"
+    },
+    "CartesianOrder": {
+      "description": "Order of the (l+1)(l+2)/2 components of a Cartesian shell.\n\nAttributes:\n    lexicographic: xx, xy, xz, yy, yz, zz (lx descending, then ly descending; libint,\n        libcint, PySCF, CCA, TREXIO).\n    molden: xx, yy, zz, xy, xz, yz; xxx, yyy, zzz, xyy, xxy, xxz, xzz, yzz, yyz, xyz; and\n        Molden's g order (up to l = 4).",
+      "enum": [
+        "lexicographic",
+        "molden"
+      ],
+      "title": "CartesianOrder",
+      "type": "string"
+    },
+    "ConformerSearchData": {
+      "additionalProperties": false,
+      "description": "Data from a conformer search calculation.\n\nConformers and rotamers are `Frame`s, sorted by energy (lowest first; frames\nwithout an energy last). The shared reading interface (``structures``, ``energies``, ``to_xyz``,\n``save(\"*.xyz\")``) reads the conformers.\n\nAttributes:\n    conformers: The conformers found, each with what was computed for it.\n    rotamers: The rotamers found, each with what was computed for it.\n    structures: `@property` The conformers' structures.\n    energies: `@property` The conformers' energies in Hartree, one per conformer,\n        `np.nan` where none was computed.\n    conformer_energies: `@property` The same as ``energies``.\n    rotamer_energies: `@property` The rotamers' energies, read the same way.",
+      "properties": {
+        "conformers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Frame"
+          },
+          "title": "Conformers",
+          "type": "array"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "files": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "binary",
+                "type": "string"
+              }
+            ]
+          },
+          "default": {},
+          "title": "Files",
+          "type": "object"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "rotamers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Frame"
+          },
+          "title": "Rotamers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "provenance"
+      ],
+      "title": "ConformerSearchData",
+      "type": "object"
+    },
+    "Ecp": {
+      "additionalProperties": false,
+      "description": "The scalar effective core potential of one atom.\n\nThe potential is U_L(r) + sum_{l<L} (U_l(r) - U_L(r)) P_l, with P_l the projector on\nangular momentum l about the atom and L = ``len(semilocal)``: the layout of Basis Set\nExchange, NWChem, PySCF and Psi4. Spin-orbit terms have no place here. With the\nnumber of core electrons it replaces, an ECP is a complete potential; in a\n`Wavefunction`, the atom's `Orbitals.core_electrons` agrees with it.\n\nAttributes:\n    center: Index of the atom (0-based) in the structure the basis set belongs to.\n    core_electrons: The number of core electrons the potential replaces, so the\n        nucleus enters with charge Z - core_electrons.\n    local: The terms of U_L, felt by every angular momentum.\n    semilocal: ``semilocal[l]``, for l = 0..L-1: the terms of U_l - U_L.",
+      "properties": {
+        "center": {
+          "title": "Center",
+          "type": "integer"
+        },
+        "core_electrons": {
+          "title": "Core Electrons",
+          "type": "integer"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "local": {
+          "items": {
+            "$ref": "#/$defs/EcpTerm"
+          },
+          "title": "Local",
+          "type": "array"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "semilocal": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/EcpTerm"
+            },
+            "type": "array"
+          },
+          "title": "Semilocal",
+          "type": "array"
+        }
+      },
+      "required": [
+        "center",
+        "core_electrons",
+        "local",
+        "semilocal"
+      ],
+      "title": "Ecp",
+      "type": "object"
+    },
+    "EcpTerm": {
+      "additionalProperties": false,
+      "description": "One Gaussian term of an ECP channel: coefficient * r^power * exp(-exponent r^2).\n\nAttributes:\n    power: The power of r, -2 or more. Basis Set Exchange JSON and NWChem write n\n        for r^(n-2), so their power is n - 2.\n    exponent: Gaussian exponent (bohr^-2), positive.\n    coefficient: Coefficient (Eh bohr^-power).",
+      "properties": {
+        "coefficient": {
+          "title": "Coefficient",
+          "type": "number"
+        },
+        "exponent": {
+          "title": "Exponent",
+          "type": "number"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "power": {
+          "title": "Power",
+          "type": "integer"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "power",
+        "exponent",
+        "coefficient"
+      ],
+      "title": "EcpTerm",
+      "type": "object"
+    },
+    "EnthalpyModel": {
+      "description": "How vibrational energy and enthalpy are computed.\n\nAttributes:\n    rrho: Harmonic oscillator for every mode.\n    qrrho_head_gordon: Head-Gordon's quasi-RRHO enthalpy (J. Phys. Chem. C 119,\n        1840 (2015)).",
+      "enum": [
+        "rrho",
+        "qrrho_head_gordon"
+      ],
+      "title": "EnthalpyModel",
+      "type": "string"
+    },
+    "EntropyModel": {
+      "description": "How vibrational entropy is computed.\n\nAttributes:\n    rrho: Rigid rotor, harmonic oscillator for every mode.\n    qrrho_grimme: Grimme's quasi-RRHO: low modes interpolated to free rotors\n        (Chem. Eur. J. 18, 9955 (2012)); parameters in `Thermochemistry.qrrho_*`.\n    quasiharmonic_truhlar: Truhlar's quasi-harmonic: frequencies below a cutoff\n        raised to it.",
+      "enum": [
+        "rrho",
+        "qrrho_grimme",
+        "quasiharmonic_truhlar"
+      ],
+      "title": "EntropyModel",
+      "type": "string"
+    },
+    "ErrorInfo": {
+      "additionalProperties": false,
+      "description": "A structured description of a failure.\n\nThe Python traceback stays in `ProgramOutput.traceback`; this is what a caller\nbranches on.\n\nAttributes:\n    kind: The kind of failure.\n    message: A human-readable explanation.\n    code: A stable snake_case code that refines `kind`: one the conventions share\n        (``scf_not_converged``, ``host_memory``) or one the program defines and\n        documents (``max_iter``, ``energy_rose``, ``not_first_order_saddle``).\n        Callers branch on it instead of parsing `message`.\n    program: The subprogram that failed (kind ``program``), or the program that\n        failed when it is not the top-level one.\n    cause: The subprogram's own error, for kind ``program``: \"the gradient failed\n        because the SCF did not converge\" stays structured through every level.\n    details: Structured facts about the failure, as plain JSON, so callers need\n        not parse `message`. The conventions name the keys of shared codes:\n        ``required_gib`` and ``available_gib`` for ``host_memory`` and\n        ``device_memory``, when the program knows them, in the memory keyword's\n        terms: the ``memory_gib`` (``device_memory_gib``) with which the calculation\n        would fit, and the one it ran with (GiB).",
+      "properties": {
+        "cause": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ErrorInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "details": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Details",
+          "type": "object"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "kind": {
+          "$ref": "#/$defs/ErrorKind"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "program": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Program"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "message"
+      ],
+      "title": "ErrorInfo",
+      "type": "object"
+    },
+    "ErrorKind": {
+      "description": "Why a calculation failed, in one vocabulary across programs.\n\nAttributes:\n    input: Settings or a structure the program cannot run as given (an unknown key,\n        a bad value, an unknown basis set or method).\n    unsupported: A valid request the program does not implement, or a setting it\n        cannot honour that would change the result.\n    convergence: An iterative procedure (SCF, response equations, an optimization)\n        did not converge; the results reached are attached.\n    numerical: A numerical failure: non-finite values, singular matrices.\n    resource: Not enough memory, disk, or another resource as set up.\n    backend: The hardware backend failed (no usable GPU, a device error).\n    program: A subprogram failed; `ErrorInfo.cause` holds its error.\n    timeout: The calculation ran out of time (set by the runner).\n    stopped: The program stopped on request at one of its steps (a runner's stop,\n        which the program sees as ``ctx.stop_requested()``); the partial output it\n        reached is attached. Not a fault of the calculation, so a runner never\n        stores a stopped output and a store never reuses one.\n    environment: The program could not be run at all: not installed, no licence,\n        the process died (set by the runner).\n    internal: A failure nobody anticipated: a bug (an exception other than\n        `ProgramError`, a broken invariant, a crash), or a failure no rule\n        classifies (an unexplained exit, unreadable output). A failure a program\n        anticipates takes the kind that fits it.",
+      "enum": [
+        "input",
+        "unsupported",
+        "convergence",
+        "numerical",
+        "resource",
+        "backend",
+        "program",
+        "timeout",
+        "stopped",
+        "environment",
+        "internal"
+      ],
+      "title": "ErrorKind",
+      "type": "string"
+    },
+    "ExecutionInfo": {
+      "additionalProperties": false,
+      "description": "Runtime information about a program execution.\n\nAll fields may be unknown. Pass `ExecutionInfo()` when no details are available.\n\nAttributes:\n    scratch_dir: The working directory used by the program.\n    wall_time: Elapsed execution time in seconds.\n    hostname: The hostname of the machine where the program ran.\n    host_cpu: The number of logical CPUs on the host, not the allocated CPU count.\n    host_mem_gib: The host's total memory in GiB, not the allocated memory.\n    cpu_model: The CPU's model name, as the operating system reports it.\n    devices: The names of the GPUs the calculation ran on, in device order.\n    libc: The C library and its version (``glibc 2.39``). With the CPU and the\n        devices it is the run's environment: results agree across environments to\n        the program's stated round-off, and bitwise only within one.\n    timings: Wall-clock seconds per phase of the calculation. The keys are the\n        program's; ``total`` is the whole call, and a program with subprograms\n        reports ``subprograms`` (time inside them) beside its own phases. An\n        output of a batch also has ``batch``, the whole batch's wall time, set by\n        the runner.\n    threads: CPU threads the calculation ran with. Some programs' results depend\n        on it at round-off, so it is recorded with every result.\n    peak_memory_gib: Peak host memory the calculation used (GiB), as measured.\n    peak_device_memory_gib: Peak GPU memory the calculation used (GiB), as\n        measured; schedulers compare it with the plan's estimate.\n    identities: Which code produced the results: ``{program: numerics}``, each\n        program's numerics identity for the input's program and every\n        subprogram it names, as the runner saw them when it ran. A program named\n        with several specs has its sorted, distinct identities joined with\n        ``;``. The runner sets it on every output it returns, and a store keeps it\n        with the run, so an output read back says which code made it. A result\n        carried forward to new code keeps the identities that made it. Empty for\n        an output no runner made.\n    store_run: Where the output is filed in a store, as ``\"<key>/<run>\"`` (its\n        calculation key and run id): set by the store on the outputs it returns\n        and by the runner on an output it has just stored; never stored itself.\n        None for an output no store holds.\n    extras: Additional execution information.",
+      "properties": {
+        "cpu_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpu Model"
+        },
+        "devices": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Devices",
+          "type": "array"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "host_cpu": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Host Cpu"
+        },
+        "host_mem_gib": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Host Mem Gib"
+        },
+        "hostname": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hostname"
+        },
+        "identities": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Identities",
+          "type": "object"
+        },
+        "libc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Libc"
+        },
+        "peak_device_memory_gib": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peak Device Memory Gib"
+        },
+        "peak_memory_gib": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peak Memory Gib"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "scratch_dir": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scratch Dir"
+        },
+        "store_run": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Store Run"
+        },
+        "threads": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threads"
+        },
+        "timings": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "default": {},
+          "title": "Timings",
+          "type": "object"
+        },
+        "wall_time": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wall Time"
+        }
+      },
+      "title": "ExecutionInfo",
+      "type": "object"
+    },
+    "FileData": {
+      "additionalProperties": false,
+      "description": "File-only results and the common base for structured calculation data.\n\nAttributes:\n    provenance: Required identity of the program that produced the data.\n    files: Output files, with binary content encoded as base64 during serialization.\n    extras: Additional result information.",
+      "properties": {
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "files": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "binary",
+                "type": "string"
+              }
+            ]
+          },
+          "default": {},
+          "title": "Files",
+          "type": "object"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provenance"
+      ],
+      "title": "FileData",
+      "type": "object"
+    },
+    "FileInput": {
+      "additionalProperties": false,
+      "description": "File and command line argument inputs for a calculation.\n\nAttributes:\n    program: The requested executor for the calculation.\n    files Files: A dict mapping filename to str or bytes data.\n    cmdline_args: A list of command line arguments to be passed to the program.\n    extras Dict[str, Any]: Additional information to bundle with the object. Use for\n        schema development and scratch space.",
+      "properties": {
+        "cmdline_args": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Cmdline Args",
+          "type": "array"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "files": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "binary",
+                "type": "string"
+              }
+            ]
+          },
+          "default": {},
+          "title": "Files",
+          "type": "object"
+        },
+        "program": {
+          "title": "Program",
+          "type": "string"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "program"
+      ],
+      "title": "FileInput",
+      "type": "object"
+    },
+    "Frame": {
+      "additionalProperties": false,
+      "description": "One structure inside a larger calculation, with what was computed there.\n\nA step of an optimization, a point of an IRC, an image of a path. It is a\n`ProgramOutput` without `input_data`: the parent calculation's input already\nholds the program, model, and keywords, so a frame keeps only its structure.\n``ProgramInput.from_spec(parent_spec, frame.structure)`` rebuilds a step's input.\n\nAttributes:\n    structure: The structure of this step.\n    results: What was computed at it; an empty `SinglePointData` (with the\n        producing program's provenance) when nothing was.",
+      "properties": {
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ErrorInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "execution": {
+          "$ref": "#/$defs/ExecutionInfo"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "logs": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logs"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "record": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Record",
+          "type": "object"
+        },
+        "results": {
+          "$ref": "#/$defs/SinglePointData"
+        },
+        "structure": {
+          "$ref": "#/$defs/Structure"
+        },
+        "success": {
+          "title": "Success",
+          "type": "boolean"
+        },
+        "traceback": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Traceback"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProgramWarning"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "success",
+        "structure",
+        "results"
+      ],
+      "title": "Frame",
+      "type": "object"
+    },
+    "Identifiers": {
+      "additionalProperties": false,
+      "description": "Structure identifiers.\n\nAttributes:\n    name: A human-readable, common name for the structure.\n    name_IUPAC: The IUPAC name of the structure.\n    smiles: The SMILES representation of the structure.\n    canonical_smiles: The canonical SMILES representation of the structure.\n    canonical_smiles_program: The program used to generate the canonical SMILES.\n    canonical_explicit_hydrogen_smiles: The canonical explicit hydrogen SMILES\n        representation of the structure.\n    canonical_isomeric_smiles: The canonical isomeric SMILES representation of the\n        structure.\n    canonical_isomeric_explicit_hydrogen_smiles: The canonical isomeric explicit\n        hydrogen SMILES representation of the structure.\n    canonical_isomeric_explicit_hydrogen_mapped_smiles: The canonical isomeric\n        explicit hydrogen mapped SMILES representation of the structure.\n    inchi: The InChI representation of the structure.\n    inchikey: The InChIKey representation of the structure.\n    pubchem_cid: The PubChem Compound ID of the structure.\n    pubchem_sid: The PubChem Substance ID of the structure.\n    pubchem_conformerid: The PubChem Conformer ID of the structure.\n    extras Dict[str, Any]: Additional information to bundle with the object. Use for\n        schema development and scratch space.",
+      "properties": {
+        "canonical_explicit_hydrogen_smiles": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canonical Explicit Hydrogen Smiles"
+        },
+        "canonical_isomeric_explicit_hydrogen_mapped_smiles": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canonical Isomeric Explicit Hydrogen Mapped Smiles"
+        },
+        "canonical_isomeric_explicit_hydrogen_smiles": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canonical Isomeric Explicit Hydrogen Smiles"
+        },
+        "canonical_isomeric_smiles": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canonical Isomeric Smiles"
+        },
+        "canonical_smiles": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canonical Smiles"
+        },
+        "canonical_smiles_program": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canonical Smiles Program"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "inchi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inchi"
+        },
+        "inchikey": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inchikey"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "name_IUPAC": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name Iupac"
+        },
+        "pubchem_cid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pubchem Cid"
+        },
+        "pubchem_conformerid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pubchem Conformerid"
+        },
+        "pubchem_sid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pubchem Sid"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "smiles": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Smiles"
+        }
+      },
+      "title": "Identifiers",
+      "type": "object"
+    },
+    "Model": {
+      "additionalProperties": false,
+      "description": "The model for the quantum chemistry calculation.\n\nAttributes:\n    method: The name of the method to be used in the calculation. Named according to\n        the convention of the program being called. If an MM calculation then the\n        name of the force field.\n    basis: The name of the basis set to be used in the calculation. Named according\n        to the convention of the program being called.",
+      "properties": {
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Basis"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "title": "Model",
+      "type": "object"
+    },
+    "OptimizationData": {
+      "additionalProperties": false,
+      "description": "Computed data for an optimization (may be for a minimum or transition state).\n\nAttributes:\n    frames: One `Frame` per structure evaluated, in order, the starting structure\n        first: its structure and what was computed there. An optimization of n\n        steps has n + 1 frames.\n    energies: `@property` The energy of each frame.\n    structures: `@property` The structure of each frame.\n    final_structure: `@property` The last frame's structure: the optimized one\n        when the optimization succeeded, else the last one evaluated.\n    final_energy: `@property` The last frame's energy.",
+      "properties": {
+        "calcinfo_nalpha": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Nalpha"
+        },
+        "calcinfo_natoms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Natoms"
+        },
+        "calcinfo_nbasis": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Nbasis"
+        },
+        "calcinfo_nbeta": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Nbeta"
+        },
+        "calcinfo_nmo": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Nmo"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "files": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "binary",
+                "type": "string"
+              }
+            ]
+          },
+          "default": {},
+          "title": "Files",
+          "type": "object"
+        },
+        "frames": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Frame"
+          },
+          "title": "Frames",
+          "type": "array"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provenance"
+      ],
+      "title": "OptimizationData",
+      "type": "object"
+    },
+    "OrbitalKind": {
+      "description": "What a set of orbitals is.\n\nValues are added when a program produces them.\n\nAttributes:\n    canonical: The eigenvectors of the Hamiltonian, with their energies.\n    natural: The eigenvectors of a density, with their occupations; no energies.\n    localized: Localized orbitals, with no energies; `Orbitals.localization` names\n        the method.",
+      "enum": [
+        "canonical",
+        "natural",
+        "localized"
+      ],
+      "title": "OrbitalKind",
+      "type": "string"
+    },
+    "OrbitalSpin": {
+      "description": "Whether alpha and beta electrons share spatial orbitals.\n\nAttributes:\n    restricted: One set of spatial orbitals for both spins, occupied per spin: RHF\n        and RKS; ROHF; and tight binding's open shells (GFN2-xTB), the eigenvectors\n        of one spin-averaged Hamiltonian with per-spin occupations, which are not\n        ROHF.\n    unrestricted: Separate alpha and beta orbitals (UHF, UKS).",
+      "enum": [
+        "restricted",
+        "unrestricted"
+      ],
+      "title": "OrbitalSpin",
+      "type": "string"
+    },
+    "Orbitals": {
+      "additionalProperties": false,
+      "description": "The orbital levels of a calculation and, on request, the orbitals themselves.\n\nThe one home of orbital energies and occupations. The levels are cheap and come with\nevery wavefunction; the coefficients (nao x nmo numbers per spin) come only on\nrequest, and expand in the wavefunction's basis set (`Wavefunction.basis`), which\nchecks their rows. Every per-orbital vector has one value per orbital, in the order\nof the coefficient matrices' columns.\n\nWhere the structure is known (a `ProgramOutput` or a `Frame`), the occupations add\nup to sum(Z - core_electrons) - charge.\n\nAttributes:\n    spin: ``restricted``: one set of spatial orbitals (one coefficient matrix, one\n        set of energies, one Hamiltonian), occupied per spin. ``unrestricted``:\n        everything per spin.\n    kind: What the orbitals are: ``canonical`` (with energies), ``natural`` or\n        ``localized`` (without).\n    localization: The method that localized ``localized`` orbitals (e.g.\n        ``\"boys\"``, ``\"pipek_mezey\"``); None for every other kind.\n    energies_a: Orbital energies (Eh) of canonical orbitals: alpha, or both spins.\n    energies_b: Beta orbital energies (Eh) of unrestricted canonical orbitals.\n    occupations_a: Alpha electrons in each orbital, between 0 and 1.\n    occupations_b: Beta electrons in each orbital, between 0 and 1; for restricted\n        orbitals of an open shell they differ from the alpha ones.\n    electronic_temperature: The temperature (K) of the Fermi smearing that set the\n        occupations; 0 for aufbau occupations.\n    fermi_level_a: The alpha Fermi level (Eh) of smeared occupations; None at 0 K.\n        A spin that holds no electrons (an H atom's beta) has no Fermi level and\n        may leave it None.\n    fermi_level_b: The beta Fermi level (Eh); None at 0 K. Each spin is filled at its\n        own fixed electron count, so an open shell has two levels; a closed shell's\n        are equal.\n    core_electrons: One per atom of the structure: the electrons the orbitals do not\n        represent, those an ECP replaces (equal to `Ecp.core_electrons` on every ECP\n        atom of `Wavefunction.basis`) or a valence-only method leaves out (28 for Zn\n        in GFN2-xTB and g-xTB). None: every electron is in the orbitals.\n    coefficients_a: nao x nmo, in the AOs of `Wavefunction.basis`; column i is\n        orbital i (alpha, or both spins). Only on request.\n    coefficients_b: The beta orbitals, nao x nmo: unrestricted orbitals with\n        coefficients only.\n    nmo: `@property` The number of orbitals.",
+      "properties": {
+        "coefficients_a": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coefficients A"
+        },
+        "coefficients_b": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coefficients B"
+        },
+        "core_electrons": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Core Electrons"
+        },
+        "electronic_temperature": {
+          "default": 0.0,
+          "title": "Electronic Temperature",
+          "type": "number"
+        },
+        "energies_a": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Energies A"
+        },
+        "energies_b": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Energies B"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "fermi_level_a": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fermi Level A"
+        },
+        "fermi_level_b": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fermi Level B"
+        },
+        "kind": {
+          "$ref": "#/$defs/OrbitalKind",
+          "default": "canonical"
+        },
+        "localization": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Localization"
+        },
+        "occupations_a": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Occupations A",
+          "type": "array"
+        },
+        "occupations_b": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Occupations B",
+          "type": "array"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "spin": {
+          "$ref": "#/$defs/OrbitalSpin"
+        }
+      },
+      "required": [
+        "spin",
+        "occupations_a",
+        "occupations_b"
+      ],
+      "title": "Orbitals",
+      "type": "object"
+    },
+    "PathData": {
+      "additionalProperties": false,
+      "description": "A path of structures through a reaction: an IRC, or a chain of images.\n\nFor an IRC the frames run from the end of the reverse branch, through the\ntransition state, to the end of the forward branch. For a chain (NEB, string,\ngrowing string) they are the images in order, endpoints included.\n\nAttributes:\n    frames: The structures along the path, in order, with what was computed at\n        each.\n    ts_index: The position of the transition state in `frames`, if the path has\n        one: the starting saddle point of an IRC, or the highest (climbing) image\n        of a chain.\n    energies: `@property` The energy of each frame.\n    structures: `@property` The structure of each frame.",
+      "properties": {
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "files": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "binary",
+                "type": "string"
+              }
+            ]
+          },
+          "default": {},
+          "title": "Files",
+          "type": "object"
+        },
+        "frames": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Frame"
+          },
+          "title": "Frames",
+          "type": "array"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "ts_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ts Index"
+        }
+      },
+      "required": [
+        "provenance"
+      ],
+      "title": "PathData",
+      "type": "object"
+    },
+    "PathOptimizationData": {
+      "additionalProperties": false,
+      "description": "Computed data for a path optimization (NEB, string, growing string, ...).\n\nLike an optimization's frames, but each step is a whole path. The shared reading\ninterface (``structures``, ``energies``, ``to_xyz``, ``save(\"*.xyz\")``) reads the\nfinal path.\n\nAttributes:\n    paths: The path at each iteration, the optimized one last.\n    final_path: `@property` The last path, or None when there are none.\n    energies: `@property` The energy of each frame of the final path.\n    structures: `@property` The structures of the final path.",
+      "properties": {
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "files": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "binary",
+                "type": "string"
+              }
+            ]
+          },
+          "default": {},
+          "title": "Files",
+          "type": "object"
+        },
+        "paths": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/PathData"
+          },
+          "title": "Paths",
+          "type": "array"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provenance"
+      ],
+      "title": "PathOptimizationData",
+      "type": "object"
+    },
+    "ProgramInput": {
+      "additionalProperties": false,
+      "description": "A program specification bound to structures.\n\nMost calculations are about one structure, ``structure``. A path optimization is\nabout a chain: its structures, endpoints included and in order, go in\n``structures[\"initial_chain\"]`` and ``structure`` is left out. Validation enforces\nthis by calculation type, so ``structure`` is always set for every other one; use\n``require_structure()`` where a type checker needs to know that.\n\nMake a variant by validating changed values,\n``ProgramInput.model_validate(inp.model_dump() | {\"calctype\": \"hessian\"})``, or at a\nnew geometry with ``from_spec``. Pydantic's ``model_copy(update=...)`` does not\nvalidate: it would leave ``calctype`` a plain string.\n\nAttributes:\n    structure: The primary/start/reference structure; None only for chain\n        calculation types (``path_optimization``).\n    structures: Additional complete structures identified by role, such as a\n        QM/MM environment, or a list of structures for a role that holds several\n        in order, such as ``\"initial_chain\"``.\n    given: Results already known at ``structure``, for the program to start\n        from: an optimizer or IRC takes a given Hessian as its starting Hessian; an\n        SCF starts from a given wavefunction. Starting points, never results: a\n        program does not report a given value as its own. A record of what is\n        known, not a request: a program uses the fields it can, records each one\n        used in its resolved settings (``\"given\"``), and leaves the rest alone, so\n        ``given=frame.results`` works as it stands. It refuses the input\n        (``not_applicable``) when it can use none of the fields, or when a field\n        it would use does not fit (another basis). ``provenance`` names only the\n        producing program and version; checking the model is the caller's, which\n        knows the producing input. Part of the input, so part of a stored\n        calculation's key.\n\nExample:\n    ```python\n    from qcdata import ProgramInput, ProgramSpec, Structure\n\n    prog_input = ProgramInput(\n        program=\"geometric\",\n        calctype=\"optimization\",\n        structure=Structure.open(\"structure.xyz\"),\n        keywords={\"maxiter\": 250},\n        subprograms=[\n            ProgramSpec(\n                program=\"terachem\",\n                calctype=\"gradient\",\n                model={\"method\": \"wb97x-d3\", \"basis\": \"def2-svp\"},\n            ),\n        ],\n    )\n    ```",
+      "properties": {
+        "calctype": {
+          "$ref": "#/$defs/CalcType"
+        },
+        "cmdline_args": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Cmdline Args",
+          "type": "array"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "files": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "binary",
+                "type": "string"
+              }
+            ]
+          },
+          "default": {},
+          "title": "Files",
+          "type": "object"
+        },
+        "given": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SinglePointData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "keywords": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Keywords",
+          "type": "object"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Model"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "program": {
+          "title": "Program",
+          "type": "string"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "structure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Structure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "structures": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Structure"
+              },
+              {
+                "items": {
+                  "$ref": "#/$defs/Structure"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "default": {},
+          "title": "Structures",
+          "type": "object"
+        },
+        "subprograms": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProgramSpec"
+          },
+          "title": "Subprograms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "program",
+        "calctype"
+      ],
+      "title": "ProgramInput",
+      "type": "object"
+    },
+    "ProgramOutput_ProgramInput_OptimizationData_": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ErrorInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "execution": {
+          "$ref": "#/$defs/ExecutionInfo"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "input_data": {
+          "$ref": "#/$defs/ProgramInput"
+        },
+        "logs": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logs"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "record": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Record",
+          "type": "object"
+        },
+        "resolved": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Resolved"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "results": {
+          "$ref": "#/$defs/OptimizationData"
+        },
+        "success": {
+          "title": "Success",
+          "type": "boolean"
+        },
+        "traceback": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Traceback"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProgramWarning"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "success",
+        "input_data",
+        "results"
+      ],
+      "title": "ProgramOutput[ProgramInput, OptimizationData]",
+      "type": "object"
+    },
+    "ProgramSpec": {
+      "additionalProperties": false,
+      "description": "A recursive program specification, independent of structures.\n\nEach child describes its own calculation. Siblings must have distinct calculation\ntypes; the same calculation type may appear at different levels of the tree.\n\nAttributes:\n    program: The requested executor (distinct from result data provenance).\n    calctype: The type of calculation to perform.\n    model: The scientific model, or None for programs without one.\n    keywords: Program keywords, excluding model and calculation type. Plain\n        JSON: a pydantic model given anywhere in them (an `Accuracy`) is stored\n        as its JSON form without nulls, so the input and its calculation key are\n        the same before and after a save.\n    subprograms: Child specifications, with one child per calculation type.\n    files: Native input files for this program.\n    cmdline_args: Command line arguments for this program.\n    extras: Additional information to bundle with this specification.",
+      "properties": {
+        "calctype": {
+          "$ref": "#/$defs/CalcType"
+        },
+        "cmdline_args": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Cmdline Args",
+          "type": "array"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "files": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "binary",
+                "type": "string"
+              }
+            ]
+          },
+          "default": {},
+          "title": "Files",
+          "type": "object"
+        },
+        "keywords": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Keywords",
+          "type": "object"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Model"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "program": {
+          "title": "Program",
+          "type": "string"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "subprograms": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProgramSpec"
+          },
+          "title": "Subprograms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "program",
+        "calctype"
+      ],
+      "title": "ProgramSpec",
+      "type": "object"
+    },
+    "ProgramWarning": {
+      "additionalProperties": false,
+      "description": "Something the program wants the caller to know about a calculation that ran.\n\nAttributes:\n    code: A stable snake_case code: one the conventions share\n        (``loosely_converged``) or one the program defines and documents.\n    message: A human-readable explanation.\n    path: The settings key the warning concerns, as a dotted path (``scf.max_iter``),\n        if any.",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ProgramWarning",
+      "type": "object"
+    },
+    "Projection": {
+      "description": "What was projected out of the mass-weighted Hessian before diagonalization.\n\nAttributes:\n    translations_rotations: Translations and rotations (the usual choice).\n    translations: Translations only.\n    none: Nothing; translation- and rotation-like modes stay among the modes and\n        are flagged in `VibrationalAnalysis.external`.",
+      "enum": [
+        "translations_rotations",
+        "translations",
+        "none"
+      ],
+      "title": "Projection",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Identity of the program that produced a result payload.\n\nAttributes:\n    program: The scientific program associated with the data. For empty failure\n        results, this identifies the intended producer even if execution never began.\n    program_version: The program version, if known.\n    program_commit: The source revision of the program (e.g. a git commit), if\n        known; distinguishes development builds that share a version.\n    extras: Additional information about the origin of the data.",
+      "properties": {
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "program": {
+          "title": "Program",
+          "type": "string"
+        },
+        "program_commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Program Commit"
+        },
+        "program_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Program Version"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "program"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Resolved": {
+      "additionalProperties": false,
+      "description": "The settings a calculation actually used.\n\nAttributes:\n    settings: The program's complete settings tree with every ``\"auto\"`` replaced,\n        in the shape of `ProgramInput.keywords`. Passed back as keywords, it\n        reproduces the run. Memory- and backend-dependent choices that can change\n        numbers (DF storage, precision per card class) appear here resolved.\n    reasons: Why each automatic choice was made, keyed by dotted settings path\n        (``\"grid.xc\": \"calctype hessian: a finer grid\"``).\n    deferred: In a plan only: dotted paths of settings left ``\"auto\"`` because the\n        run decides them (``\"jk.df_storage\"`` from the free memory when the SCF\n        starts). A finished output's resolved settings have every ``\"auto\"``\n        replaced and nothing deferred.",
+      "properties": {
+        "deferred": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Deferred",
+          "type": "array"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Reasons",
+          "type": "object"
+        },
+        "settings": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Settings",
+          "type": "object"
+        }
+      },
+      "title": "Resolved",
+      "type": "object"
+    },
+    "RotorType": {
+      "description": "The rigid rotor the molecule is.\n\nAttributes:\n    atom: A single atom (no rotations).\n    linear: A linear molecule (two rotations).\n    nonlinear: A nonlinear molecule (three rotations).",
+      "enum": [
+        "atom",
+        "linear",
+        "nonlinear"
+      ],
+      "title": "RotorType",
+      "type": "string"
+    },
+    "ScanData": {
+      "additionalProperties": false,
+      "description": "Computed data for a scan (may be for a relaxed or frozen).\n\nAttributes:\n----------\n    energies: The energies for each step of the scan.\n    structures: The Structure objects for each step of the scan.\n    points: One constrained optimization per scan point, as its full\n        `ProgramOutput` (each point's input carries its own constraint value).",
+      "properties": {
+        "calcinfo_nalpha": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Nalpha"
+        },
+        "calcinfo_natoms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Natoms"
+        },
+        "calcinfo_nbasis": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Nbasis"
+        },
+        "calcinfo_nbeta": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Nbeta"
+        },
+        "calcinfo_nmo": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Nmo"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "files": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "binary",
+                "type": "string"
+              }
+            ]
+          },
+          "default": {},
+          "title": "Files",
+          "type": "object"
+        },
+        "points": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProgramOutput_ProgramInput_OptimizationData_"
+          },
+          "title": "Points",
+          "type": "array"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provenance"
+      ],
+      "title": "ScanData",
+      "type": "object"
+    },
+    "Shell": {
+      "additionalProperties": false,
+      "description": "One contracted shell on an atom.\n\nAttributes:\n    center: Index of the atom (0-based) in the structure the basis set belongs to.\n    angular_momentum: l (0 for s, 1 for p, ...).\n    pure: Spherical (2l + 1 functions) or Cartesian ((l+1)(l+2)/2 functions). s and p\n        shells are the same either way except for the order of p (see `AOConvention`).\n    exponents: Primitive exponents (bohr^-2).\n    coefficients: Contraction coefficients of the unnormalized primitives\n        r^l exp(-a r^2), normalization included: the x^l component of the shell (and\n        every spherical function) has unit norm.",
+      "properties": {
+        "angular_momentum": {
+          "title": "Angular Momentum",
+          "type": "integer"
+        },
+        "center": {
+          "title": "Center",
+          "type": "integer"
+        },
+        "coefficients": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Coefficients",
+          "type": "array"
+        },
+        "exponents": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Exponents",
+          "type": "array"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "pure": {
+          "title": "Pure",
+          "type": "boolean"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "center",
+        "angular_momentum",
+        "pure",
+        "exponents",
+        "coefficients"
+      ],
+      "title": "Shell",
+      "type": "object"
+    },
+    "SinglePointData": {
+      "additionalProperties": false,
+      "description": "The computed data from a single point calculation.\n\nAttributes:\n    energy: The electronic energy of the structure in `Hartrees`.\n    gradient: The gradient of the structure in `Hartrees/Bohr`.\n    hessian: The full Cartesian second derivative of the energy at the input\n        geometry (Eh/bohr^2), 3N x 3N, never projected. Away from a stationary point\n        the gradient gives rotations a part in it, which projection would lose.\n        Projection belongs to `vibrational_analysis`, which records it.\n    nuclear_repulsion_energy: The nuclear repulsion energy of the structure in\n        Hartrees.\n\n    wavefunction: Wavefunction data from the calculation.\n\n    dipole_moment: The x, y, z components of the dipole moment (e bohr, not\n        Debye) of the method's charge distribution, electrons and nuclei, whatever\n        the method: an SCF density, a force field's or tight-binding model's\n        charges (GFN-FF's EEQ charges), an ML potential's prediction.\n    quadrupole_moment: 3 x 3 quadrupole moment (e bohr^2) of the method's charge\n        distribution, electrons and nuclei, about the coordinate origin, whatever\n        the method: Buckingham's traceless tensor\n        (1/2) sum q (3 r_i r_j - r^2 delta_ij). Programs with another form convert\n        to it.\n    atomic_charges: Partial charge on each atom in units of e, ordered like the\n        structure's atoms. The partitioning scheme (Mulliken, Lowdin, CM5, ...)\n        is the program's; `atomic_charges_kind` names it.\n    atomic_charges_kind: The partitioning scheme of `atomic_charges`:\n        ``mulliken``, ``lowdin``, ``eeq``, ``eeqbc``, ``cm5``, ``hirshfeld``, ...\n    atomic_spin_populations: Alpha minus beta electrons on each atom (e), ordered\n        like the structure's atoms, in the partition `atomic_spin_populations_kind`\n        names.\n    atomic_spin_populations_kind: The partitioning scheme of\n        `atomic_spin_populations`, from the values of `atomic_charges_kind`;\n        required with them.\n    atomic_dipoles: n_atoms x 3: each atom's electronic dipole moment (e bohr)\n        about its own nucleus, mu_A = -sum_{mu on A} (P D^A)_mu,mu with\n        P = P_a + P_b and D^A_nu,mu = <nu| r - R_A |mu>, the integrals about the\n        atom of the column AO. Electrons only: no nuclear charge.\n    atomic_quadrupoles: n_atoms x 3 x 3: each atom's electronic quadrupole moment\n        (e bohr^2) about its own nucleus, in Buckingham's traceless form\n        (3/2) M - (1/2) tr(M) I, with M_ij = -sum_{mu on A} (P Q^A_ij)_mu,mu and\n        Q^A_ij the integrals of (r - R_A)_i (r - R_A)_j, as for `atomic_dipoles`.\n    shell_populations: Electrons in each shell of the basis set,\n        sum_{mu in shell} (P S)_mu,mu with P = P_a + P_b, indexed like\n        ``wavefunction.basis.shells``. Populations, not charges, which\n        depend on method-specific reference occupations.\n    shell_atoms: The atom (0-based) of each shell of `shell_populations`, so they\n        stand without a basis set; required with them.\n    shell_angular_momenta: The angular momentum l of each shell of\n        `shell_populations`; required with them.\n    point_charge_gradient: n_charges x 3 gradient of the energy with respect\n        to the positions of external point charges, in `Hartrees/Bohr`, ordered\n        like the point charges given to the calculation (QM/MM electrostatic\n        embedding).\n\n    energy_components: Terms of the energy (Hartrees) that add up to `energy`: a\n        partition, never overlapping terms. Standard keys are listed in the\n        conventions (``nuclear_repulsion``, ``one_electron``, ``coulomb``,\n        ``exchange``, ``xc``, ``vv10``, ``dispersion``, ``solvation_electrostatic``,\n        ``solvation_cds``, ...); what a component contains is the program's (a\n        tight-binding ``electronic`` term is not a DFT one). A hierarchy of\n        sub-terms, if a program has one, belongs in the output's ``record``.\n    scf_iterations: Number of SCF iterations of the final SCF.\n    scf_s_squared: Expectation value of S^2 of the SCF reference (dimensionless);\n        S(S+1) for a pure spin state, so the excess is the spin contamination.\n    polarizability: 3 x 3 static dipole polarizability (e^2 bohr^2 / Hartree).\n    bond_orders: n_atoms x n_atoms bond orders, in the form `bond_orders_kind`\n        names.\n    bond_orders_kind: ``mayer`` (sum (PS)_mn (PS)_nm over the AOs of two atoms,\n        what xtb prints as \"Wiberg\"), ``wiberg`` (in an orthogonalized basis), ...\n    vibrational_analysis: The harmonic analysis of the Hessian with the choices\n        behind it (masses, projection, symmetry), when the program made one: the\n        home of frequencies and normal modes.\n    thermochemistry: Ideal-gas thermochemistry, one entry per temperature and\n        standard state: the home of free energies.",
+      "properties": {
+        "atomic_charges": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Atomic Charges"
+        },
+        "atomic_charges_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Atomic Charges Kind"
+        },
+        "atomic_dipoles": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Atomic Dipoles"
+        },
+        "atomic_quadrupoles": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Atomic Quadrupoles"
+        },
+        "atomic_spin_populations": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Atomic Spin Populations"
+        },
+        "atomic_spin_populations_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Atomic Spin Populations Kind"
+        },
+        "bond_orders": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bond Orders"
+        },
+        "bond_orders_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bond Orders Kind"
+        },
+        "calcinfo_nalpha": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Nalpha"
+        },
+        "calcinfo_natoms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Natoms"
+        },
+        "calcinfo_nbasis": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Nbasis"
+        },
+        "calcinfo_nbeta": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Nbeta"
+        },
+        "calcinfo_nmo": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calcinfo Nmo"
+        },
+        "dipole_moment": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dipole Moment"
+        },
+        "energy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Energy"
+        },
+        "energy_components": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "default": {},
+          "title": "Energy Components",
+          "type": "object"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "files": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "format": "binary",
+                "type": "string"
+              }
+            ]
+          },
+          "default": {},
+          "title": "Files",
+          "type": "object"
+        },
+        "gradient": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gradient"
+        },
+        "hessian": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hessian"
+        },
+        "nuclear_repulsion_energy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nuclear Repulsion Energy"
+        },
+        "point_charge_gradient": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Point Charge Gradient"
+        },
+        "polarizability": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Polarizability"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "quadrupole_moment": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quadrupole Moment"
+        },
+        "scf_iterations": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scf Iterations"
+        },
+        "scf_s_squared": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scf S Squared"
+        },
+        "shell_angular_momenta": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shell Angular Momenta"
+        },
+        "shell_atoms": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shell Atoms"
+        },
+        "shell_populations": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shell Populations"
+        },
+        "thermochemistry": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Thermochemistry"
+          },
+          "title": "Thermochemistry",
+          "type": "array"
+        },
+        "vibrational_analysis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VibrationalAnalysis"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "wavefunction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Wavefunction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "provenance"
+      ],
+      "title": "SinglePointData",
+      "type": "object"
+    },
+    "SphericalOrder": {
+      "description": "Order of the 2l+1 real solid harmonics of a pure shell.\n\nAttributes:\n    pyscf: m = -l..l, except p shells, which are (x, y, z) (libcint, PySCF).\n    increasing_m: m = -l..l for every l, so p is (y, z, x) (libint's \"standard\", CCA,\n        order).\n    molden: m = 0, +1, -1, +2, -2, ..., with p as (x, y, z) (Molden, Gaussian, ORCA's\n        order; ORCA also flips the sign of some f and g functions, not covered here).\n    trexio: m = 0, +1, -1, +2, -2, ... for every l, so p is (z, x, y) (TREXIO).",
+      "enum": [
+        "pyscf",
+        "increasing_m",
+        "molden",
+        "trexio"
+      ],
+      "title": "SphericalOrder",
+      "type": "string"
+    },
+    "Structure": {
+      "additionalProperties": false,
+      "description": "A molecular structure: atoms, Cartesian coordinates, charge, and multiplicity.\n\nOptionally carries identifiers such as name and SMILES and explicit bond\nconnectivity.\n\nAttributes:\n    symbols: The atomic symbols of the structure.\n    geometry: The geometry of the structure in Cartesian coordinates. Units are\n        Bohr (AU).\n    identifiers: Identifiers for the structure such as name, smiles, etc.\n    charge: The molecular charge.\n    multiplicity: The molecular multiplicity.\n    connectivity: Explicit description of the bonds between atoms. Each tuple\n        contains the indices of the atoms in the bond and the order of the bond.\n        E.g., `[(0, 1, 1.0), (1, 2, 2.0)]` indicates a single bond between atoms 0\n        and 1 and a double bond between atoms 1 and 2.\n    extras Dict[str, Any]: Additional information to bundle with the object. Use\n        for schema development and scratch space.\n    ids: `@property` Shortcut to access identifiers.\n    geometry_angstrom: `@property` The geometry of the structure in Angstrom.\n    atomic_numbers: `@property` The atomic numbers of the atoms in the structure.\n    formula: `@property` The molecular formula of the structure using the Hill\n        System.",
+      "properties": {
+        "charge": {
+          "default": 0,
+          "title": "Charge",
+          "type": "integer"
+        },
+        "connectivity": {
+          "default": [],
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Connectivity",
+          "type": "array"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "geometry": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Geometry",
+          "type": "array"
+        },
+        "identifiers": {
+          "$ref": "#/$defs/Identifiers"
+        },
+        "multiplicity": {
+          "default": 1,
+          "title": "Multiplicity",
+          "type": "integer"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "symbols": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Symbols",
+          "type": "array"
+        }
+      },
+      "required": [
+        "symbols",
+        "geometry"
+      ],
+      "title": "Structure",
+      "type": "object"
+    },
+    "ThermoTerm": {
+      "additionalProperties": false,
+      "description": "One contribution to the thermochemistry, or the total.\n\nConventions: the vibrational energy includes the zero-point energy; pV = kT is in the\ntranslational enthalpy; the electronic term's energy is the electronic energy itself\nonly in `Thermochemistry.total`, which includes it.\n\nAttributes:\n    energy: Internal energy U (Eh).\n    enthalpy: Enthalpy H (Eh).\n    entropy: Entropy S (Eh/K).\n    cv: Heat capacity at constant volume (Eh/K).\n    cp: Heat capacity at constant pressure (Eh/K).\n    gibbs: Gibbs energy G = H - TS (Eh).",
+      "properties": {
+        "cp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cp"
+        },
+        "cv": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cv"
+        },
+        "energy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Energy"
+        },
+        "enthalpy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enthalpy"
+        },
+        "entropy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entropy"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "gibbs": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gibbs"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        }
+      },
+      "title": "ThermoTerm",
+      "type": "object"
+    },
+    "Thermochemistry": {
+      "additionalProperties": false,
+      "description": "Ideal-gas thermochemistry at one temperature and standard state.\n\nAttributes:\n    temperature: Temperature (K).\n    pressure: Pressure of an ideal-gas standard state (Pa).\n    concentration: A concentration standard state instead (mol/L, e.g. 1 M).\n    electronic_energy: The electronic energy the corrections were added to (Eh).\n    zero_point_energy: Zero-point vibrational energy (Eh).\n    electronic: The electronic contribution (degeneracy entropy).\n    translational: The translational contribution.\n    rotational: The rotational contribution.\n    vibrational: The vibrational contribution (including the zero-point energy).\n    total: All contributions plus the electronic energy.\n    symmetry_number: The rotational symmetry number used.\n    electronic_degeneracy: The electronic degeneracy used (e.g. the multiplicity).\n    entropy_model: How vibrational entropy was computed.\n    enthalpy_model: How vibrational energy and enthalpy were computed.\n    qrrho_frequency: The quasi-RRHO switching or cutoff frequency (cm^-1).\n    qrrho_alpha: The exponent of Grimme's damping function.\n    qrrho_bav: Grimme's average moment of inertia B_av (kg m^2).\n    frequency_scale_factor: The factor frequencies were scaled by.\n    excluded_imaginary: Imaginary frequencies left out (cm^-1, negative), e.g. a\n        transition state's reaction coordinate.\n    inverted_imaginary: Imaginary frequencies treated as real (cm^-1, negative).",
+      "properties": {
+        "concentration": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Concentration"
+        },
+        "electronic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ThermoTerm"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "electronic_degeneracy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Electronic Degeneracy"
+        },
+        "electronic_energy": {
+          "title": "Electronic Energy",
+          "type": "number"
+        },
+        "enthalpy_model": {
+          "$ref": "#/$defs/EnthalpyModel",
+          "default": "rrho"
+        },
+        "entropy_model": {
+          "$ref": "#/$defs/EntropyModel",
+          "default": "rrho"
+        },
+        "excluded_imaginary": {
+          "default": [],
+          "items": {
+            "type": "number"
+          },
+          "title": "Excluded Imaginary",
+          "type": "array"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "frequency_scale_factor": {
+          "default": 1.0,
+          "title": "Frequency Scale Factor",
+          "type": "number"
+        },
+        "inverted_imaginary": {
+          "default": [],
+          "items": {
+            "type": "number"
+          },
+          "title": "Inverted Imaginary",
+          "type": "array"
+        },
+        "pressure": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pressure"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "qrrho_alpha": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Qrrho Alpha"
+        },
+        "qrrho_bav": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Qrrho Bav"
+        },
+        "qrrho_frequency": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Qrrho Frequency"
+        },
+        "rotational": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ThermoTerm"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "symmetry_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symmetry Number"
+        },
+        "temperature": {
+          "title": "Temperature",
+          "type": "number"
+        },
+        "total": {
+          "$ref": "#/$defs/ThermoTerm"
+        },
+        "translational": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ThermoTerm"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "vibrational": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ThermoTerm"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "zero_point_energy": {
+          "title": "Zero Point Energy",
+          "type": "number"
+        }
+      },
+      "required": [
+        "temperature",
+        "electronic_energy",
+        "zero_point_energy",
+        "total"
+      ],
+      "title": "Thermochemistry",
+      "type": "object"
+    },
+    "VibrationalAnalysis": {
+      "additionalProperties": false,
+      "description": "The harmonic analysis of a Hessian, modes in ascending order of frequency.\n\nAttributes:\n    masses: Mass of each atom used (u), in structure order.\n    projection: What was projected out of the mass-weighted Hessian before it was\n        diagonalized; `SinglePointData.hessian` itself is never projected.\n    frequencies: Frequency of every mode analysed (cm^-1), ascending; imaginary\n        modes are negative. Without full projection the translation/rotation-like\n        modes are included and flagged in `external`.\n    external: Per mode, whether it is a translation/rotation rather than a\n        vibration. Empty means no mode is external.\n    normal_modes_cartesian: n_modes x n_atoms x 3 unit-length Cartesian\n        displacements (dimensionless, sign arbitrary), as\n        `SinglePointData.normal_modes_cartesian`.\n    normal_modes_mass_weighted: n_modes x 3N orthonormal eigenvectors of the\n        mass-weighted Hessian.\n    reduced_masses: Per mode (u): 1 / |M^-1/2 L|^2 for the mass-weighted\n        eigenvector L.\n    force_constants: Per mode (mdyn/angstrom): reduced mass times eigenvalue,\n        negative for imaginary modes.\n    ir_intensities: Per mode (km/mol).\n    dipole_derivatives: 3N x 3 atomic polar tensors d(mu_c)/d(X) (e), the input of\n        `ir_intensities`; row 3a + i for atom a and Cartesian component i.\n    rotor_type: Atom, linear, or nonlinear.\n    moments_of_inertia: Principal moments (u bohr^2), ascending.\n    rotational_constants: A >= B >= C (cm^-1); None for a zero moment.\n    point_group: Schoenflies symbol of the structure with these masses.\n    symmetry_number: The rotational symmetry number used.\n    symmetry_number_source: ``\"detected\"`` or ``\"input\"``.",
+      "properties": {
+        "dipole_derivatives": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dipole Derivatives"
+        },
+        "external": {
+          "default": [],
+          "items": {
+            "type": "boolean"
+          },
+          "title": "External",
+          "type": "array"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "force_constants": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Force Constants"
+        },
+        "frequencies": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Frequencies",
+          "type": "array"
+        },
+        "ir_intensities": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ir Intensities"
+        },
+        "masses": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Masses",
+          "type": "array"
+        },
+        "moments_of_inertia": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Moments Of Inertia"
+        },
+        "normal_modes_cartesian": {
+          "items": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "title": "Normal Modes Cartesian",
+          "type": "array"
+        },
+        "normal_modes_mass_weighted": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normal Modes Mass Weighted"
+        },
+        "point_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Point Group"
+        },
+        "projection": {
+          "$ref": "#/$defs/Projection"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        },
+        "reduced_masses": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reduced Masses"
+        },
+        "rotational_constants": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rotational Constants"
+        },
+        "rotor_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RotorType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "symmetry_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symmetry Number"
+        },
+        "symmetry_number_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symmetry Number Source"
+        }
+      },
+      "required": [
+        "masses",
+        "projection",
+        "frequencies",
+        "normal_modes_cartesian"
+      ],
+      "title": "VibrationalAnalysis",
+      "type": "object"
+    },
+    "Wavefunction": {
+      "additionalProperties": false,
+      "description": "The wavefunction of a single point calculation: its orbitals and AO matrices.\n\nThe SCF density is not stored: it is C n C^T of the returned orbitals\n(`Orbitals.density`). The orbitals' coefficients and the AO matrices come only on\nrequest, and all of them are indexed by the AOs of one basis set, `basis`: it is\npresent whenever any of them is, and only then. An overlap alone therefore ships the\nbasis set and no coefficients. `with_convention` converts the coefficients and every\nmatrix together.\n\nAttributes:\n    orbitals: The orbital levels and, on request, the orbitals' coefficients.\n    basis: The basis set that the coefficients and every AO matrix share (its\n        centers refer to the structure's atoms), in AO order and with its\n        `AOConvention`; present whenever coefficients or an AO matrix are.\n    overlap: The AO overlap matrix S the program used, with its own screening.\n    hamiltonian_a: The Fock or Kohn-Sham matrix, or the tight-binding Hamiltonian\n        (Eh), of alpha electrons or of both spins for restricted orbitals: the\n        operator of one build at the SCF's last input (a density, or charges and\n        multipole moments), however that input was mixed. The canonical orbitals\n        are its fresh generalized eigenvectors with the returned S,\n        H C = S C diag(energies). It is built from the last input, not from the\n        returned orbitals' density, which is one step ahead; the two differ by the\n        SCF residual. It holds everything in the SCF operator (exchange-correlation\n        on the final grid, nonlocal correlation, a continuum solvent's operator)\n        and nothing that does not depend on the density (dispersion, a solvent's\n        CDS term). Requesting it changes no other number.\n    hamiltonian_b: The beta Hamiltonian (Eh) of unrestricted orbitals.\n    core_hamiltonian: Every density-independent one-electron term of the run (Eh):\n        the kinetic energy, the attraction of nuclei with charges\n        Z - core_electrons, the ECPs, and external point charges and fields where a\n        program supports them. tr((P_a + P_b) h), with P the density of the SCF's\n        last input, is the energy's ``one_electron`` component; with\n        `Orbitals.density`, the density a reader has, the two agree to the SCF\n        residual, so compare them at SCF tolerance, not at round-off.",
+      "properties": {
+        "basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BasisSet"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "core_hamiltonian": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Core Hamiltonian"
+        },
+        "extras": {
+          "additionalProperties": true,
+          "title": "Extras",
+          "type": "object"
+        },
+        "hamiltonian_a": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hamiltonian A"
+        },
+        "hamiltonian_b": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hamiltonian B"
+        },
+        "orbitals": {
+          "$ref": "#/$defs/Orbitals"
+        },
+        "overlap": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Overlap"
+        },
+        "qcdata_version": {
+          "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+          "title": "Qcdata Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "orbitals"
+      ],
+      "title": "Wavefunction",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The core output object from a quantum chemistry calculation.\n\nSuccess, logs, traceback, and execution come from `OutputBase`, shared with\n`Frame`.\n\nAttributes:\n    input_data: The input data for the calculation. Any of `qcdata.Inputs`.\n    results: Scientific data returned by the calculation, including output files.\n        Any of `qcdata.Data`.\n    resolved: The settings the calculation actually used, with every ``\"auto\"``\n        replaced, and the reasons; passed back as keywords they reproduce the run.",
+  "properties": {
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ErrorInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "execution": {
+      "$ref": "#/$defs/ExecutionInfo"
+    },
+    "extras": {
+      "additionalProperties": true,
+      "title": "Extras",
+      "type": "object"
+    },
+    "input_data": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FileInput"
+        },
+        {
+          "$ref": "#/$defs/ProgramInput"
+        }
+      ],
+      "title": "Input Data"
+    },
+    "logs": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Logs"
+    },
+    "qcdata_version": {
+      "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+      "title": "Qcdata Version",
+      "type": "string"
+    },
+    "record": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Record",
+      "type": "object"
+    },
+    "resolved": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Resolved"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "results": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FileData"
+        },
+        {
+          "$ref": "#/$defs/SinglePointData"
+        },
+        {
+          "$ref": "#/$defs/OptimizationData"
+        },
+        {
+          "$ref": "#/$defs/ConformerSearchData"
+        },
+        {
+          "$ref": "#/$defs/ScanData"
+        },
+        {
+          "$ref": "#/$defs/PathData"
+        },
+        {
+          "$ref": "#/$defs/PathOptimizationData"
+        }
+      ],
+      "title": "Results"
+    },
+    "success": {
+      "title": "Success",
+      "type": "boolean"
+    },
+    "traceback": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Traceback"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ProgramWarning"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "success",
+    "input_data",
+    "results"
+  ],
+  "title": "ProgramOutput",
+  "type": "object"
+}

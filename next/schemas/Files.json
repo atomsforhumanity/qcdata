@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "description": "File model for handling string and binary data.\n\nBinary data is encoded as base64 strings during serialization. `save` writes a text\nover 1 MiB (UTF-8) to its own file beside the saved file, as it does large arrays.\n\nAttributes:\n    files: A dict mapping filename to str or bytes data.",
+  "properties": {
+    "extras": {
+      "additionalProperties": true,
+      "title": "Extras",
+      "type": "object"
+    },
+    "files": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "format": "binary",
+            "type": "string"
+          }
+        ]
+      },
+      "default": {},
+      "title": "Files",
+      "type": "object"
+    },
+    "qcdata_version": {
+      "description": "The qcdata version that wrote the document; written on top-level documents only and ignored on loading.",
+      "title": "Qcdata Version",
+      "type": "string"
+    }
+  },
+  "title": "Files",
+  "type": "object"
+}

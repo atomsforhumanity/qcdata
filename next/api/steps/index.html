@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -13,6 +15,13 @@
         <link rel="canonical" href="https://qcdata.docs.afh.org/next/api/steps/">
       
       
+      
+        <link rel="describedby" href="../../llms.txt">
+        
+          <link rel="alternate" type="text/markdown" href="./index.md">
+        
+      
+      
         <link rel="prev" href="../orbitals/">
       
       
@@ -23,7 +32,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -31,10 +40,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/classic/main.616b03a6.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
       
       
 
@@ -48,20 +63,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
-    
-      <link rel="stylesheet" href="../../css/ansi-colours.css">
-    
-      <link rel="stylesheet" href="../../css/jupyter-cells.css">
-    
-      <link rel="stylesheet" href="../../css/pandas-dataframe.css">
-    
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -82,34 +89,29 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#session-steps-requests-accuracy-failures" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
-        <aside class="md-banner">
-          <div class="md-banner__inner md-grid md-typeset">
-            
-              <button class="md-banner__button md-icon" aria-label="Don't show this again">
-                
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-              </button>
-            
-            Pre-release documentation for the next version (alpha). The stable docs are at the
-    <a href="https://qcdata.docs.afh.org/">site root</a>.
-          </div>
-          
-            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
-          
-        </aside>
-      
     </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  These docs are for a version other than the latest release.
+  <a href="../../.."><strong>Go to the latest release's docs.</strong></a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../..",location),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
     
     
       
@@ -125,6 +127,7 @@
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -179,56 +182,28 @@
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/atomsforhumanity/qcdata" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -249,11 +224,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../.." class="md-tabs__link">
           
-  
   
   Getting Started
 
@@ -271,11 +248,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../overview/" class="md-tabs__link">
           
-  
   
   API Documentation
 
@@ -291,11 +270,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../visualizations/overview/" class="md-tabs__link">
           
-  
   
   ✨Visualizations✨
 
@@ -313,9 +294,6 @@
     <li class="md-tabs__item">
       <a href="https://github.com/atomsforhumanity/qcdata/blob/next/CHANGELOG.md" class="md-tabs__link">
         
-  
-  
-    
   
   Changelog
 
@@ -359,7 +337,7 @@
       <a href="https://github.com/atomsforhumanity/qcdata" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
@@ -399,8 +377,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -410,19 +387,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Getting Started
-  
+  Getting Started
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -435,8 +412,7 @@
   <span class="md-ellipsis">
     
   
-    Welcome to qcdata
-  
+  Welcome to qcdata
 
     
   </span>
@@ -447,10 +423,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -463,8 +439,7 @@
   <span class="md-ellipsis">
     
   
-    Why use qcdata?
-  
+  Why use qcdata?
 
     
   </span>
@@ -475,10 +450,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -491,8 +466,7 @@
   <span class="md-ellipsis">
     
   
-    Conventions
-  
+  Conventions
 
     
   </span>
@@ -503,10 +477,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -519,8 +493,7 @@
   <span class="md-ellipsis">
     
   
-    Wavefunctions and integrals (design)
-  
+  Wavefunctions and integrals (design)
 
     
   </span>
@@ -531,10 +504,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -575,8 +549,7 @@
   <span class="md-ellipsis">
     
   
-    API Documentation
-  
+  API Documentation
 
     
   </span>
@@ -586,19 +559,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    API Documentation
-  
+  API Documentation
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -611,8 +584,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -623,10 +595,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -639,8 +611,7 @@
   <span class="md-ellipsis">
     
   
-    Structure
-  
+  Structure
 
     
   </span>
@@ -651,10 +622,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -667,8 +638,7 @@
   <span class="md-ellipsis">
     
   
-    Inputs
-  
+  Inputs
 
     
   </span>
@@ -679,10 +649,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -695,8 +665,7 @@
   <span class="md-ellipsis">
     
   
-    Outputs
-  
+  Outputs
 
     
   </span>
@@ -707,10 +676,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -723,8 +692,7 @@
   <span class="md-ellipsis">
     
   
-    Data
-  
+  Data
 
     
   </span>
@@ -735,10 +703,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -751,8 +719,7 @@
   <span class="md-ellipsis">
     
   
-    Outcome
-  
+  Outcome
 
     
   </span>
@@ -763,10 +730,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -779,8 +746,7 @@
   <span class="md-ellipsis">
     
   
-    Vibrations
-  
+  Vibrations
 
     
   </span>
@@ -791,10 +757,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -807,8 +773,7 @@
   <span class="md-ellipsis">
     
   
-    Orbitals
-  
+  Orbitals
 
     
   </span>
@@ -819,10 +784,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -831,7 +796,9 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -844,8 +811,7 @@
   <span class="md-ellipsis">
     
   
-    Session steps
-  
+  Session steps
 
     
   </span>
@@ -855,15 +821,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Session steps
-  
+  Session steps
 
     
   </span>
@@ -873,6 +838,7 @@
       </a>
       
         
+
 
   
 
@@ -892,9 +858,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.Request" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Request
-      
+      </span>
     </span>
   </a>
   
@@ -903,21 +869,21 @@
         <li class="md-nav__item">
   <a href="#qcdata.Accuracy" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Accuracy
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Accuracy">
+    <nav class="md-nav" aria-label="Accuracy">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#qcdata.Accuracy.from_keywords" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_keywords
-      
+      </span>
     </span>
   </a>
   
@@ -926,9 +892,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.Accuracy.of" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;of
-      
+      </span>
     </span>
   </a>
   
@@ -942,21 +908,21 @@
         <li class="md-nav__item">
   <a href="#qcdata.ProgramError" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ProgramError
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" ProgramError">
+    <nav class="md-nav" aria-label="ProgramError">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#qcdata.ProgramError.of" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;of
-      
+      </span>
     </span>
   </a>
   
@@ -970,9 +936,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.lineage_key" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;lineage_key
-      
+      </span>
     </span>
   </a>
   
@@ -985,10 +951,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1001,8 +967,7 @@
   <span class="md-ellipsis">
     
   
-    Calculation key
-  
+  Calculation key
 
     
   </span>
@@ -1013,10 +978,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1029,8 +994,7 @@
   <span class="md-ellipsis">
     
   
-    Array files
-  
+  Array files
 
     
   </span>
@@ -1041,10 +1005,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1057,8 +1021,7 @@
   <span class="md-ellipsis">
     
   
-    Utilities
-  
+  Utilities
 
     
   </span>
@@ -1069,10 +1032,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1104,8 +1067,7 @@
   <span class="md-ellipsis">
     
   
-    Visualizations
-  
+  Visualizations
 
     
   </span>
@@ -1115,19 +1077,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_13">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_13_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_13">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Visualizations
-  
+  Visualizations
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1140,8 +1102,7 @@
   <span class="md-ellipsis">
     
   
-    View
-  
+  View
 
     
   </span>
@@ -1152,18 +1113,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1195,8 +1157,7 @@
   <span class="md-ellipsis">
     
   
-    Additional Models
-  
+  Additional Models
 
     
   </span>
@@ -1206,19 +1167,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_14">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_14_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_14">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Additional Models
-  
+  Additional Models
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1231,8 +1192,7 @@
   <span class="md-ellipsis">
     
   
-    Files
-  
+  Files
 
     
   </span>
@@ -1243,10 +1203,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1259,8 +1219,7 @@
   <span class="md-ellipsis">
     
   
-    CalcType
-  
+  CalcType
 
     
   </span>
@@ -1271,10 +1230,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1287,8 +1246,7 @@
   <span class="md-ellipsis">
     
   
-    Model
-  
+  Model
 
     
   </span>
@@ -1299,10 +1257,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1315,8 +1273,7 @@
   <span class="md-ellipsis">
     
   
-    Provenance
-  
+  Provenance
 
     
   </span>
@@ -1327,10 +1284,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1343,8 +1300,7 @@
   <span class="md-ellipsis">
     
   
-    ExecutionInfo
-  
+  ExecutionInfo
 
     
   </span>
@@ -1355,10 +1311,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1371,8 +1327,7 @@
   <span class="md-ellipsis">
     
   
-    QCDataBaseModel
-  
+  QCDataBaseModel
 
     
   </span>
@@ -1383,10 +1338,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1399,8 +1354,7 @@
   <span class="md-ellipsis">
     
   
-    LengthUnit
-  
+  LengthUnit
 
     
   </span>
@@ -1411,18 +1365,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1458,8 +1414,7 @@
   <span class="md-ellipsis">
     
   
-    ✨Visualizations✨
-  
+  ✨Visualizations✨
 
     
   </span>
@@ -1469,19 +1424,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    ✨Visualizations✨
-  
+  ✨Visualizations✨
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1494,8 +1449,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -1506,10 +1460,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1522,8 +1476,7 @@
   <span class="md-ellipsis">
     
   
-    Structure
-  
+  Structure
 
     
   </span>
@@ -1534,10 +1487,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1550,8 +1503,7 @@
   <span class="md-ellipsis">
     
   
-    Results
-  
+  Results
 
     
   </span>
@@ -1562,10 +1514,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1578,8 +1530,7 @@
   <span class="md-ellipsis">
     
   
-    Core Views
-  
+  Core Views
 
     
   </span>
@@ -1590,10 +1541,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1613,8 +1565,7 @@
   <span class="md-ellipsis">
     
   
-    Changelog
-  
+  Changelog
 
     
   </span>
@@ -1636,8 +1587,10 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
+
 
   
 
@@ -1657,9 +1610,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.Request" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Request
-      
+      </span>
     </span>
   </a>
   
@@ -1668,21 +1621,21 @@
         <li class="md-nav__item">
   <a href="#qcdata.Accuracy" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Accuracy
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Accuracy">
+    <nav class="md-nav" aria-label="Accuracy">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#qcdata.Accuracy.from_keywords" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;from_keywords
-      
+      </span>
     </span>
   </a>
   
@@ -1691,9 +1644,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.Accuracy.of" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;of
-      
+      </span>
     </span>
   </a>
   
@@ -1707,21 +1660,21 @@
         <li class="md-nav__item">
   <a href="#qcdata.ProgramError" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;ProgramError
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" ProgramError">
+    <nav class="md-nav" aria-label="ProgramError">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#qcdata.ProgramError.of" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;of
-      
+      </span>
     </span>
   </a>
   
@@ -1735,9 +1688,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.lineage_key" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;lineage_key
-      
+      </span>
     </span>
   </a>
   
@@ -1761,9 +1714,9 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -1791,6 +1744,7 @@ JSON value; programs key their histories by <code>lineage_key</code>. An input's
 
 
     <div class="doc doc-contents first">
+
 
 
         <p>One step of a session: where to evaluate, what, and from which history.</p>
@@ -1821,7 +1775,7 @@ input. None: the input's own geometry.</p>
           <tr class="doc-section-item">
             <td><code><span title="qcdata.Request.calctype">calctype</span></code></td>
             <td>
-                  <code><a class="autorefs autorefs-internal" href="../calctype/#qcdata.CalcType">CalcType</a> | None</code>
+                  <code><span title="qcdata.models.inputs.CalcType">CalcType</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1832,7 +1786,7 @@ input. None: the input's own geometry.</p>
           <tr class="doc-section-item">
             <td><code><span title="qcdata.Request.accuracy">accuracy</span></code></td>
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.Accuracy">Accuracy</a> | <span title="float">float</span> | None</code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.Accuracy">Accuracy</a> | <span title="float">float</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1921,7 +1875,7 @@ the history from before C.</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -1952,6 +1906,7 @@ the history from before C.</p>
 
 
     <div class="doc doc-contents first">
+
 
 
         <p>How tightly a calculation converges: targets, absolute and in atomic units.</p>
@@ -2029,7 +1984,7 @@ program whose convergence settings take no targets yet refuses it with kind
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -2052,9 +2007,7 @@ program whose convergence settings take no targets yet refuses it with kind
   </span>
 
 <a href="#qcdata.Accuracy.from_keywords" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">from_keywords</span><span class="p">(</span>
-    <span class="n">keywords</span><span class="p">:</span> <span class="n"><span title="collections.abc.Mapping">Mapping</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">],</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" href="#qcdata.Accuracy">Accuracy</a></span> <span class="o">|</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">from_keywords</span><span class="p">(</span><span class="n">keywords</span><span class="p">:</span> <span class="n"><span title="collections.abc.Mapping">Mapping</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" href="./#qcdata.Accuracy">Accuracy</a></span> <span class="o">|</span> <span class="kc">None</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2109,7 +2062,7 @@ form (<code>ProgramSpec.keywords</code>).</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.Accuracy">Accuracy</a> | None</code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.Accuracy">Accuracy</a> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2132,7 +2085,7 @@ form (<code>ProgramSpec.keywords</code>).</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.ProgramError">ProgramError</a></code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.ProgramError">ProgramError</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2146,7 +2099,7 @@ finite targets; code <code>unknown_key</code> for a key other than <code>energy<
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/models/steps.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">136</span>
 <span class="normal">137</span>
@@ -2217,16 +2170,16 @@ finite targets; code <code>unknown_key</code> for a key other than <code>energy<
 <span class="normal">202</span>
 <span class="normal">203</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">from_keywords</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">keywords</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Accuracy</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read the shared keyword ``accuracy``: the input&#39;s own target, if it sets one.</span>
+<span class="w">    </span><span class="sd">"""Read the shared keyword ``accuracy``: the input's own target, if it sets one.</span>
 
-<span class="sd">    The keyword is a JSON object of `Accuracy`&#39;s targets</span>
-<span class="sd">    (``{&quot;energy&quot;: 1e-8, &quot;gradient&quot;: 1e-6}``), never a bare number: an input&#39;s</span>
+<span class="sd">    The keyword is a JSON object of `Accuracy`'s targets</span>
+<span class="sd">    (``{"energy": 1e-8, "gradient": 1e-6}``), never a bare number: an input's</span>
 <span class="sd">    target applies to every calctype a session runs, so a number would have no</span>
 <span class="sd">    single quantity to aim at. An `Accuracy` given in keywords is stored in this</span>
 <span class="sd">    form (`ProgramSpec.keywords`).</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        keywords: The input&#39;s keywords (`ProgramSpec.keywords`).</span>
+<span class="sd">        keywords: The input's keywords (`ProgramSpec.keywords`).</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        The target, or None when the keywords set none (absent or null).</span>
@@ -2235,52 +2188,52 @@ finite targets; code <code>unknown_key</code> for a key other than <code>energy<
 <span class="sd">        ProgramError: Kind ``input``: the value is not an object of positive,</span>
 <span class="sd">            finite targets; code ``unknown_key`` for a key other than ``energy``,</span>
 <span class="sd">            ``gradient`` and ``hessian``, and ``no_effect`` when it sets none.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">value</span> <span class="o">=</span> <span class="n">keywords</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;accuracy&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="n">keywords</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"accuracy"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">None</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
         <span class="k">raise</span> <span class="n">ProgramError</span><span class="o">.</span><span class="n">of</span><span class="p">(</span>
-            <span class="s2">&quot;input&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;The keyword accuracy is a JSON object of targets (energy in Eh, &quot;</span>
-            <span class="s2">&quot;gradient in Eh/bohr, hessian in Eh/bohr^2), such as &quot;</span>
-            <span class="sa">f</span><span class="s1">&#39;</span><span class="se">{{</span><span class="s1">&quot;gradient&quot;: 1e-06</span><span class="se">}}</span><span class="s1">, not </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s1">.&#39;</span><span class="p">,</span>
+            <span class="s2">"input"</span><span class="p">,</span>
+            <span class="s2">"The keyword accuracy is a JSON object of targets (energy in Eh, "</span>
+            <span class="s2">"gradient in Eh/bohr, hessian in Eh/bohr^2), such as "</span>
+            <span class="sa">f</span><span class="s1">'</span><span class="se">{{</span><span class="s1">"gradient": 1e-06</span><span class="se">}}</span><span class="s1">, not </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s1">.'</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="n">unknown</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">_TARGETS</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">difflib</span>  <span class="c1"># imported on use: only a refusal needs it</span>
 
         <span class="n">hints</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="sa">f</span><span class="s2">&quot;accuracy.</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">&quot;</span>
-            <span class="o">+</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot; (did you mean accuracy.</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">?)&quot;</span>
+            <span class="sa">f</span><span class="s2">"accuracy.</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span>
+            <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">" (did you mean accuracy.</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">?)"</span>
                 <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">difflib</span><span class="o">.</span><span class="n">get_close_matches</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">_TARGETS</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
             <span class="p">)</span>
             <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">unknown</span>
         <span class="p">]</span>
         <span class="k">raise</span> <span class="n">ProgramError</span><span class="o">.</span><span class="n">of</span><span class="p">(</span>
-            <span class="s2">&quot;input&quot;</span><span class="p">,</span>
-            <span class="sa">f</span><span class="s2">&quot;Unknown keyword </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">hints</span><span class="p">)</span><span class="si">}</span><span class="s2">; accuracy takes &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_TARGETS</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">,</span>
-            <span class="n">code</span><span class="o">=</span><span class="s2">&quot;unknown_key&quot;</span><span class="p">,</span>
+            <span class="s2">"input"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"Unknown keyword </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">hints</span><span class="p">)</span><span class="si">}</span><span class="s2">; accuracy takes "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_TARGETS</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span>
+            <span class="n">code</span><span class="o">=</span><span class="s2">"unknown_key"</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">accuracy</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">errors</span> <span class="o">=</span> <span class="s2">&quot;; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;accuracy.</span><span class="si">{</span><span class="s1">&#39;.&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">[</span><span class="s1">&#39;loc&#39;</span><span class="p">]))</span><span class="si">}</span><span class="s2">: &quot;</span>
-            <span class="o">+</span> <span class="n">err</span><span class="p">[</span><span class="s2">&quot;msg&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">&quot;Value error, &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span>
+        <span class="n">errors</span> <span class="o">=</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"accuracy.</span><span class="si">{</span><span class="s1">'.'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">[</span><span class="s1">'loc'</span><span class="p">]))</span><span class="si">}</span><span class="s2">: "</span>
+            <span class="o">+</span> <span class="n">err</span><span class="p">[</span><span class="s2">"msg"</span><span class="p">]</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"Value error, "</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">err</span> <span class="ow">in</span> <span class="n">e</span><span class="o">.</span><span class="n">errors</span><span class="p">()</span>
         <span class="p">)</span>
         <span class="k">raise</span> <span class="n">ProgramError</span><span class="o">.</span><span class="n">of</span><span class="p">(</span>
-            <span class="s2">&quot;input&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;The keyword accuracy is not valid: </span><span class="si">{</span><span class="n">errors</span><span class="si">}</span><span class="s2">.&quot;</span>
+            <span class="s2">"input"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"The keyword accuracy is not valid: </span><span class="si">{</span><span class="n">errors</span><span class="si">}</span><span class="s2">."</span>
         <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
     <span class="k">if</span> <span class="n">accuracy</span><span class="o">.</span><span class="n">energy</span> <span class="ow">is</span> <span class="n">accuracy</span><span class="o">.</span><span class="n">gradient</span> <span class="ow">is</span> <span class="n">accuracy</span><span class="o">.</span><span class="n">hessian</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">ProgramError</span><span class="o">.</span><span class="n">of</span><span class="p">(</span>
-            <span class="s2">&quot;input&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;The keyword accuracy sets no target; give energy, gradient or &quot;</span>
-            <span class="s2">&quot;hessian, or leave it out.&quot;</span><span class="p">,</span>
-            <span class="n">code</span><span class="o">=</span><span class="s2">&quot;no_effect&quot;</span><span class="p">,</span>
+            <span class="s2">"input"</span><span class="p">,</span>
+            <span class="s2">"The keyword accuracy sets no target; give energy, gradient or "</span>
+            <span class="s2">"hessian, or leave it out."</span><span class="p">,</span>
+            <span class="n">code</span><span class="o">=</span><span class="s2">"no_effect"</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="n">accuracy</span>
 </code></pre></div></td></tr></table></div>
@@ -2301,9 +2254,7 @@ finite targets; code <code>unknown_key</code> for a key other than <code>energy<
   </span>
 
 <a href="#qcdata.Accuracy.of" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">of</span><span class="p">(</span>
-    <span class="n">value</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="#qcdata.Accuracy">Accuracy</a></span> <span class="o">|</span> <span class="n"><span title="float">float</span></span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">calctype</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../calctype/#qcdata.CalcType">CalcType</a></span> <span class="o">|</span> <span class="n"><span title="str">str</span></span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" href="#qcdata.Accuracy">Accuracy</a></span> <span class="o">|</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">of</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="./#qcdata.Accuracy">Accuracy</a></span> <span class="o">|</span> <span class="n"><span title="float">float</span></span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">calctype</span><span class="p">:</span> <span class="n"><span title="qcdata.models.inputs.CalcType">CalcType</span></span> <span class="o">|</span> <span class="n"><span title="str">str</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" href="./#qcdata.Accuracy">Accuracy</a></span> <span class="o">|</span> <span class="kc">None</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2327,7 +2278,7 @@ finite targets; code <code>unknown_key</code> for a key other than <code>energy<
                 <code>value</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.Accuracy">Accuracy</a> | <span title="float">float</span> | None</code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.Accuracy">Accuracy</a> | <span title="float">float</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2343,7 +2294,7 @@ finite targets; code <code>unknown_key</code> for a key other than <code>energy<
                 <code>calctype</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" href="../calctype/#qcdata.CalcType">CalcType</a> | <span title="str">str</span></code>
+                  <code><span title="qcdata.models.inputs.CalcType">CalcType</span> | <span title="str">str</span></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2369,7 +2320,7 @@ finite targets; code <code>unknown_key</code> for a key other than <code>energy<
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.Accuracy">Accuracy</a> | None</code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.Accuracy">Accuracy</a> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2379,7 +2330,7 @@ finite targets; code <code>unknown_key</code> for a key other than <code>energy<
           </tr>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.Accuracy">Accuracy</a> | None</code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.Accuracy">Accuracy</a> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2391,7 +2342,7 @@ finite targets; code <code>unknown_key</code> for a key other than <code>energy<
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/models/steps.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">115</span>
 <span class="normal">116</span>
@@ -2416,20 +2367,20 @@ finite targets; code <code>unknown_key</code> for a key other than <code>energy<
 <span class="k">def</span><span class="w"> </span><span class="nf">of</span><span class="p">(</span>
     <span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Accuracy</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">calctype</span><span class="p">:</span> <span class="n">CalcType</span> <span class="o">|</span> <span class="nb">str</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Accuracy</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a request&#39;s accuracy: a bare number targets its highest derivative.</span>
+<span class="w">    </span><span class="sd">"""Read a request's accuracy: a bare number targets its highest derivative.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        value: An `Accuracy`, a number, or None.</span>
-<span class="sd">        calctype: The request&#39;s calculation type.</span>
+<span class="sd">        calctype: The request's calculation type.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        The accuracy, or None when the request gives none: the input&#39;s own target</span>
-<span class="sd">        (`from_keywords`) then applies, else the session&#39;s settings.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        The accuracy, or None when the request gives none: the input's own target</span>
+<span class="sd">        (`from_keywords`) then applies, else the session's settings.</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Accuracy</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">value</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;energy&quot;</span><span class="p">:</span> <span class="s2">&quot;energy&quot;</span><span class="p">,</span> <span class="s2">&quot;gradient&quot;</span><span class="p">:</span> <span class="s2">&quot;gradient&quot;</span><span class="p">,</span> <span class="s2">&quot;hessian&quot;</span><span class="p">:</span> <span class="s2">&quot;hessian&quot;</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-        <span class="n">CalcType</span><span class="p">(</span><span class="n">calctype</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="s2">&quot;energy&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"energy"</span><span class="p">:</span> <span class="s2">"energy"</span><span class="p">,</span> <span class="s2">"gradient"</span><span class="p">:</span> <span class="s2">"gradient"</span><span class="p">,</span> <span class="s2">"hessian"</span><span class="p">:</span> <span class="s2">"hessian"</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+        <span class="n">CalcType</span><span class="p">(</span><span class="n">calctype</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="s2">"energy"</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">model_validate</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)})</span>
 </code></pre></div></td></tr></table></div>
@@ -2455,16 +2406,11 @@ finite targets; code <code>unknown_key</code> for a key other than <code>energy<
 
 
 <a href="#qcdata.ProgramError" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">ProgramError</span><span class="p">(</span>
-    <span class="n">error</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../outcome/#qcdata.ErrorInfo">ErrorInfo</a></span><span class="p">,</span>
-    <span class="n">results</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../data/#qcdata.Data">Data</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="o">*</span><span class="p">,</span>
-    <span class="n">frame</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../data/#qcdata.Frame">Frame</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">output</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../outputs/#qcdata.ProgramOutput">ProgramOutput</a></span><span class="p">[</span><span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">ProgramError</span><span class="p">(</span><span class="n">error</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../outcome/#qcdata.ErrorInfo">ErrorInfo</a></span><span class="p">,</span> <span class="n">results</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../data/#qcdata.Data">Data</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">frame</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../data/#qcdata.Frame">Frame</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">output</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../outputs/#qcdata.ProgramOutput">ProgramOutput</a></span><span class="p">[</span><span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
+
 
 
         <p>A failed calculation: <code>ErrorInfo</code> raised, with what was computed before it failed.</p>
@@ -2622,7 +2568,7 @@ else from <code>frame</code>.</p>
 
 
 
-                  <details class="quote">
+                  <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/qcdata/models/steps.py</code></summary>
                     <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">289</span>
 <span class="normal">290</span>
@@ -2657,7 +2603,7 @@ else from <code>frame</code>.</p>
     <span class="n">frame</span><span class="p">:</span> <span class="n">Frame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">output</span><span class="p">:</span> <span class="n">ProgramOutput</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create the exception.</span>
+<span class="w">    </span><span class="sd">"""Create the exception.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        error: What went wrong.</span>
@@ -2665,8 +2611,8 @@ else from <code>frame</code>.</p>
 <span class="sd">            else from ``frame``.</span>
 <span class="sd">        frame: The failed step, if any.</span>
 <span class="sd">        output: The failed output, if any.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">error</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">error</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">error</span> <span class="o">=</span> <span class="n">error</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">output</span> <span class="o">=</span> <span class="n">output</span>
@@ -2680,7 +2626,7 @@ else from <code>frame</code>.</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -2703,13 +2649,7 @@ else from <code>frame</code>.</p>
   </span>
 
 <a href="#qcdata.ProgramError.of" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">of</span><span class="p">(</span>
-    <span class="n">kind</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../outcome/#qcdata.ErrorKind">ErrorKind</a></span> <span class="o">|</span> <span class="n"><span title="str">str</span></span><span class="p">,</span>
-    <span class="n">message</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span>
-    <span class="o">*</span><span class="p">,</span>
-    <span class="n">code</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">details</span><span class="p">:</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" href="#qcdata.ProgramError">ProgramError</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">of</span><span class="p">(</span><span class="n">kind</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="../outcome/#qcdata.ErrorKind">ErrorKind</a></span> <span class="o">|</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">code</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">details</span><span class="p">:</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" href="./#qcdata.ProgramError">ProgramError</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2807,7 +2747,7 @@ else from <code>frame</code>.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.ProgramError">ProgramError</a></code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.ProgramError">ProgramError</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2819,7 +2759,7 @@ else from <code>frame</code>.</p>
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/models/steps.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">324</span>
 <span class="normal">325</span>
@@ -2854,7 +2794,7 @@ else from <code>frame</code>.</p>
     <span class="n">code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">details</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProgramError</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Shorthand for a ProgramError without partial results.</span>
+<span class="w">    </span><span class="sd">"""Shorthand for a ProgramError without partial results.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        kind: The error kind.</span>
@@ -2864,7 +2804,7 @@ else from <code>frame</code>.</p>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        The exception.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
         <span class="n">ErrorInfo</span><span class="p">(</span>
             <span class="n">kind</span><span class="o">=</span><span class="n">ErrorKind</span><span class="p">(</span><span class="n">kind</span><span class="p">),</span> <span class="n">message</span><span class="o">=</span><span class="n">message</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="n">code</span><span class="p">,</span> <span class="n">details</span><span class="o">=</span><span class="n">details</span> <span class="ow">or</span> <span class="p">{}</span>
@@ -2989,7 +2929,7 @@ else from <code>frame</code>.</p>
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/models/steps.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">36</span>
 <span class="normal">37</span>
@@ -3014,10 +2954,10 @@ else from <code>frame</code>.</p>
 <span class="normal">56</span>
 <span class="normal">57</span>
 <span class="normal">58</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">lineage_key</span><span class="p">(</span><span class="n">lineage</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The text a program keys a lineage&#39;s history by: its canonical JSON.</span>
+<span class="w">    </span><span class="sd">"""The text a program keys a lineage's history by: its canonical JSON.</span>
 
-<span class="sd">    Keys sorted, compact separators, tuples as lists, so ``(&quot;irc&quot;, &quot;forward&quot;)`` and</span>
-<span class="sd">    ``[&quot;irc&quot;, &quot;forward&quot;]`` are the same lineage, in process and over a worker&#39;s wire.</span>
+<span class="sd">    Keys sorted, compact separators, tuples as lists, so ``("irc", "forward")`` and</span>
+<span class="sd">    ``["irc", "forward"]`` are the same lineage, in process and over a worker's wire.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        lineage: Any JSON value; None is the default lineage.</span>
@@ -3028,11 +2968,11 @@ else from <code>frame</code>.</p>
 <span class="sd">    Raises:</span>
 <span class="sd">        TypeError: The value is not JSON (a set, an object, ...).</span>
 <span class="sd">        ValueError: The value holds a non-finite number.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span>
         <span class="n">lineage</span><span class="p">,</span>
         <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;:&quot;</span><span class="p">),</span>
+        <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">":"</span><span class="p">),</span>
         <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">allow_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span>
@@ -3041,6 +2981,8 @@ else from <code>frame</code>.</p>
     </div>
 
 </div>
+
+
 
 
 
@@ -3079,8 +3021,8 @@ else from <code>frame</code>.</p>
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -3090,20 +3032,26 @@ else from <code>frame</code>.</p>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
     
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "announce.dismiss", "navigation.tabs", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.preview", "navigation.instant.progress", "navigation.path", "navigation.sections", "navigation.top", "navigation.tracking", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.tabs.link","content.code.annotate","content.code.copy","announce.dismiss","navigation.tabs","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.suggest","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
       
     
   </body>

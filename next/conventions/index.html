@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -13,6 +15,13 @@
         <link rel="canonical" href="https://qcdata.docs.afh.org/next/conventions/">
       
       
+      
+        <link rel="describedby" href="../llms.txt">
+        
+          <link rel="alternate" type="text/markdown" href="./index.md">
+        
+      
+      
         <link rel="prev" href="../why/">
       
       
@@ -23,7 +32,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -31,10 +40,16 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.616b03a6.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
       
       
 
@@ -48,20 +63,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
-    
-      <link rel="stylesheet" href="../css/ansi-colours.css">
-    
-      <link rel="stylesheet" href="../css/jupyter-cells.css">
-    
-      <link rel="stylesheet" href="../css/pandas-dataframe.css">
-    
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -82,41 +89,36 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#conventions" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
-        <aside class="md-banner">
-          <div class="md-banner__inner md-grid md-typeset">
-            
-              <button class="md-banner__button md-icon" aria-label="Don't show this again">
-                
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-              </button>
-            
-            Pre-release documentation for the next version (alpha). The stable docs are at the
-    <a href="https://qcdata.docs.afh.org/">site root</a>.
-          </div>
-          
-            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
-          
-        </aside>
-      
     </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  These docs are for a version other than the latest release.
+  <a href="../.."><strong>Go to the latest release's docs.</strong></a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("..",location),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
     
     
       
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="Quantum Chemistry Data (qcdata)" class="md-header__button md-logo" aria-label="Quantum Chemistry Data (qcdata)" data-md-component="logo">
+    <a href="./.." title="Quantum Chemistry Data (qcdata)" class="md-header__button md-logo" aria-label="Quantum Chemistry Data (qcdata)" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -125,6 +127,7 @@
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -179,56 +182,28 @@
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/atomsforhumanity/qcdata" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -251,11 +226,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href=".." class="md-tabs__link">
+        <a href="./.." class="md-tabs__link">
           
-  
   
   Getting Started
 
@@ -271,11 +248,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../api/overview/" class="md-tabs__link">
           
-  
   
   API Documentation
 
@@ -291,11 +270,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../visualizations/overview/" class="md-tabs__link">
           
-  
   
   ✨Visualizations✨
 
@@ -313,9 +294,6 @@
     <li class="md-tabs__item">
       <a href="https://github.com/atomsforhumanity/qcdata/blob/next/CHANGELOG.md" class="md-tabs__link">
         
-  
-  
-    
   
   Changelog
 
@@ -346,7 +324,7 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="Quantum Chemistry Data (qcdata)" class="md-nav__button md-logo" aria-label="Quantum Chemistry Data (qcdata)" data-md-component="logo">
+    <a href="./.." title="Quantum Chemistry Data (qcdata)" class="md-nav__button md-logo" aria-label="Quantum Chemistry Data (qcdata)" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -359,7 +337,7 @@
       <a href="https://github.com/atomsforhumanity/qcdata" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
@@ -404,8 +382,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -415,33 +392,32 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Getting Started
-  
+  Getting Started
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href=".." class="md-nav__link">
+      <a href="./.." class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Welcome to qcdata
-  
+  Welcome to qcdata
 
     
   </span>
@@ -452,10 +428,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -468,8 +444,7 @@
   <span class="md-ellipsis">
     
   
-    Why use qcdata?
-  
+  Why use qcdata?
 
     
   </span>
@@ -480,10 +455,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -492,7 +467,9 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -505,8 +482,7 @@
   <span class="md-ellipsis">
     
   
-    Conventions
-  
+  Conventions
 
     
   </span>
@@ -516,15 +492,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Conventions
-  
+  Conventions
 
     
   </span>
@@ -534,6 +509,7 @@
       </a>
       
         
+
 
   
 
@@ -553,9 +529,9 @@
         <li class="md-nav__item">
   <a href="#units" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Units
-      
+      </span>
     </span>
   </a>
   
@@ -564,9 +540,9 @@
         <li class="md-nav__item">
   <a href="#settings-programinputkeywords" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Settings (ProgramInput.keywords)
-      
+      <span class="md-typeset">
+        Settings (<code>ProgramInput.keywords</code>)
+      </span>
     </span>
   </a>
   
@@ -576,9 +552,9 @@
           <li class="md-nav__item">
   <a href="#shared-names" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Shared names
-      
+      </span>
     </span>
   </a>
   
@@ -587,9 +563,9 @@
           <li class="md-nav__item">
   <a href="#accuracy-targets" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Accuracy targets
-      
+      </span>
     </span>
   </a>
   
@@ -603,9 +579,9 @@
         <li class="md-nav__item">
   <a href="#calculation-key" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Calculation key
-      
+      </span>
     </span>
   </a>
   
@@ -614,9 +590,9 @@
         <li class="md-nav__item">
   <a href="#calculation-types" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Calculation types
-      
+      </span>
     </span>
   </a>
   
@@ -625,9 +601,9 @@
         <li class="md-nav__item">
   <a href="#outputs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Outputs
-      
+      </span>
     </span>
   </a>
   
@@ -637,9 +613,9 @@
           <li class="md-nav__item">
   <a href="#standard-fields-first" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Standard fields first
-      
+      </span>
     </span>
   </a>
   
@@ -648,9 +624,9 @@
           <li class="md-nav__item">
   <a href="#energy_components" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        energy_components
-      
+      <span class="md-typeset">
+        <code>energy_components</code>
+      </span>
     </span>
   </a>
   
@@ -659,9 +635,9 @@
           <li class="md-nav__item">
   <a href="#shared-record-keys" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Shared record keys
-      
+      </span>
     </span>
   </a>
   
@@ -670,9 +646,9 @@
           <li class="md-nav__item">
   <a href="#kinds" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Kinds
-      
+      </span>
     </span>
   </a>
   
@@ -681,9 +657,9 @@
           <li class="md-nav__item">
   <a href="#imaginary-modes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Imaginary modes
-      
+      </span>
     </span>
   </a>
   
@@ -692,9 +668,9 @@
           <li class="md-nav__item">
   <a href="#orbitals-and-ao-matrices" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Orbitals and AO matrices
-      
+      </span>
     </span>
   </a>
   
@@ -703,9 +679,9 @@
           <li class="md-nav__item">
   <a href="#wavefunction-outputs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Wavefunction outputs
-      
+      </span>
     </span>
   </a>
   
@@ -714,9 +690,9 @@
           <li class="md-nav__item">
   <a href="#given-results" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Given results
-      
+      </span>
     </span>
   </a>
   
@@ -725,9 +701,9 @@
           <li class="md-nav__item">
   <a href="#warnings" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Warnings
-      
+      </span>
     </span>
   </a>
   
@@ -736,9 +712,9 @@
           <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Errors
-      
+      </span>
     </span>
   </a>
   
@@ -747,9 +723,9 @@
           <li class="md-nav__item">
   <a href="#timings-and-provenance" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Timings and provenance
-      
+      </span>
     </span>
   </a>
   
@@ -758,9 +734,9 @@
           <li class="md-nav__item">
   <a href="#progress-events" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Progress events
-      
+      </span>
     </span>
   </a>
   
@@ -769,9 +745,9 @@
           <li class="md-nav__item">
   <a href="#stopping" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Stopping
-      
+      </span>
     </span>
   </a>
   
@@ -785,9 +761,9 @@
         <li class="md-nav__item">
   <a href="#saved-files" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Saved files
-      
+      </span>
     </span>
   </a>
   
@@ -800,10 +776,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -816,8 +792,7 @@
   <span class="md-ellipsis">
     
   
-    Wavefunctions and integrals (design)
-  
+  Wavefunctions and integrals (design)
 
     
   </span>
@@ -828,10 +803,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -867,8 +843,7 @@
   <span class="md-ellipsis">
     
   
-    API Documentation
-  
+  API Documentation
 
     
   </span>
@@ -878,19 +853,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    API Documentation
-  
+  API Documentation
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -903,8 +878,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -915,10 +889,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -931,8 +905,7 @@
   <span class="md-ellipsis">
     
   
-    Structure
-  
+  Structure
 
     
   </span>
@@ -943,10 +916,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -959,8 +932,7 @@
   <span class="md-ellipsis">
     
   
-    Inputs
-  
+  Inputs
 
     
   </span>
@@ -971,10 +943,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -987,8 +959,7 @@
   <span class="md-ellipsis">
     
   
-    Outputs
-  
+  Outputs
 
     
   </span>
@@ -999,10 +970,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1015,8 +986,7 @@
   <span class="md-ellipsis">
     
   
-    Data
-  
+  Data
 
     
   </span>
@@ -1027,10 +997,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1043,8 +1013,7 @@
   <span class="md-ellipsis">
     
   
-    Outcome
-  
+  Outcome
 
     
   </span>
@@ -1055,10 +1024,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1071,8 +1040,7 @@
   <span class="md-ellipsis">
     
   
-    Vibrations
-  
+  Vibrations
 
     
   </span>
@@ -1083,10 +1051,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1099,8 +1067,7 @@
   <span class="md-ellipsis">
     
   
-    Orbitals
-  
+  Orbitals
 
     
   </span>
@@ -1111,10 +1078,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1127,8 +1094,7 @@
   <span class="md-ellipsis">
     
   
-    Session steps
-  
+  Session steps
 
     
   </span>
@@ -1139,10 +1105,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1155,8 +1121,7 @@
   <span class="md-ellipsis">
     
   
-    Calculation key
-  
+  Calculation key
 
     
   </span>
@@ -1167,10 +1132,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1183,8 +1148,7 @@
   <span class="md-ellipsis">
     
   
-    Array files
-  
+  Array files
 
     
   </span>
@@ -1195,10 +1159,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1211,8 +1175,7 @@
   <span class="md-ellipsis">
     
   
-    Utilities
-  
+  Utilities
 
     
   </span>
@@ -1223,10 +1186,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1255,8 +1218,7 @@
   <span class="md-ellipsis">
     
   
-    Visualizations
-  
+  Visualizations
 
     
   </span>
@@ -1266,19 +1228,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_13">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_13_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_13">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Visualizations
-  
+  Visualizations
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1291,8 +1253,7 @@
   <span class="md-ellipsis">
     
   
-    View
-  
+  View
 
     
   </span>
@@ -1303,18 +1264,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1343,8 +1305,7 @@
   <span class="md-ellipsis">
     
   
-    Additional Models
-  
+  Additional Models
 
     
   </span>
@@ -1354,19 +1315,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_14">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_14_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_14">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Additional Models
-  
+  Additional Models
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1379,8 +1340,7 @@
   <span class="md-ellipsis">
     
   
-    Files
-  
+  Files
 
     
   </span>
@@ -1391,10 +1351,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1407,8 +1367,7 @@
   <span class="md-ellipsis">
     
   
-    CalcType
-  
+  CalcType
 
     
   </span>
@@ -1419,10 +1378,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1435,8 +1394,7 @@
   <span class="md-ellipsis">
     
   
-    Model
-  
+  Model
 
     
   </span>
@@ -1447,10 +1405,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1463,8 +1421,7 @@
   <span class="md-ellipsis">
     
   
-    Provenance
-  
+  Provenance
 
     
   </span>
@@ -1475,10 +1432,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1491,8 +1448,7 @@
   <span class="md-ellipsis">
     
   
-    ExecutionInfo
-  
+  ExecutionInfo
 
     
   </span>
@@ -1503,10 +1459,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1519,8 +1475,7 @@
   <span class="md-ellipsis">
     
   
-    QCDataBaseModel
-  
+  QCDataBaseModel
 
     
   </span>
@@ -1531,10 +1486,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1547,8 +1502,7 @@
   <span class="md-ellipsis">
     
   
-    LengthUnit
-  
+  LengthUnit
 
     
   </span>
@@ -1559,18 +1513,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1606,8 +1562,7 @@
   <span class="md-ellipsis">
     
   
-    ✨Visualizations✨
-  
+  ✨Visualizations✨
 
     
   </span>
@@ -1617,19 +1572,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    ✨Visualizations✨
-  
+  ✨Visualizations✨
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1642,8 +1597,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -1654,10 +1608,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1670,8 +1624,7 @@
   <span class="md-ellipsis">
     
   
-    Structure
-  
+  Structure
 
     
   </span>
@@ -1682,10 +1635,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1698,8 +1651,7 @@
   <span class="md-ellipsis">
     
   
-    Results
-  
+  Results
 
     
   </span>
@@ -1710,10 +1662,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1726,8 +1678,7 @@
   <span class="md-ellipsis">
     
   
-    Core Views
-  
+  Core Views
 
     
   </span>
@@ -1738,10 +1689,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1761,8 +1713,7 @@
   <span class="md-ellipsis">
     
   
-    Changelog
-  
+  Changelog
 
     
   </span>
@@ -1784,8 +1735,10 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
+
 
   
 
@@ -1805,9 +1758,9 @@
         <li class="md-nav__item">
   <a href="#units" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Units
-      
+      </span>
     </span>
   </a>
   
@@ -1816,9 +1769,9 @@
         <li class="md-nav__item">
   <a href="#settings-programinputkeywords" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Settings (ProgramInput.keywords)
-      
+      <span class="md-typeset">
+        Settings (<code>ProgramInput.keywords</code>)
+      </span>
     </span>
   </a>
   
@@ -1828,9 +1781,9 @@
           <li class="md-nav__item">
   <a href="#shared-names" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Shared names
-      
+      </span>
     </span>
   </a>
   
@@ -1839,9 +1792,9 @@
           <li class="md-nav__item">
   <a href="#accuracy-targets" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Accuracy targets
-      
+      </span>
     </span>
   </a>
   
@@ -1855,9 +1808,9 @@
         <li class="md-nav__item">
   <a href="#calculation-key" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Calculation key
-      
+      </span>
     </span>
   </a>
   
@@ -1866,9 +1819,9 @@
         <li class="md-nav__item">
   <a href="#calculation-types" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Calculation types
-      
+      </span>
     </span>
   </a>
   
@@ -1877,9 +1830,9 @@
         <li class="md-nav__item">
   <a href="#outputs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Outputs
-      
+      </span>
     </span>
   </a>
   
@@ -1889,9 +1842,9 @@
           <li class="md-nav__item">
   <a href="#standard-fields-first" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Standard fields first
-      
+      </span>
     </span>
   </a>
   
@@ -1900,9 +1853,9 @@
           <li class="md-nav__item">
   <a href="#energy_components" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        energy_components
-      
+      <span class="md-typeset">
+        <code>energy_components</code>
+      </span>
     </span>
   </a>
   
@@ -1911,9 +1864,9 @@
           <li class="md-nav__item">
   <a href="#shared-record-keys" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Shared record keys
-      
+      </span>
     </span>
   </a>
   
@@ -1922,9 +1875,9 @@
           <li class="md-nav__item">
   <a href="#kinds" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Kinds
-      
+      </span>
     </span>
   </a>
   
@@ -1933,9 +1886,9 @@
           <li class="md-nav__item">
   <a href="#imaginary-modes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Imaginary modes
-      
+      </span>
     </span>
   </a>
   
@@ -1944,9 +1897,9 @@
           <li class="md-nav__item">
   <a href="#orbitals-and-ao-matrices" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Orbitals and AO matrices
-      
+      </span>
     </span>
   </a>
   
@@ -1955,9 +1908,9 @@
           <li class="md-nav__item">
   <a href="#wavefunction-outputs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Wavefunction outputs
-      
+      </span>
     </span>
   </a>
   
@@ -1966,9 +1919,9 @@
           <li class="md-nav__item">
   <a href="#given-results" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Given results
-      
+      </span>
     </span>
   </a>
   
@@ -1977,9 +1930,9 @@
           <li class="md-nav__item">
   <a href="#warnings" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Warnings
-      
+      </span>
     </span>
   </a>
   
@@ -1988,9 +1941,9 @@
           <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Errors
-      
+      </span>
     </span>
   </a>
   
@@ -1999,9 +1952,9 @@
           <li class="md-nav__item">
   <a href="#timings-and-provenance" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Timings and provenance
-      
+      </span>
     </span>
   </a>
   
@@ -2010,9 +1963,9 @@
           <li class="md-nav__item">
   <a href="#progress-events" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Progress events
-      
+      </span>
     </span>
   </a>
   
@@ -2021,9 +1974,9 @@
           <li class="md-nav__item">
   <a href="#stopping" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Stopping
-      
+      </span>
     </span>
   </a>
   
@@ -2037,9 +1990,9 @@
         <li class="md-nav__item">
   <a href="#saved-files" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Saved files
-      
+      </span>
     </span>
   </a>
   
@@ -2063,9 +2016,9 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -2239,8 +2192,8 @@ runs, so a number would have no single quantity to aim at.</p>
   <code>unsupported</code>, like any shared setting it cannot honour.</li>
 </ul>
 <p>The record of a target met with no thresholds, for <code>{"gradient": 1e-6}</code>:</p>
-<div class="language-json highlight"><pre><span></span><code><span class="nt">&quot;record&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;accuracy&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;target&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;gradient&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-06</span><span class="p">},</span><span class="w"> </span><span class="nt">&quot;thresholds&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
-<span class="w">                        </span><span class="nt">&quot;estimate&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;gradient&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}}}</span>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"record"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"accuracy"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"target"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"gradient"</span><span class="p">:</span><span class="w"> </span><span class="mf">1e-06</span><span class="p">},</span><span class="w"> </span><span class="nt">"thresholds"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">                        </span><span class="nt">"estimate"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"gradient"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">}}}</span>
 </code></pre></div>
 <p><code>target</code> holds the targets given, <code>thresholds</code> is empty, and <code>estimate</code> gives <code>0.0</code> for
 each target, so a reader checks any program the same way: each <code>estimate</code> at or below its
@@ -2666,9 +2619,9 @@ the program knows it, in the terms of the memory keyword (<code>memory_gib</code
 memory (a DFT program that keeps a share for its workspaces) converts its need: a
 3-index tensor of 1.25 GiB under a budget of 75% of <code>memory_gib</code> gives <code>required_gib</code>
 1.67. The raw need, where useful, goes under a program key beside them.</p>
-<div class="language-json highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;resource&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;code&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;host_memory&quot;</span><span class="p">,</span>
-<span class="w"> </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;RI-K needs at least 1.25 GiB for its 3-index exchange tensor, which takes memory_gib &gt;= 1.67; it ran with 1.5&quot;</span><span class="p">,</span>
-<span class="w"> </span><span class="nt">&quot;details&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;required_gib&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.67</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;available_gib&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;tensor_gib&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.25</span><span class="p">}}</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resource"</span><span class="p">,</span><span class="w"> </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"host_memory"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RI-K needs at least 1.25 GiB for its 3-index exchange tensor, which takes memory_gib &gt;= 1.67; it ran with 1.5"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"details"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"required_gib"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.67</span><span class="p">,</span><span class="w"> </span><span class="nt">"available_gib"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="nt">"tensor_gib"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.25</span><span class="p">}}</span>
 </code></pre></div>
 <p>A dispatcher that resubmits with <code>memory_gib</code> (or <code>device_memory_gib</code>) set to
 <code>required_gib</code> gets past this failure; qc* itself still schedules nothing by memory.
@@ -2788,7 +2741,7 @@ runner never stores one, and a store never reuses one.</p>
 <p><code>save</code> writes a model as JSON, YAML or TOML. Indented JSON (the default, <code>indent=4</code>)
 keeps each innermost array, a list holding no lists or objects, on one line, so a
 structure's coordinates read as one row per atom:</p>
-<div class="language-json highlight"><pre><span></span><code><span class="nt">&quot;geometry&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"geometry"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">[</span><span class="mf">-8.601339697312277</span><span class="p">,</span><span class="w"> </span><span class="mf">-0.6368849812267334</span><span class="p">,</span><span class="w"> </span><span class="mf">0.7906010193844016</span><span class="p">],</span>
 <span class="w">    </span><span class="p">[</span><span class="mf">-6.3155913218934</span><span class="p">,</span><span class="w"> </span><span class="mf">0.4215960361624519</span><span class="p">,</span><span class="w"> </span><span class="mf">1.2240196532066823</span><span class="p">]</span>
 <span class="p">]</span>
@@ -2797,8 +2750,8 @@ structure's coordinates read as one row per atom:</p>
 1 MiB (more than 131,072 numbers) goes to its own <code>.npy</code> file beside the saved file, named
 by the file's stem and the array's path in the document, and the document holds a pointer
 in its place:</p>
-<div class="language-json highlight"><pre><span></span><code><span class="nt">&quot;hessian&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;output.results.hessian.npy&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;shape&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">480</span><span class="p">,</span><span class="w"> </span><span class="mi">480</span><span class="p">],</span>
-<span class="w">            </span><span class="nt">&quot;dtype&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;float64&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;sha256&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"hessian"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"output.results.hessian.npy"</span><span class="p">,</span><span class="w"> </span><span class="nt">"shape"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">480</span><span class="p">,</span><span class="w"> </span><span class="mi">480</span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"dtype"</span><span class="p">:</span><span class="w"> </span><span class="s2">"float64"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">}</span>
 </code></pre></div>
 <p><code>sha256</code> is the digest of the <code>.npy</code> file's bytes. Path parts other than letters, digits,
 <code>_</code> and <code>-</code> are written as <code>%XX</code> (a structure role <code>qm.mm</code> gives
@@ -2811,11 +2764,13 @@ TOML loses the sign of <code>-0.0</code>.</p>
 beside the saved file the same way: its UTF-8 bytes, named by the stem and its path in
 the document with no suffix added, and a pointer of its path and the file's sha256 in its
 place:</p>
-<div class="language-json highlight"><pre><span></span><code><span class="nt">&quot;files&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;orbitals.molden&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;output.results.files.orbitals%2Emolden&quot;</span><span class="p">,</span>
-<span class="w">                              </span><span class="nt">&quot;sha256&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span><span class="p">}}</span>
+<div class="language-json highlight"><pre><span></span><code><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"orbitals.molden"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"output.results.files.orbitals%2Emolden"</span><span class="p">,</span>
+<span class="w">                              </span><span class="nt">"sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">}}</span>
 </code></pre></div>
 <p><code>open</code> reads it back and checks the digest. Binary files stay in the document, base64
 encoded.</p>
+
+
 
 
 
@@ -2854,8 +2809,8 @@ encoded.</p>
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -2865,20 +2820,26 @@ encoded.</p>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
     
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "announce.dismiss", "navigation.tabs", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.preview", "navigation.instant.progress", "navigation.path", "navigation.sections", "navigation.top", "navigation.tracking", "search.suggest", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.tabs.link","content.code.annotate","content.code.copy","announce.dismiss","navigation.tabs","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.suggest","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
       
     
   </body>

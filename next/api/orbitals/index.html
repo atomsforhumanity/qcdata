@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -13,6 +15,13 @@
         <link rel="canonical" href="https://qcdata.docs.afh.org/next/api/orbitals/">
       
       
+      
+        <link rel="describedby" href="../../llms.txt">
+        
+          <link rel="alternate" type="text/markdown" href="./index.md">
+        
+      
+      
         <link rel="prev" href="../vibrations/">
       
       
@@ -23,7 +32,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -31,10 +40,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/classic/main.616b03a6.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
       
       
 
@@ -48,20 +63,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
-    
-      <link rel="stylesheet" href="../../css/ansi-colours.css">
-    
-      <link rel="stylesheet" href="../../css/jupyter-cells.css">
-    
-      <link rel="stylesheet" href="../../css/pandas-dataframe.css">
-    
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -82,34 +89,29 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#basis-sets-and-orbitals" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
-        <aside class="md-banner">
-          <div class="md-banner__inner md-grid md-typeset">
-            
-              <button class="md-banner__button md-icon" aria-label="Don't show this again">
-                
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-              </button>
-            
-            Pre-release documentation for the next version (alpha). The stable docs are at the
-    <a href="https://qcdata.docs.afh.org/">site root</a>.
-          </div>
-          
-            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
-          
-        </aside>
-      
     </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  These docs are for a version other than the latest release.
+  <a href="../../.."><strong>Go to the latest release's docs.</strong></a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../..",location),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
     
     
       
@@ -125,6 +127,7 @@
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -179,56 +182,28 @@
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/atomsforhumanity/qcdata" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -249,11 +224,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../.." class="md-tabs__link">
           
-  
   
   Getting Started
 
@@ -271,11 +248,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../overview/" class="md-tabs__link">
           
-  
   
   API Documentation
 
@@ -291,11 +270,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../visualizations/overview/" class="md-tabs__link">
           
-  
   
   ✨Visualizations✨
 
@@ -313,9 +294,6 @@
     <li class="md-tabs__item">
       <a href="https://github.com/atomsforhumanity/qcdata/blob/next/CHANGELOG.md" class="md-tabs__link">
         
-  
-  
-    
   
   Changelog
 
@@ -359,7 +337,7 @@
       <a href="https://github.com/atomsforhumanity/qcdata" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
@@ -399,8 +377,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -410,19 +387,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Getting Started
-  
+  Getting Started
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -435,8 +412,7 @@
   <span class="md-ellipsis">
     
   
-    Welcome to qcdata
-  
+  Welcome to qcdata
 
     
   </span>
@@ -447,10 +423,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -463,8 +439,7 @@
   <span class="md-ellipsis">
     
   
-    Why use qcdata?
-  
+  Why use qcdata?
 
     
   </span>
@@ -475,10 +450,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -491,8 +466,7 @@
   <span class="md-ellipsis">
     
   
-    Conventions
-  
+  Conventions
 
     
   </span>
@@ -503,10 +477,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -519,8 +493,7 @@
   <span class="md-ellipsis">
     
   
-    Wavefunctions and integrals (design)
-  
+  Wavefunctions and integrals (design)
 
     
   </span>
@@ -531,10 +504,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -575,8 +549,7 @@
   <span class="md-ellipsis">
     
   
-    API Documentation
-  
+  API Documentation
 
     
   </span>
@@ -586,19 +559,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    API Documentation
-  
+  API Documentation
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -611,8 +584,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -623,10 +595,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -639,8 +611,7 @@
   <span class="md-ellipsis">
     
   
-    Structure
-  
+  Structure
 
     
   </span>
@@ -651,10 +622,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -667,8 +638,7 @@
   <span class="md-ellipsis">
     
   
-    Inputs
-  
+  Inputs
 
     
   </span>
@@ -679,10 +649,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -695,8 +665,7 @@
   <span class="md-ellipsis">
     
   
-    Outputs
-  
+  Outputs
 
     
   </span>
@@ -707,10 +676,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -723,8 +692,7 @@
   <span class="md-ellipsis">
     
   
-    Data
-  
+  Data
 
     
   </span>
@@ -735,10 +703,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -751,8 +719,7 @@
   <span class="md-ellipsis">
     
   
-    Outcome
-  
+  Outcome
 
     
   </span>
@@ -763,10 +730,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -779,8 +746,7 @@
   <span class="md-ellipsis">
     
   
-    Vibrations
-  
+  Vibrations
 
     
   </span>
@@ -791,10 +757,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -803,7 +769,9 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -816,8 +784,7 @@
   <span class="md-ellipsis">
     
   
-    Orbitals
-  
+  Orbitals
 
     
   </span>
@@ -827,15 +794,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Orbitals
-  
+  Orbitals
 
     
   </span>
@@ -845,6 +811,7 @@
       </a>
       
         
+
 
   
 
@@ -864,21 +831,21 @@
         <li class="md-nav__item">
   <a href="#qcdata.Wavefunction" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Wavefunction
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Wavefunction">
+    <nav class="md-nav" aria-label="Wavefunction">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#qcdata.Wavefunction.with_convention" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;with_convention
-      
+      </span>
     </span>
   </a>
   
@@ -892,21 +859,21 @@
         <li class="md-nav__item">
   <a href="#qcdata.Orbitals" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Orbitals
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Orbitals">
+    <nav class="md-nav" aria-label="Orbitals">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#qcdata.Orbitals.nmo" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;nmo
-      
+      </span>
     </span>
   </a>
   
@@ -915,9 +882,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.Orbitals.restricted" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;restricted
-      
+      </span>
     </span>
   </a>
   
@@ -926,9 +893,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.Orbitals.density" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;density
-      
+      </span>
     </span>
   </a>
   
@@ -942,9 +909,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.OrbitalKind" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;OrbitalKind
-      
+      </span>
     </span>
   </a>
   
@@ -953,9 +920,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.OrbitalSpin" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;OrbitalSpin
-      
+      </span>
     </span>
   </a>
   
@@ -964,21 +931,21 @@
         <li class="md-nav__item">
   <a href="#qcdata.BasisSet" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;BasisSet
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" BasisSet">
+    <nav class="md-nav" aria-label="BasisSet">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#qcdata.BasisSet.nao" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;nao
-      
+      </span>
     </span>
   </a>
   
@@ -987,9 +954,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.BasisSet.ao_labels" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;ao_labels
-      
+      </span>
     </span>
   </a>
   
@@ -998,9 +965,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.BasisSet.shell_offsets" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;shell_offsets
-      
+      </span>
     </span>
   </a>
   
@@ -1009,9 +976,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.BasisSet.transform" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;transform
-      
+      </span>
     </span>
   </a>
   
@@ -1025,21 +992,21 @@
         <li class="md-nav__item">
   <a href="#qcdata.Shell" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Shell
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Shell">
+    <nav class="md-nav" aria-label="Shell">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#qcdata.Shell.nfunc" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;nfunc
-      
+      </span>
     </span>
   </a>
   
@@ -1048,9 +1015,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.Shell.primitive_coefficients" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;primitive_coefficients
-      
+      </span>
     </span>
   </a>
   
@@ -1064,9 +1031,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.Ecp" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Ecp
-      
+      </span>
     </span>
   </a>
   
@@ -1075,9 +1042,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.EcpTerm" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;EcpTerm
-      
+      </span>
     </span>
   </a>
   
@@ -1086,9 +1053,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.AOConvention" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;AOConvention
-      
+      </span>
     </span>
   </a>
   
@@ -1097,9 +1064,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.SphericalOrder" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;SphericalOrder
-      
+      </span>
     </span>
   </a>
   
@@ -1108,9 +1075,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.CartesianOrder" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;CartesianOrder
-      
+      </span>
     </span>
   </a>
   
@@ -1119,9 +1086,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.CartesianNormalization" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;CartesianNormalization
-      
+      </span>
     </span>
   </a>
   
@@ -1134,10 +1101,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1150,8 +1117,7 @@
   <span class="md-ellipsis">
     
   
-    Session steps
-  
+  Session steps
 
     
   </span>
@@ -1162,10 +1128,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1178,8 +1144,7 @@
   <span class="md-ellipsis">
     
   
-    Calculation key
-  
+  Calculation key
 
     
   </span>
@@ -1190,10 +1155,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1206,8 +1171,7 @@
   <span class="md-ellipsis">
     
   
-    Array files
-  
+  Array files
 
     
   </span>
@@ -1218,10 +1182,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1234,8 +1198,7 @@
   <span class="md-ellipsis">
     
   
-    Utilities
-  
+  Utilities
 
     
   </span>
@@ -1246,10 +1209,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1281,8 +1244,7 @@
   <span class="md-ellipsis">
     
   
-    Visualizations
-  
+  Visualizations
 
     
   </span>
@@ -1292,19 +1254,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_13">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_13_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_13">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Visualizations
-  
+  Visualizations
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1317,8 +1279,7 @@
   <span class="md-ellipsis">
     
   
-    View
-  
+  View
 
     
   </span>
@@ -1329,18 +1290,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1372,8 +1334,7 @@
   <span class="md-ellipsis">
     
   
-    Additional Models
-  
+  Additional Models
 
     
   </span>
@@ -1383,19 +1344,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_14">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_14_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_14">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Additional Models
-  
+  Additional Models
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1408,8 +1369,7 @@
   <span class="md-ellipsis">
     
   
-    Files
-  
+  Files
 
     
   </span>
@@ -1420,10 +1380,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1436,8 +1396,7 @@
   <span class="md-ellipsis">
     
   
-    CalcType
-  
+  CalcType
 
     
   </span>
@@ -1448,10 +1407,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1464,8 +1423,7 @@
   <span class="md-ellipsis">
     
   
-    Model
-  
+  Model
 
     
   </span>
@@ -1476,10 +1434,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1492,8 +1450,7 @@
   <span class="md-ellipsis">
     
   
-    Provenance
-  
+  Provenance
 
     
   </span>
@@ -1504,10 +1461,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1520,8 +1477,7 @@
   <span class="md-ellipsis">
     
   
-    ExecutionInfo
-  
+  ExecutionInfo
 
     
   </span>
@@ -1532,10 +1488,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1548,8 +1504,7 @@
   <span class="md-ellipsis">
     
   
-    QCDataBaseModel
-  
+  QCDataBaseModel
 
     
   </span>
@@ -1560,10 +1515,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1576,8 +1531,7 @@
   <span class="md-ellipsis">
     
   
-    LengthUnit
-  
+  LengthUnit
 
     
   </span>
@@ -1588,18 +1542,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1635,8 +1591,7 @@
   <span class="md-ellipsis">
     
   
-    ✨Visualizations✨
-  
+  ✨Visualizations✨
 
     
   </span>
@@ -1646,19 +1601,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    ✨Visualizations✨
-  
+  ✨Visualizations✨
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1671,8 +1626,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -1683,10 +1637,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1699,8 +1653,7 @@
   <span class="md-ellipsis">
     
   
-    Structure
-  
+  Structure
 
     
   </span>
@@ -1711,10 +1664,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1727,8 +1680,7 @@
   <span class="md-ellipsis">
     
   
-    Results
-  
+  Results
 
     
   </span>
@@ -1739,10 +1691,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1755,8 +1707,7 @@
   <span class="md-ellipsis">
     
   
-    Core Views
-  
+  Core Views
 
     
   </span>
@@ -1767,10 +1718,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1790,8 +1742,7 @@
   <span class="md-ellipsis">
     
   
-    Changelog
-  
+  Changelog
 
     
   </span>
@@ -1813,8 +1764,10 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
+
 
   
 
@@ -1834,21 +1787,21 @@
         <li class="md-nav__item">
   <a href="#qcdata.Wavefunction" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Wavefunction
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Wavefunction">
+    <nav class="md-nav" aria-label="Wavefunction">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#qcdata.Wavefunction.with_convention" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;with_convention
-      
+      </span>
     </span>
   </a>
   
@@ -1862,21 +1815,21 @@
         <li class="md-nav__item">
   <a href="#qcdata.Orbitals" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Orbitals
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Orbitals">
+    <nav class="md-nav" aria-label="Orbitals">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#qcdata.Orbitals.nmo" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;nmo
-      
+      </span>
     </span>
   </a>
   
@@ -1885,9 +1838,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.Orbitals.restricted" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;restricted
-      
+      </span>
     </span>
   </a>
   
@@ -1896,9 +1849,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.Orbitals.density" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;density
-      
+      </span>
     </span>
   </a>
   
@@ -1912,9 +1865,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.OrbitalKind" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;OrbitalKind
-      
+      </span>
     </span>
   </a>
   
@@ -1923,9 +1876,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.OrbitalSpin" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;OrbitalSpin
-      
+      </span>
     </span>
   </a>
   
@@ -1934,21 +1887,21 @@
         <li class="md-nav__item">
   <a href="#qcdata.BasisSet" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;BasisSet
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" BasisSet">
+    <nav class="md-nav" aria-label="BasisSet">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#qcdata.BasisSet.nao" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;nao
-      
+      </span>
     </span>
   </a>
   
@@ -1957,9 +1910,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.BasisSet.ao_labels" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;ao_labels
-      
+      </span>
     </span>
   </a>
   
@@ -1968,9 +1921,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.BasisSet.shell_offsets" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;shell_offsets
-      
+      </span>
     </span>
   </a>
   
@@ -1979,9 +1932,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.BasisSet.transform" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;transform
-      
+      </span>
     </span>
   </a>
   
@@ -1995,21 +1948,21 @@
         <li class="md-nav__item">
   <a href="#qcdata.Shell" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Shell
-      
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label=" Shell">
+    <nav class="md-nav" aria-label="Shell">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#qcdata.Shell.nfunc" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-attribute"></code>&nbsp;nfunc
-      
+      </span>
     </span>
   </a>
   
@@ -2018,9 +1971,9 @@
           <li class="md-nav__item">
   <a href="#qcdata.Shell.primitive_coefficients" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;primitive_coefficients
-      
+      </span>
     </span>
   </a>
   
@@ -2034,9 +1987,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.Ecp" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;Ecp
-      
+      </span>
     </span>
   </a>
   
@@ -2045,9 +1998,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.EcpTerm" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;EcpTerm
-      
+      </span>
     </span>
   </a>
   
@@ -2056,9 +2009,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.AOConvention" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;AOConvention
-      
+      </span>
     </span>
   </a>
   
@@ -2067,9 +2020,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.SphericalOrder" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;SphericalOrder
-      
+      </span>
     </span>
   </a>
   
@@ -2078,9 +2031,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.CartesianOrder" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;CartesianOrder
-      
+      </span>
     </span>
   </a>
   
@@ -2089,9 +2042,9 @@
         <li class="md-nav__item">
   <a href="#qcdata.CartesianNormalization" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         <code class="doc-symbol doc-symbol-toc doc-symbol-class"></code>&nbsp;CartesianNormalization
-      
+      </span>
     </span>
   </a>
   
@@ -2115,9 +2068,9 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -2148,6 +2101,7 @@ design and its reasons are in <a href="../../design/wavefunctions/">Wavefunction
     <div class="doc doc-contents first">
 
 
+
         <p>The wavefunction of a single point calculation: its orbitals and AO matrices.</p>
 <p>The SCF density is not stored: it is C n C^T of the returned orbitals
 (<code>Orbitals.density</code>). The orbitals' coefficients and the AO matrices come only on
@@ -2170,7 +2124,7 @@ matrix together.</p>
           <tr class="doc-section-item">
             <td><code><span title="qcdata.Wavefunction.orbitals">orbitals</span></code></td>
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.Orbitals">Orbitals</a></code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.Orbitals">Orbitals</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2181,7 +2135,7 @@ matrix together.</p>
           <tr class="doc-section-item">
             <td><code><span title="qcdata.Wavefunction.basis">basis</span></code></td>
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.BasisSet">BasisSet</a> | None</code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.BasisSet">BasisSet</a> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2264,7 +2218,7 @@ residual, so compare them at SCF tolerance, not at round-off.</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -2283,7 +2237,7 @@ residual, so compare them at SCF tolerance, not at round-off.</p>
 
 
 <a href="#qcdata.Wavefunction.with_convention" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">with_convention</span><span class="p">(</span><span class="n">convention</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="#qcdata.AOConvention">AOConvention</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" href="#qcdata.Wavefunction">Wavefunction</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">with_convention</span><span class="p">(</span><span class="n">convention</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="./#qcdata.AOConvention">AOConvention</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" href="./#qcdata.Wavefunction">Wavefunction</a></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2310,7 +2264,7 @@ orbital levels are shared, not copied.</p>
                 <code>convention</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.AOConvention">AOConvention</a></code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.AOConvention">AOConvention</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2336,7 +2290,7 @@ orbital levels are shared, not copied.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.Wavefunction">Wavefunction</a></code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.Wavefunction">Wavefunction</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2371,7 +2325,7 @@ orbital levels are shared, not copied.</p>
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/models/data.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">186</span>
 <span class="normal">187</span>
@@ -2412,7 +2366,7 @@ orbital levels are shared, not copied.</p>
 <span class="normal">222</span>
 <span class="normal">223</span>
 <span class="normal">224</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">with_convention</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">convention</span><span class="p">:</span> <span class="n">AOConvention</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Wavefunction</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The same wavefunction with its AOs in another convention.</span>
+<span class="w">    </span><span class="sd">"""The same wavefunction with its AOs in another convention.</span>
 
 <span class="sd">    Each array changes with its variance (`BasisSet.transform`): coefficients scale</span>
 <span class="sd">    by s per AO index and the AO matrices, all operators, by 1 / (s_mu s_nu). The</span>
@@ -2426,29 +2380,29 @@ orbital levels are shared, not copied.</p>
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: If the wavefunction has no basis set (only orbital levels).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">basis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis</span>
     <span class="k">if</span> <span class="n">basis</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;with_convention() needs the basis set, and this wavefunction has only &quot;</span>
-            <span class="s2">&quot;orbital levels: programs return the basis set with the coefficients or &quot;</span>
-            <span class="s2">&quot;an AO matrix, on request&quot;</span>
+            <span class="s2">"with_convention() needs the basis set, and this wavefunction has only "</span>
+            <span class="s2">"orbital levels: programs return the basis set with the coefficients or "</span>
+            <span class="s2">"an AO matrix, on request"</span>
         <span class="p">)</span>
     <span class="n">update</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;basis&quot;</span><span class="p">:</span> <span class="n">basis</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;ao_convention&quot;</span><span class="p">:</span> <span class="n">convention</span><span class="p">})</span>
+        <span class="s2">"basis"</span><span class="p">:</span> <span class="n">basis</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="p">{</span><span class="s2">"ao_convention"</span><span class="p">:</span> <span class="n">convention</span><span class="p">})</span>
     <span class="p">}</span>
     <span class="n">orbitals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">orbitals</span>
     <span class="n">coefficients</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="n">name</span><span class="p">:</span> <span class="n">basis</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">convention</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;coefficients&quot;</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;coefficients_a&quot;</span><span class="p">,</span> <span class="s2">&quot;coefficients_b&quot;</span><span class="p">)</span>
+        <span class="n">name</span><span class="p">:</span> <span class="n">basis</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">convention</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"coefficients"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"coefficients_a"</span><span class="p">,</span> <span class="s2">"coefficients_b"</span><span class="p">)</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">c</span> <span class="o">:=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">orbitals</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
     <span class="p">}</span>
     <span class="k">if</span> <span class="n">coefficients</span><span class="p">:</span>
-        <span class="n">update</span><span class="p">[</span><span class="s2">&quot;orbitals&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">orbitals</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="n">coefficients</span><span class="p">)</span>
+        <span class="n">update</span><span class="p">[</span><span class="s2">"orbitals"</span><span class="p">]</span> <span class="o">=</span> <span class="n">orbitals</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="n">coefficients</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_AO_MATRICES</span><span class="p">:</span>
         <span class="n">matrix</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">matrix</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">update</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">basis</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">convention</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">&quot;operator&quot;</span><span class="p">)</span>
+            <span class="n">update</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">basis</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">convention</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"operator"</span><span class="p">)</span>
     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="n">update</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -2478,6 +2432,7 @@ orbital levels are shared, not copied.</p>
     <div class="doc doc-contents first">
 
 
+
         <p>The orbital levels of a calculation and, on request, the orbitals themselves.</p>
 <p>The one home of orbital energies and occupations. The levels are cheap and come with
 every wavefunction; the coefficients (nao x nmo numbers per spin) come only on
@@ -2501,7 +2456,7 @@ up to sum(Z - core_electrons) - charge.</p>
           <tr class="doc-section-item">
             <td><code><span title="qcdata.Orbitals.spin">spin</span></code></td>
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.OrbitalSpin">OrbitalSpin</a></code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.OrbitalSpin">OrbitalSpin</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2514,7 +2469,7 @@ everything per spin.</p>
           <tr class="doc-section-item">
             <td><code><span title="qcdata.Orbitals.kind">kind</span></code></td>
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.OrbitalKind">OrbitalKind</a></code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.OrbitalKind">OrbitalKind</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2657,7 +2612,7 @@ coefficients only.</p>
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" href="#qcdata.Orbitals.nmo">nmo</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" href="./#qcdata.Orbitals.nmo">nmo</a></code></td>
             <td>
                   <code><span title="int">int</span></code>
             </td>
@@ -2680,7 +2635,7 @@ coefficients only.</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -2801,7 +2756,7 @@ coefficients only.</p>
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/models/orbitals.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">578</span>
 <span class="normal">579</span>
@@ -2821,20 +2776,20 @@ coefficients only.</p>
 <span class="normal">593</span>
 <span class="normal">594</span>
 <span class="normal">595</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">density</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The alpha and beta AO density matrices, C n C^T per spin.</span>
+<span class="w">    </span><span class="sd">"""The alpha and beta AO density matrices, C n C^T per spin.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        Two nao x nao matrices in the AOs of the wavefunction&#39;s basis set.</span>
+<span class="sd">        Two nao x nao matrices in the AOs of the wavefunction's basis set.</span>
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: If the orbitals have no coefficients.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">ca</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficients_a</span>
     <span class="k">if</span> <span class="n">ca</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;density() needs the orbitals&#39; coefficients, and these orbitals have &quot;</span>
-            <span class="s2">&quot;only their levels: programs return coefficients on request (output &quot;</span>
-            <span class="s2">&quot;orbitals)&quot;</span>
+            <span class="s2">"density() needs the orbitals' coefficients, and these orbitals have "</span>
+            <span class="s2">"only their levels: programs return coefficients on request (output "</span>
+            <span class="s2">"orbitals)"</span>
         <span class="p">)</span>
     <span class="n">cb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficients_b</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficients_b</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">ca</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">ca</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">occupations_a</span><span class="p">)</span> <span class="o">@</span> <span class="n">ca</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="p">(</span><span class="n">cb</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">occupations_b</span><span class="p">)</span> <span class="o">@</span> <span class="n">cb</span><span class="o">.</span><span class="n">T</span>
@@ -2864,6 +2819,7 @@ coefficients only.</p>
 
 
     <div class="doc doc-contents first">
+
 
 
         <p>What a set of orbitals is.</p>
@@ -2924,7 +2880,7 @@ the method.</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -2955,6 +2911,7 @@ the method.</p>
 
 
     <div class="doc doc-contents first">
+
 
 
         <p>Whether alpha and beta electrons share spatial orbitals.</p>
@@ -3006,7 +2963,7 @@ ROHF.</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -3039,6 +2996,7 @@ ROHF.</p>
     <div class="doc doc-contents first">
 
 
+
         <p>A basis set placed on the atoms of a structure, in AO order.</p>
 <p>A basis set belongs to one geometry: a tight-binding basis whose contraction depends
 on the geometry (g-xTB's q-vSZP) differs from frame to frame.</p>
@@ -3068,7 +3026,7 @@ on the geometry (g-xTB's q-vSZP) differs from frame to frame.</p>
           <tr class="doc-section-item">
             <td><code><span title="qcdata.BasisSet.shells">shells</span></code></td>
             <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="#qcdata.Shell">Shell</a>]</code>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="./#qcdata.Shell">Shell</a>]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3079,7 +3037,7 @@ on the geometry (g-xTB's q-vSZP) differs from frame to frame.</p>
           <tr class="doc-section-item">
             <td><code><span title="qcdata.BasisSet.ecp">ecp</span></code></td>
             <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="#qcdata.Ecp">Ecp</a>]</code>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="./#qcdata.Ecp">Ecp</a>]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3091,7 +3049,7 @@ of core electrons it replaces.</p>
           <tr class="doc-section-item">
             <td><code><span title="qcdata.BasisSet.ao_convention">ao_convention</span></code></td>
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.AOConvention">AOConvention</a></code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.AOConvention">AOConvention</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3100,7 +3058,7 @@ of core electrons it replaces.</p>
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" href="#qcdata.BasisSet.nao">nao</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" href="./#qcdata.BasisSet.nao">nao</a></code></td>
             <td>
                   <code><span title="int">int</span></code>
             </td>
@@ -3123,7 +3081,7 @@ of core electrons it replaces.</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -3166,9 +3124,7 @@ of core electrons it replaces.</p>
 
 
 <a href="#qcdata.BasisSet.ao_labels" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">ao_labels</span><span class="p">(</span>
-    <span class="n">symbols</span><span class="p">:</span> <span class="n"><span title="collections.abc.Sequence">Sequence</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">ao_labels</span><span class="p">(</span><span class="n">symbols</span><span class="p">:</span> <span class="n"><span title="collections.abc.Sequence">Sequence</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3232,7 +3188,7 @@ are numbered by l per atom.</p>
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/models/orbitals.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">307</span>
 <span class="normal">308</span>
@@ -3259,29 +3215,29 @@ are numbered by l per atom.</p>
 <span class="normal">329</span>
 <span class="normal">330</span>
 <span class="normal">331</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ao_labels</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">symbols</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;One label per AO, e.g. ``&quot;0 O 2p x&quot;`` or ``&quot;1 H 1s&quot;``.</span>
+<span class="w">    </span><span class="sd">"""One label per AO, e.g. ``"0 O 2p x"`` or ``"1 H 1s"``.</span>
 
 <span class="sd">    Spherical functions are labelled ``d-2 .. d+2``, Cartesian ones ``dxy``; shells</span>
 <span class="sd">    are numbered by l per atom.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        symbols: Element symbols of the structure&#39;s atoms, to include in the labels.</span>
+<span class="sd">        symbols: Element symbols of the structure's atoms, to include in the labels.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        One label per AO, in AO order.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">labels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">count</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">shells</span><span class="p">:</span>
         <span class="n">l</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">angular_momentum</span>
         <span class="n">n</span> <span class="o">=</span> <span class="n">count</span><span class="p">[(</span><span class="n">s</span><span class="o">.</span><span class="n">center</span><span class="p">,</span> <span class="n">l</span><span class="p">)]</span> <span class="o">=</span> <span class="n">count</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">s</span><span class="o">.</span><span class="n">center</span><span class="p">,</span> <span class="n">l</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
         <span class="n">atom</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">center</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">symbols</span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">center</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">center</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">symbols</span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">center</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
             <span class="k">if</span> <span class="n">symbols</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-            <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">center</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">center</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
         <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">_function_keys</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ao_convention</span><span class="p">):</span>
-            <span class="n">labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">atom</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">l</span><span class="si">}{</span><span class="n">_function_name</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">atom</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">l</span><span class="si">}{</span><span class="n">_function_name</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">labels</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -3305,7 +3261,7 @@ are numbered by l per atom.</p>
         <p>Index of the first AO of each shell.</p>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/models/orbitals.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">299</span>
 <span class="normal">300</span>
@@ -3314,7 +3270,7 @@ are numbered by l per atom.</p>
 <span class="normal">303</span>
 <span class="normal">304</span>
 <span class="normal">305</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">shell_offsets</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Index of the first AO of each shell.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Index of the first AO of each shell."""</span>
     <span class="n">out</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">shells</span><span class="p">:</span>
         <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
@@ -3334,13 +3290,7 @@ are numbered by l per atom.</p>
 
 
 <a href="#qcdata.BasisSet.transform" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">transform</span><span class="p">(</span>
-    <span class="n">array</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span>
-    <span class="n">convention</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="#qcdata.AOConvention">AOConvention</a></span><span class="p">,</span>
-    <span class="o">*</span><span class="p">,</span>
-    <span class="n">kind</span><span class="p">:</span> <span class="n"><span title="qcdata.models.orbitals.AOArrayKind">AOArrayKind</span></span><span class="p">,</span>
-    <span class="n">shell_order</span><span class="p">:</span> <span class="n"><span title="collections.abc.Sequence">Sequence</span></span><span class="p">[</span><span class="n"><span title="int">int</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="numpy.ndarray">ndarray</span></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span class="nf">transform</span><span class="p">(</span><span class="n">array</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span> <span class="n">convention</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" href="./#qcdata.AOConvention">AOConvention</a></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="n"><span title="qcdata.models.orbitals.AOArrayKind">AOArrayKind</span></span><span class="p">,</span> <span class="n">shell_order</span><span class="p">:</span> <span class="n"><span title="collections.abc.Sequence">Sequence</span></span><span class="p">[</span><span class="n"><span title="int">int</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="numpy.ndarray">ndarray</span></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -3385,7 +3335,7 @@ the AO indices of all three alike.</p>
                 <code>convention</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.AOConvention">AOConvention</a></code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.AOConvention">AOConvention</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3483,7 +3433,7 @@ AOs.</p>
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/models/orbitals.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">333</span>
 <span class="normal">334</span>
@@ -3541,47 +3491,47 @@ AOs.</p>
     <span class="n">kind</span><span class="p">:</span> <span class="n">AOArrayKind</span><span class="p">,</span>
     <span class="n">shell_order</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert an AO-indexed array to another AO convention and shell order.</span>
+<span class="w">    </span><span class="sd">"""Convert an AO-indexed array to another AO convention and shell order.</span>
 
-<span class="sd">    A target AO is a source AO divided by s, the ratio of the function&#39;s norm in</span>
+<span class="sd">    A target AO is a source AO divided by s, the ratio of the function's norm in</span>
 <span class="sd">    this convention to its norm in the target (1 for every spherical function and</span>
 <span class="sd">    for a reordering alone). Coefficients therefore scale by s per AO index,</span>
 <span class="sd">    densities by s_mu s_nu and operators by 1 / (s_mu s_nu); a reordering permutes</span>
 <span class="sd">    the AO indices of all three alike.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        array: The array in this basis set&#39;s convention.</span>
+<span class="sd">        array: The array in this basis set's convention.</span>
 <span class="sd">        convention: The target convention.</span>
 <span class="sd">        kind: How the array transforms: ``coefficients`` (its first index is an AO,</span>
 <span class="sd">            e.g. MO coefficients, nao x nmo), ``operator`` (an nao x nao matrix of</span>
 <span class="sd">            integrals &lt;mu|O|nu&gt;: overlap, Hamiltonians) or ``density`` (an</span>
 <span class="sd">            nao x nao matrix that contracts with operators, e.g. C n C^T).</span>
-<span class="sd">        shell_order: The shells&#39; order in the target, as indices into `shells`;</span>
+<span class="sd">        shell_order: The shells' order in the target, as indices into `shells`;</span>
 <span class="sd">            None keeps the order.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A new array in the target convention.</span>
 
 <span class="sd">    Raises:</span>
-<span class="sd">        ValueError: If `kind` is unknown or the array does not match the basis set&#39;s</span>
+<span class="sd">        ValueError: If `kind` is unknown or the array does not match the basis set's</span>
 <span class="sd">            AOs.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;coefficients&quot;</span><span class="p">,</span> <span class="s2">&quot;operator&quot;</span><span class="p">,</span> <span class="s2">&quot;density&quot;</span><span class="p">):</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"coefficients"</span><span class="p">,</span> <span class="s2">"operator"</span><span class="p">,</span> <span class="s2">"density"</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;kind must be coefficients, operator or density, not </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"kind must be coefficients, operator or density, not </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2">"</span>
         <span class="p">)</span>
     <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
     <span class="n">nao</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nao</span>
     <span class="n">perm</span><span class="p">,</span> <span class="n">scale</span> <span class="o">=</span> <span class="n">_ao_map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">convention</span><span class="p">,</span> <span class="n">shell_order</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;coefficients&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"coefficients"</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">nao</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;expected </span><span class="si">{</span><span class="n">nao</span><span class="si">}</span><span class="s2"> rows (AOs), got shape </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected </span><span class="si">{</span><span class="n">nao</span><span class="si">}</span><span class="s2"> rows (AOs), got shape </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">a</span><span class="p">[</span><span class="n">perm</span><span class="p">]</span> <span class="o">*</span> <span class="n">scale</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span><span class="p">,)</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">ndim</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">nao</span><span class="p">,</span> <span class="n">nao</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;expected an </span><span class="si">{</span><span class="n">nao</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">nao</span><span class="si">}</span><span class="s2"> matrix, got shape </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expected an </span><span class="si">{</span><span class="n">nao</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">nao</span><span class="si">}</span><span class="s2"> matrix, got shape </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">moved</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">perm</span><span class="p">,</span> <span class="n">perm</span><span class="p">)]</span>
     <span class="n">pair</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">scale</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">moved</span> <span class="o">/</span> <span class="n">pair</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;operator&quot;</span> <span class="k">else</span> <span class="n">moved</span> <span class="o">*</span> <span class="n">pair</span>
+    <span class="k">return</span> <span class="n">moved</span> <span class="o">/</span> <span class="n">pair</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"operator"</span> <span class="k">else</span> <span class="n">moved</span> <span class="o">*</span> <span class="n">pair</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -3608,6 +3558,7 @@ AOs.</p>
 
 
     <div class="doc doc-contents first">
+
 
 
         <p>One contracted shell on an atom.</p>
@@ -3694,7 +3645,7 @@ every spherical function) has unit norm.</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -3770,7 +3721,7 @@ contraction stays normalized.</p>
     </table>
 
 
-            <details class="quote">
+            <details class="mkdocstrings-source">
               <summary>Source code in <code>src/qcdata/models/orbitals.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">199</span>
 <span class="normal">200</span>
@@ -3782,14 +3733,14 @@ contraction stays normalized.</p>
 <span class="normal">206</span>
 <span class="normal">207</span>
 <span class="normal">208</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">primitive_coefficients</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Coefficients of x^l-normalized primitives.</span>
+<span class="w">    </span><span class="sd">"""Coefficients of x^l-normalized primitives.</span>
 
-<span class="sd">    This is the convention of basis set files, Molden and most programs&#39; input; the</span>
+<span class="sd">    This is the convention of basis set files, Molden and most programs' input; the</span>
 <span class="sd">    contraction stays normalized.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        One coefficient per primitive.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span> <span class="o">/</span> <span class="n">_xl_norm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angular_momentum</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">exponents</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -3817,6 +3768,7 @@ contraction stays normalized.</p>
 
 
     <div class="doc doc-contents first">
+
 
 
         <p>The scalar effective core potential of one atom.</p>
@@ -3863,7 +3815,7 @@ nucleus enters with charge Z - core_electrons.</p>
           <tr class="doc-section-item">
             <td><code><span title="qcdata.Ecp.local">local</span></code></td>
             <td>
-                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="#qcdata.EcpTerm">EcpTerm</a>]</code>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" href="./#qcdata.EcpTerm">EcpTerm</a>]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3874,7 +3826,7 @@ nucleus enters with charge Z - core_electrons.</p>
           <tr class="doc-section-item">
             <td><code><span title="qcdata.Ecp.semilocal">semilocal</span></code></td>
             <td>
-                  <code><span title="list">list</span>[<span title="list">list</span>[<a class="autorefs autorefs-internal" href="#qcdata.EcpTerm">EcpTerm</a>]]</code>
+                  <code><span title="list">list</span>[<span title="list">list</span>[<a class="autorefs autorefs-internal" href="./#qcdata.EcpTerm">EcpTerm</a>]]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3895,7 +3847,7 @@ nucleus enters with charge Z - core_electrons.</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -3926,6 +3878,7 @@ nucleus enters with charge Z - core_electrons.</p>
 
 
     <div class="doc doc-contents first">
+
 
 
         <p>One Gaussian term of an ECP channel: coefficient * r^power * exp(-exponent r^2).</p>
@@ -3988,7 +3941,7 @@ for r^(n-2), so their power is n - 2.</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -4021,6 +3974,7 @@ for r^(n-2), so their power is n - 2.</p>
     <div class="doc doc-contents first">
 
 
+
         <p>How the functions of each shell are ordered and normalized.</p>
 <p>Shells are always in the order of <code>BasisSet.shells</code>; this says which functions a shell
 contributes and in what order. The default is PySCF's ordering with x^l-normalized
@@ -4041,7 +3995,7 @@ a Condon-Shortley phase (as PySCF, libint and Molden).</p>
           <tr class="doc-section-item">
             <td><code><span title="qcdata.AOConvention.spherical_order">spherical_order</span></code></td>
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.SphericalOrder">SphericalOrder</a></code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.SphericalOrder">SphericalOrder</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4052,7 +4006,7 @@ a Condon-Shortley phase (as PySCF, libint and Molden).</p>
           <tr class="doc-section-item">
             <td><code><span title="qcdata.AOConvention.cartesian_order">cartesian_order</span></code></td>
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.CartesianOrder">CartesianOrder</a></code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.CartesianOrder">CartesianOrder</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4063,7 +4017,7 @@ a Condon-Shortley phase (as PySCF, libint and Molden).</p>
           <tr class="doc-section-item">
             <td><code><span title="qcdata.AOConvention.cartesian_normalization">cartesian_normalization</span></code></td>
             <td>
-                  <code><a class="autorefs autorefs-internal" href="#qcdata.CartesianNormalization">CartesianNormalization</a></code>
+                  <code><a class="autorefs autorefs-internal" href="./#qcdata.CartesianNormalization">CartesianNormalization</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4084,7 +4038,7 @@ a Condon-Shortley phase (as PySCF, libint and Molden).</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -4115,6 +4069,7 @@ a Condon-Shortley phase (as PySCF, libint and Molden).</p>
 
 
     <div class="doc doc-contents first">
+
 
 
         <p>Order of the 2l+1 real solid harmonics of a pure shell.</p>
@@ -4185,7 +4140,7 @@ order; ORCA also flips the sign of some f and g functions, not covered here).</p
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -4216,6 +4171,7 @@ order; ORCA also flips the sign of some f and g functions, not covered here).</p
 
 
     <div class="doc doc-contents first">
+
 
 
         <p>Order of the (l+1)(l+2)/2 components of a Cartesian shell.</p>
@@ -4266,7 +4222,7 @@ Molden's g order (up to l = 4).</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -4297,6 +4253,7 @@ Molden's g order (up to l = 4).</p>
 
 
     <div class="doc doc-contents first">
+
 
 
         <p>Norm of the components of a Cartesian shell (pure functions always have unit norm).</p>
@@ -4356,7 +4313,7 @@ norm, xy has norm 1/sqrt(3) (libint).</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -4374,6 +4331,8 @@ norm, xy has norm 1/sqrt(3) (libint).</p>
     </div>
 
 </div>
+
+
 
 
 
@@ -4412,8 +4371,8 @@ norm, xy has norm 1/sqrt(3) (libint).</p>
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -4423,20 +4382,26 @@ norm, xy has norm 1/sqrt(3) (libint).</p>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
     
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "announce.dismiss", "navigation.tabs", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.preview", "navigation.instant.progress", "navigation.path", "navigation.sections", "navigation.top", "navigation.tracking", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.tabs.link","content.code.annotate","content.code.copy","announce.dismiss","navigation.tabs","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.suggest","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
       
     
   </body>
